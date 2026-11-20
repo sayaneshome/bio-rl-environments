@@ -27,6 +27,8 @@ The phenotypes were chosen in advance by category, not by model failure: race/et
 - **It finds specific gaps.** Models do well on lookups but miss data-cleaning variables and adjudicated-event derivations.
 - **Open data only.** No individual-level or controlled-access data is used.
 
+**How the 29 cohorts differ:** see [COHORTS.md](COHORTS.md). Difficulty tracks how a cohort's data are organised. The 7 large multi-exam cohorts (ARIC, CARDIA, CHS, FHS, JHS, MESA, WHI; 106 pairs) are the hard core, at 0.22–0.61 mean per model. Focused genetic studies score about 0.84 for the top models, and small registries 0.96.
+
 ## Scoring
 
 ### Primary score: deterministic code
