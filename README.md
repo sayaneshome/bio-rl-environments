@@ -42,5 +42,4 @@ The agent writes its answer to `/app/output/`.
 - **dbGaP:** public-tier files only (data dictionaries and aggregate variable summaries). No individual-level or controlled-access data.
 - **Curation ground truth:** TOPMed DCC harmonized phenotype documentation. Cite: Stilp AM, Emery LS, et al. *Am J Epidemiol* 2021;190(10):1977–1992.
 
-## Contact
-Mextropic, mextropic.com
+
