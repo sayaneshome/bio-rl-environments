@@ -29,6 +29,41 @@ The phenotypes were chosen in advance by category, not by model failure: race/et
 
 **How the 29 cohorts differ:** see [COHORTS.md](COHORTS.md). Difficulty tracks how a cohort's data are organised. The 7 large multi-exam cohorts (ARIC, CARDIA, CHS, FHS, JHS, MESA, WHI; 106 pairs) are the hard core, at 0.22–0.61 mean per model. Focused genetic studies score about 0.84 for the top models, and small registries 0.96.
 
+### The 29 cohorts
+Mean score is the code score averaged over the four Claude models. Within each kind, cohorts are listed hardest first. More detail, including dbGaP accessions and curator statistics, is in [COHORTS.md](COHORTS.md).
+
+| Cohort | Full name | What it is | Kind | Pairs | Catalog | Mean score |
+| --- | --- | --- | --- | --- | --- | --- |
+| FHS | Framingham Heart Study | Framingham, MA, multi-generation: Original (1948), Offspring, Omni 1, Gen 3, New Offspring Spouse, Omni 2 | Large | 22 | 63,606 variables, 469 tables | 0.34 |
+| CARDIA | Coronary Artery Risk Development in Young Adults | Black and White young adults (18–30 at entry) from 4 US cities; repeated exams since 1985–86 | Large | 6 | 9,612 variables, 328 tables | 0.38 |
+| MESA | Multi-Ethnic Study of Atherosclerosis | Four ethnic groups at 6 US sites, free of clinical CVD at entry (2000–02); plus Family and Air arms | Large | 14 | 22,252 variables, 97 tables | 0.41 |
+| ARIC | Atherosclerosis Risk in Communities | Community-based, middle-aged adults from 4 US communities; repeated visits since 1987 | Large | 14 | 19,741 variables, 311 tables | 0.45 |
+| WHI | Women's Health Initiative | Postmenopausal women 50–79; clinical trials plus observational study (1993–98), extension follow-up | Large | 23 | 7,289 variables, 99 tables | 0.54 |
+| JHS | Jackson Heart Study | African American adults in Jackson, MS; baseline 2000–04 | Large | 11 | 4,370 variables, 74 tables | 0.54 |
+| CHS | Cardiovascular Health Study | Adults 65+; original cohort 1989–90 plus an African American cohort added in year 5 | Large | 16 | 14,901 variables, 70 tables | 0.55 |
+| GALA II | Genes-Environments and Admixture in Latino Asthmatics | Latino youth with and without asthma | Focused | 3 | 32 variables, 5 tables | 0.51 |
+| CRA | Genetic Epidemiology of Asthma in Costa Rica | Asthma families in Costa Rica | Focused | 4 | 39 variables, 5 tables | 0.64 |
+| SAS | Samoan Adiposity Study | Samoan adults (adiposity study) | Focused | 4 | 182 variables, 4 tables | 0.76 |
+| BAGS | Barbados Asthma Genetics Study | Asthma families in Barbados | Focused | 3 | 54 variables, 5 tables | 0.76 |
+| CFS | Cleveland Family Study | Family study of sleep apnea (Cleveland), multiple visits | Focused | 8 | 2,339 variables, 5 tables | 0.79 |
+| HVH | Heart and Vascular Health Study | Case-control study of incident cardiovascular events | Focused | 6 | 38 variables, 4 tables | 0.80 |
+| GeneSTAR | Genetic Study of Atherosclerosis Risk | Families of people with early-onset coronary disease | Focused | 3 | 157 variables, 5 tables | 0.80 |
+| HCHS/SOL | Hispanic Community Health Study / Study of Latinos | Hispanic/Latino adults of diverse backgrounds in 4 US cities (2008–11) | Focused | 9 | 293 variables, 5 tables | 0.82 |
+| GENOA | Genetic Epidemiology Network of Arteriopathy | Hypertensive sibships: African American (Jackson) and non-Hispanic White (Rochester) arms | Focused | 9 | 1,122 variables, 40 tables | 0.83 |
+| Amish | Genetics of Cardiometabolic Health in the Amish | Old Order Amish of Lancaster County, PA | Focused | 6 | 74 variables, 5 tables | 0.86 |
+| COPDGene | Genetic Epidemiology of COPD | Current and former smokers with and without COPD | Focused | 9 | 368 variables, 7 tables | 0.88 |
+| Mayo VTE (TOPMed) | Mayo Clinic VTE study, sequencing phase | Venous thromboembolism study, whole-genome sequencing | Focused | 5 | 59 variables, 4 tables | 0.89 |
+| Mayo VTE (GENEVA) | Mayo Clinic VTE study, GWAS phase | Venous thromboembolism case-control study | Focused | 5 | 53 variables, 4 tables | 0.97 |
+| WGHS | Women's Genome Health Study | Atrial fibrillation in women | Focused | 3 | 61 variables, 4 tables | 1.00 |
+| GOLDN | Genetics of Lipid Lowering Drugs and Diet Network | Families studied for lipid response to fenofibrate and a high-fat meal | Small | 1 | 123 variables, 5 tables | 0.70 |
+| SAGE | Study of African Americans, Asthma, Genes and Environment | African American youth with and without asthma | Small | 2 | 28 variables, 4 tables | 1.00 |
+| CCAF | Cleveland Clinic Atrial Fibrillation Study | Atrial fibrillation case series | Small | 2 | 39 variables, 5 tables | 1.00 |
+| MGH | Massachusetts General Hospital AF Study | Atrial fibrillation study | Small | 2 | 47 variables, 7 tables | 1.00 |
+| Partners | Partners HealthCare Biobank | Hospital biobank sample (atrial fibrillation) | Small | 2 | 32 variables, 4 tables | 1.00 |
+| VAFAR | Vanderbilt AF Ablation Registry | Atrial fibrillation ablation registry | Small | 2 | 31 variables, 4 tables | 1.00 |
+| VU | Vanderbilt Atrial Fibrillation Registry | Atrial fibrillation registry | Small | 2 | 38 variables, 5 tables | 1.00 |
+| DHS | Diabetes Heart Study | Families with type 2 diabetes; African American coronary calcium substudy | Small | 1 | 54 variables, 5 tables | 1.00 |
+
 ## Scoring
 
 ### Primary score: deterministic code
