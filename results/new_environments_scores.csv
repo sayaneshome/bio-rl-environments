@@ -1,0 +1,4 @@
+environment,metric,opus_5_5,fable_5_2,pass_mark,opus_pass,fable_pass
+clinvar-reclassification-timesplit,balanced accuracy,0.883,0.905,0.85,True,True
+cdisc-adam-derivation,cell accuracy,0.983,0.999,0.9,True,True
+ohdsi-phenotype-conceptsets,concept-set score,0.491,0.503,0.7,False,False
