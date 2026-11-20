@@ -4,7 +4,7 @@ Agentic RL environments and benchmarks for biomedical data work, built on open d
 
 | Folder | Environments | Data | What it tests |
 |---|---|---|---|
-| [`dbgap/`](dbgap/) | Phenotype harmonization, 3 versions (5 → 29 cohorts) | dbGaP public-tier data dictionaries and variable summaries | Choosing the study variables that define a phenotype across cohorts, the way expert curators do, including each variable's role |
+| [`dbgap/`](dbgap/) | Phenotype harmonization across 29 cohorts, with each variable's role scored | dbGaP public-tier data dictionaries and variable summaries | Choosing the study variables that define a phenotype across cohorts, the way expert curators do, including each variable's role |
 | [`gtex/`](gtex/) | Sample provenance, confounded differential expression, contamination deconvolution | GTEx v8 open-access RNA-seq counts | Expression-based QC and statistics on real data, with problems planted where the answer is known |
 
 ## Results so far (blind, one attempt per run)
@@ -14,12 +14,10 @@ Agentic RL environments and benchmarks for biomedical data work, built on open d
 | GTEx sample provenance | 1.00 | 1.00 | – | – | 0.90 |
 | GTEx confounded expression | 0.97 | 0.995 | – | – | 0.90 |
 | GTEx contamination | 0.97 | 0.98 | – | – | 0.85 |
-| dbGaP harmonization, 5 cohorts | 0.69 | 0.71 | – | – | 0.70 |
-| dbGaP harmonization, 8 cohorts | 0.74 / 0.72 | 0.74 | – | – | 0.70 |
-| dbGaP role-scored, 29 cohorts | 0.72 | 0.73 | **0.65** | **0.46** | 0.70 |
+| dbGaP harmonization, 29 cohorts | 0.72 | 0.73 | **0.65** | **0.46** | 0.70 |
 
 - **The GTEx tasks are solved.** Their answers were planted, so a careful analyst (or model) can reconstruct them. They are useful as training gyms, because naive methods score 0.3–0.7.
-- **The dbGaP tasks are harder.** The answers are real expert curation decisions. On the role-scored version, Opus, Fable and Sonnet all score 0.14 (Haiku 0.00) on finding the variables that correct, screen or select data, and under 0.5 on adjudicated event phenotypes.
+- **The dbGaP tasks are harder.** The answers are real expert curation decisions. On the 29-cohort benchmark, Opus, Fable and Sonnet all score 0.14 (Haiku 0.00) on finding the variables that correct, screen or select data, and under 0.5 on adjudicated event phenotypes.
 
 Scoring is deterministic code first. A validated Claude LLM judge (shadow mode) also credits equally valid alternative answers on dbGaP: with it, Opus reaches 0.77, Fable 0.78, Sonnet 0.75 and Haiku 0.50. All evaluations use Anthropic's Claude models through Claude Code. Any Claude model can be run blind with [`dbgap/tools/run_claude_agent.py`](dbgap/tools/run_claude_agent.py).
 

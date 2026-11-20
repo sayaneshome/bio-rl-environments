@@ -2,7 +2,7 @@
 Reports, per model: code reward, judge label mix, and pair pass rates under code-only vs code-or-judge rules."""
 import json, sys, os, collections, pandas as pd
 sys.path.insert(0, os.path.dirname(__file__)); import llm_judge as J
-B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); E = f"{B}/environments/v3_roles_29cohorts"
+B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); E = f"{B}/environments/dbgap_harmonization_29cohorts"
 sys.path.insert(0, f"{B}/builders"); from grade3 import evaluate
 cats = J.load_cats(f"{E}/environment/data/catalogs"); key = json.load(open(f"{E}/tests/hidden/key.json"))["units"]
 defs = {d["concept"]: d for d in json.load(open(f"{E}/environment/data/target_concepts.json"))}
@@ -10,7 +10,7 @@ R = ("measurement", "modifier", "selector", "age")
 models = sys.argv[1:] or ["opus", "fable", "sonnet", "haiku"]
 summary = []; allrows = []
 for m in models:
-    f = f"{B}/results/model_outputs/v3_{m}.json"
+    f = f"{B}/results/model_outputs/{m}.json"
     code = evaluate(f"{E}/environment/data", f"{E}/tests/hidden/key.json", f).set_index(["concept", "cohort"])
     sub = {(x["concept"], x["cohort"]): x for x in json.load(open(f))["mappings"]}
     items = []

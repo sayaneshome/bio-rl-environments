@@ -1,7 +1,8 @@
-id: dbgap-harmonization-roles
+id: dbgap-harmonization-29cohorts
 category: biomedical data curation / epidemiology
 difficulty: hard (defined a priori by phenotype category, not by model failure)
 data_source: dbGaP public tier only (data dictionaries + variable summaries) for 29 TOPMed cohorts; no individual-level data
+cohorts: Amish, ARIC, BAGS, CARDIA, CCAF, CFS, CHS, COPDGene, CRA, DHS, FHS, GALAII, GeneSTAR, GENOA, GOLDN, HCHS_SOL, HVH, JHS, Mayo_VTE_GENEVA, Mayo_VTE_TOPMed, MESA, MGH, Partners, SAGE, SAS, VAFAR, VU, WGHS, WHI
 hard_set_definition: every TOPMed DCC unit for race/ethnicity, smoking, antihypertensive and lipid medication, fasting, sleep, and all prior/incident cardiovascular events, CHD death, VTE and follow-up-start phenotypes; 26 phenotypes, 237 curator units -> 197 phenotype-cohort pairs
 ground_truth: TOPMed DCC component variables (UW-GAC/topmed-dcc-harmonized-phenotypes); each variable's role (measurement / modifier / selector / age, plus constant-by-design) labelled by Claude Opus reading the curators' R harmonization code; 5 random units spot-checked against the code by hand, all consistent. Known soft spot: timing variables (days since enrolment) vary between age/modifier/measurement.
 roles_in_key: measurement 474, modifier 29, selector 103, age 272; 19 constant-by-design pairs; 56 pairs have supporting variables

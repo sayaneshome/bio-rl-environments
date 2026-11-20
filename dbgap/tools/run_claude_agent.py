@@ -4,7 +4,7 @@ This is the setup used for every result in this benchmark: the model works in an
 only the task instruction and its input data, with shell and file tools, no answer key and no rubric.
 
 Usage:
-  python run_claude_agent.py --model opus --env ../environments/v3_roles_29cohorts [--attempts 3]
+  python run_claude_agent.py --model opus --env ../environments/dbgap_harmonization_29cohorts [--attempts 3]
   # --model accepts any Claude Code model alias or ID: opus, sonnet, haiku, fable, claude-opus-5-5, ...
 
 Requires: the `claude` CLI, logged in (`claude` then /login), and python3 with pandas + pytest for grading.

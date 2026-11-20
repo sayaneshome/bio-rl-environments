@@ -1,11 +1,5 @@
-version,model,reward,strict_jaccard,exact_pairs,pass_0.70,age,measurement,supporting,pairs_ge_0.7
-"v1 (5 cohorts, 49 pairs)",Opus 5.5,0.686,0.48,14/49,False,,,,
-"v1 (5 cohorts, 49 pairs)",Fable 5.2,0.705,0.533,20/49,True,,,,
-"v1 (5 cohorts, 49 pairs)","Opus 5.5, no data (contamination control)",0.216,0.133,0/49,False,,,,
-"v2 (8 cohorts, 298 pairs)",Opus 5.5 run 1,0.74,0.6,98/298,True,,,,
-"v2 (8 cohorts, 298 pairs)",Opus 5.5 run 2,0.718,0.581,100/298,True,,,,
-"v2 (8 cohorts, 298 pairs)",Fable 5.2,0.744,0.596,111/298,True,,,,
-"v3 roles (29 cohorts, 197 pairs)",Opus 5.5,0.719,,,True,0.883,0.73,0.144,123/197
-"v3 roles (29 cohorts, 197 pairs)",Fable 5.2,0.727,,,True,0.893,0.737,0.143,121/197
-"v3 roles (29 cohorts, 197 pairs)",Sonnet 5.5,0.654,,,False,0.797,0.668,0.143,113/197
-"v3 roles (29 cohorts, 197 pairs)",Haiku 5.5,0.456,,,False,0.718,0.413,0.0,70/197
+version,model,reward,pass_0.70,age,measurement,supporting,pairs_ge_0.7
+"dbGaP harmonization (29 cohorts, 197 pairs)",Opus 5.5,0.719,True,0.883,0.73,0.144,123/197
+"dbGaP harmonization (29 cohorts, 197 pairs)",Fable 5.2,0.727,True,0.893,0.737,0.143,121/197
+"dbGaP harmonization (29 cohorts, 197 pairs)",Sonnet 5.5,0.654,False,0.797,0.668,0.143,113/197
+"dbGaP harmonization (29 cohorts, 197 pairs)",Haiku 5.5,0.456,False,0.718,0.413,0.0,70/197

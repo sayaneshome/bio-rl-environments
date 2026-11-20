@@ -1,7 +1,7 @@
 """Locked validation probes for the LLM judge (known correct verdicts), run twice for repeatability."""
 import json, random, sys, os, collections, math, pandas as pd
 sys.path.insert(0, os.path.dirname(__file__)); import llm_judge as J
-B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); E = f"{B}/environments/v3_roles_29cohorts"
+B = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); E = f"{B}/environments/dbgap_harmonization_29cohorts"
 cats = J.load_cats(f"{E}/environment/data/catalogs"); key = json.load(open(f"{E}/tests/hidden/key.json"))["units"]
 defs = {d["concept"]: d for d in json.load(open(f"{E}/environment/data/target_concepts.json"))}
 R = ("measurement", "modifier", "selector", "age")
