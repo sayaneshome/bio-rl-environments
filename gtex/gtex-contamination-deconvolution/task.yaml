@@ -1,0 +1,9 @@
+id: gtex-contamination-deconvolution
+category: genomics / deconvolution
+difficulty: hard
+data_source: GTEx v8 open-access gene read counts (11 tissues); donors anonymised; query and reference donors disjoint; contaminant source libraries from a third disjoint donor set
+ground_truth: planted by construction from real GTEx libraries; answer key held privately (not in this repository)
+reward: continuous [0,1]; pass >= 0.85
+calibration: see gtex/README.md (aggregate scores only)
+environment: python3 with numpy, pandas, scipy, scikit-learn; no internet
+max_agent_time_min: 60

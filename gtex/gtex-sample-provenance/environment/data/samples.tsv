@@ -1,0 +1,501 @@
+sample_id	donor_id	tissue
+S0001	D032	Thyroid
+S0002	D060	Adipose - Subcutaneous
+S0003	D090	Whole Blood
+S0004	D037	Whole Blood
+S0005	D011	Thyroid
+S0006	D013	Adipose - Subcutaneous
+S0007	D058	Muscle - Skeletal
+S0008	D072	Thyroid
+S0009	D021	Muscle - Skeletal
+S0010	D095	Skin - Sun Exposed (Lower leg)
+S0011	D098	Skin - Sun Exposed (Lower leg)
+S0012	D071	Whole Blood
+S0013	D073	Whole Blood
+S0014	D063	Thyroid
+S0015	D046	Adipose - Subcutaneous
+S0016	D003	Thyroid
+S0017	D050	Whole Blood
+S0018	D086	Skin - Sun Exposed (Lower leg)
+S0019	D051	Adipose - Subcutaneous
+S0020	D037	Muscle - Skeletal
+S0021	D012	Adipose - Subcutaneous
+S0022	D034	Whole Blood
+S0023	D078	Whole Blood
+S0024	D043	Thyroid
+S0025	D065	Thyroid
+S0026	D073	Adipose - Subcutaneous
+S0027	D041	Adipose - Subcutaneous
+S0028	D038	Whole Blood
+S0029	D083	Thyroid
+S0030	D046	Whole Blood
+S0031	D100	Whole Blood
+S0032	D095	Thyroid
+S0033	D065	Adipose - Subcutaneous
+S0034	D093	Whole Blood
+S0035	D017	Skin - Sun Exposed (Lower leg)
+S0036	D012	Thyroid
+S0037	D007	Skin - Sun Exposed (Lower leg)
+S0038	D069	Thyroid
+S0039	D051	Thyroid
+S0040	D011	Skin - Sun Exposed (Lower leg)
+S0041	D084	Skin - Sun Exposed (Lower leg)
+S0042	D005	Muscle - Skeletal
+S0043	D084	Whole Blood
+S0044	D051	Whole Blood
+S0045	D002	Whole Blood
+S0046	D063	Adipose - Subcutaneous
+S0047	D064	Muscle - Skeletal
+S0048	D096	Adipose - Subcutaneous
+S0049	D041	Whole Blood
+S0050	D021	Thyroid
+S0051	D012	Skin - Sun Exposed (Lower leg)
+S0052	D020	Thyroid
+S0053	D066	Muscle - Skeletal
+S0054	D044	Adipose - Subcutaneous
+S0055	D043	Whole Blood
+S0056	D043	Muscle - Skeletal
+S0057	D049	Skin - Sun Exposed (Lower leg)
+S0058	D030	Whole Blood
+S0059	D096	Thyroid
+S0060	D057	Skin - Sun Exposed (Lower leg)
+S0061	D001	Muscle - Skeletal
+S0062	D062	Muscle - Skeletal
+S0063	D017	Muscle - Skeletal
+S0064	D054	Whole Blood
+S0065	D006	Adipose - Subcutaneous
+S0066	D004	Thyroid
+S0067	D081	Adipose - Subcutaneous
+S0068	D029	Muscle - Skeletal
+S0069	D053	Adipose - Subcutaneous
+S0070	D023	Thyroid
+S0071	D023	Skin - Sun Exposed (Lower leg)
+S0072	D060	Thyroid
+S0073	D048	Adipose - Subcutaneous
+S0074	D021	Adipose - Subcutaneous
+S0075	D012	Whole Blood
+S0076	D052	Muscle - Skeletal
+S0077	D079	Adipose - Subcutaneous
+S0078	D076	Adipose - Subcutaneous
+S0079	D074	Skin - Sun Exposed (Lower leg)
+S0080	D092	Skin - Sun Exposed (Lower leg)
+S0081	D010	Muscle - Skeletal
+S0082	D035	Skin - Sun Exposed (Lower leg)
+S0083	D013	Whole Blood
+S0084	D038	Adipose - Subcutaneous
+S0085	D081	Skin - Sun Exposed (Lower leg)
+S0086	D075	Muscle - Skeletal
+S0087	D048	Whole Blood
+S0088	D094	Whole Blood
+S0089	D069	Skin - Sun Exposed (Lower leg)
+S0090	D068	Adipose - Subcutaneous
+S0091	D007	Adipose - Subcutaneous
+S0092	D037	Thyroid
+S0093	D057	Whole Blood
+S0094	D078	Thyroid
+S0095	D006	Skin - Sun Exposed (Lower leg)
+S0096	D084	Adipose - Subcutaneous
+S0097	D091	Adipose - Subcutaneous
+S0098	D008	Whole Blood
+S0099	D089	Thyroid
+S0100	D085	Thyroid
+S0101	D092	Adipose - Subcutaneous
+S0102	D081	Whole Blood
+S0103	D015	Muscle - Skeletal
+S0104	D020	Whole Blood
+S0105	D096	Whole Blood
+S0106	D025	Adipose - Subcutaneous
+S0107	D079	Muscle - Skeletal
+S0108	D075	Thyroid
+S0109	D002	Skin - Sun Exposed (Lower leg)
+S0110	D031	Adipose - Subcutaneous
+S0111	D017	Thyroid
+S0112	D066	Thyroid
+S0113	D026	Whole Blood
+S0114	D041	Skin - Sun Exposed (Lower leg)
+S0115	D004	Whole Blood
+S0116	D026	Adipose - Subcutaneous
+S0117	D045	Thyroid
+S0118	D040	Whole Blood
+S0119	D039	Skin - Sun Exposed (Lower leg)
+S0120	D083	Adipose - Subcutaneous
+S0121	D010	Skin - Sun Exposed (Lower leg)
+S0122	D036	Whole Blood
+S0123	D037	Adipose - Subcutaneous
+S0124	D028	Whole Blood
+S0125	D040	Thyroid
+S0126	D019	Whole Blood
+S0127	D010	Whole Blood
+S0128	D079	Skin - Sun Exposed (Lower leg)
+S0129	D002	Thyroid
+S0130	D059	Adipose - Subcutaneous
+S0131	D014	Whole Blood
+S0132	D087	Skin - Sun Exposed (Lower leg)
+S0133	D031	Thyroid
+S0134	D011	Muscle - Skeletal
+S0135	D095	Muscle - Skeletal
+S0136	D005	Skin - Sun Exposed (Lower leg)
+S0137	D097	Skin - Sun Exposed (Lower leg)
+S0138	D092	Thyroid
+S0139	D076	Thyroid
+S0140	D082	Thyroid
+S0141	D007	Muscle - Skeletal
+S0142	D027	Skin - Sun Exposed (Lower leg)
+S0143	D014	Adipose - Subcutaneous
+S0144	D099	Whole Blood
+S0145	D061	Adipose - Subcutaneous
+S0146	D084	Thyroid
+S0147	D054	Adipose - Subcutaneous
+S0148	D031	Whole Blood
+S0149	D030	Adipose - Subcutaneous
+S0150	D059	Thyroid
+S0151	D035	Whole Blood
+S0152	D097	Adipose - Subcutaneous
+S0153	D098	Adipose - Subcutaneous
+S0154	D074	Muscle - Skeletal
+S0155	D030	Skin - Sun Exposed (Lower leg)
+S0156	D069	Muscle - Skeletal
+S0157	D006	Thyroid
+S0158	D083	Muscle - Skeletal
+S0159	D021	Whole Blood
+S0160	D076	Muscle - Skeletal
+S0161	D093	Skin - Sun Exposed (Lower leg)
+S0162	D019	Muscle - Skeletal
+S0163	D050	Thyroid
+S0164	D045	Muscle - Skeletal
+S0165	D095	Adipose - Subcutaneous
+S0166	D042	Adipose - Subcutaneous
+S0167	D045	Skin - Sun Exposed (Lower leg)
+S0168	D008	Muscle - Skeletal
+S0169	D023	Adipose - Subcutaneous
+S0170	D023	Whole Blood
+S0171	D085	Skin - Sun Exposed (Lower leg)
+S0172	D089	Whole Blood
+S0173	D042	Whole Blood
+S0174	D028	Adipose - Subcutaneous
+S0175	D094	Adipose - Subcutaneous
+S0176	D053	Skin - Sun Exposed (Lower leg)
+S0177	D073	Thyroid
+S0178	D087	Thyroid
+S0179	D017	Whole Blood
+S0180	D066	Skin - Sun Exposed (Lower leg)
+S0181	D032	Whole Blood
+S0182	D063	Muscle - Skeletal
+S0183	D003	Skin - Sun Exposed (Lower leg)
+S0184	D081	Thyroid
+S0185	D081	Muscle - Skeletal
+S0186	D086	Muscle - Skeletal
+S0187	D091	Skin - Sun Exposed (Lower leg)
+S0188	D026	Thyroid
+S0189	D060	Whole Blood
+S0190	D046	Skin - Sun Exposed (Lower leg)
+S0191	D028	Muscle - Skeletal
+S0192	D014	Skin - Sun Exposed (Lower leg)
+S0193	D100	Adipose - Subcutaneous
+S0194	D048	Muscle - Skeletal
+S0195	D005	Adipose - Subcutaneous
+S0196	D033	Whole Blood
+S0197	D036	Muscle - Skeletal
+S0198	D077	Thyroid
+S0199	D076	Skin - Sun Exposed (Lower leg)
+S0200	D088	Skin - Sun Exposed (Lower leg)
+S0201	D024	Adipose - Subcutaneous
+S0202	D031	Muscle - Skeletal
+S0203	D029	Adipose - Subcutaneous
+S0204	D005	Thyroid
+S0205	D043	Adipose - Subcutaneous
+S0206	D082	Whole Blood
+S0207	D099	Adipose - Subcutaneous
+S0208	D009	Adipose - Subcutaneous
+S0209	D025	Thyroid
+S0210	D058	Adipose - Subcutaneous
+S0211	D078	Adipose - Subcutaneous
+S0212	D052	Skin - Sun Exposed (Lower leg)
+S0213	D031	Skin - Sun Exposed (Lower leg)
+S0214	D091	Muscle - Skeletal
+S0215	D008	Thyroid
+S0216	D043	Skin - Sun Exposed (Lower leg)
+S0217	D005	Whole Blood
+S0218	D016	Whole Blood
+S0219	D054	Thyroid
+S0220	D068	Skin - Sun Exposed (Lower leg)
+S0221	D055	Whole Blood
+S0222	D071	Adipose - Subcutaneous
+S0223	D083	Skin - Sun Exposed (Lower leg)
+S0224	D059	Muscle - Skeletal
+S0225	D028	Skin - Sun Exposed (Lower leg)
+S0226	D030	Thyroid
+S0227	D040	Adipose - Subcutaneous
+S0228	D026	Skin - Sun Exposed (Lower leg)
+S0229	D020	Adipose - Subcutaneous
+S0230	D077	Whole Blood
+S0231	D096	Skin - Sun Exposed (Lower leg)
+S0232	D033	Skin - Sun Exposed (Lower leg)
+S0233	D039	Adipose - Subcutaneous
+S0234	D053	Muscle - Skeletal
+S0235	D032	Skin - Sun Exposed (Lower leg)
+S0236	D046	Muscle - Skeletal
+S0237	D022	Whole Blood
+S0238	D080	Whole Blood
+S0239	D088	Whole Blood
+S0240	D040	Muscle - Skeletal
+S0241	D090	Skin - Sun Exposed (Lower leg)
+S0242	D085	Muscle - Skeletal
+S0243	D016	Muscle - Skeletal
+S0244	D018	Whole Blood
+S0245	D075	Skin - Sun Exposed (Lower leg)
+S0246	D069	Whole Blood
+S0247	D054	Muscle - Skeletal
+S0248	D070	Whole Blood
+S0249	D067	Whole Blood
+S0250	D088	Thyroid
+S0251	D026	Muscle - Skeletal
+S0252	D041	Muscle - Skeletal
+S0253	D057	Adipose - Subcutaneous
+S0254	D067	Muscle - Skeletal
+S0255	D096	Muscle - Skeletal
+S0256	D099	Muscle - Skeletal
+S0257	D061	Whole Blood
+S0258	D058	Thyroid
+S0259	D058	Whole Blood
+S0260	D004	Skin - Sun Exposed (Lower leg)
+S0261	D051	Skin - Sun Exposed (Lower leg)
+S0262	D076	Whole Blood
+S0263	D004	Adipose - Subcutaneous
+S0264	D066	Whole Blood
+S0265	D022	Adipose - Subcutaneous
+S0266	D021	Skin - Sun Exposed (Lower leg)
+S0267	D061	Skin - Sun Exposed (Lower leg)
+S0268	D018	Thyroid
+S0269	D074	Whole Blood
+S0270	D050	Adipose - Subcutaneous
+S0271	D024	Whole Blood
+S0272	D058	Skin - Sun Exposed (Lower leg)
+S0273	D042	Muscle - Skeletal
+S0274	D097	Muscle - Skeletal
+S0275	D064	Skin - Sun Exposed (Lower leg)
+S0276	D015	Whole Blood
+S0277	D001	Skin - Sun Exposed (Lower leg)
+S0278	D049	Whole Blood
+S0279	D010	Thyroid
+S0280	D045	Whole Blood
+S0281	D087	Adipose - Subcutaneous
+S0282	D073	Skin - Sun Exposed (Lower leg)
+S0283	D047	Skin - Sun Exposed (Lower leg)
+S0284	D036	Adipose - Subcutaneous
+S0285	D049	Adipose - Subcutaneous
+S0286	D009	Thyroid
+S0287	D032	Adipose - Subcutaneous
+S0288	D038	Skin - Sun Exposed (Lower leg)
+S0289	D016	Thyroid
+S0290	D040	Skin - Sun Exposed (Lower leg)
+S0291	D044	Muscle - Skeletal
+S0292	D041	Thyroid
+S0293	D047	Adipose - Subcutaneous
+S0294	D008	Adipose - Subcutaneous
+S0295	D098	Muscle - Skeletal
+S0296	D090	Muscle - Skeletal
+S0297	D020	Muscle - Skeletal
+S0298	D006	Whole Blood
+S0299	D001	Adipose - Subcutaneous
+S0300	D002	Muscle - Skeletal
+S0301	D092	Whole Blood
+S0302	D033	Thyroid
+S0303	D057	Muscle - Skeletal
+S0304	D065	Skin - Sun Exposed (Lower leg)
+S0305	D072	Skin - Sun Exposed (Lower leg)
+S0306	D011	Adipose - Subcutaneous
+S0307	D093	Muscle - Skeletal
+S0308	D053	Thyroid
+S0309	D012	Muscle - Skeletal
+S0310	D077	Skin - Sun Exposed (Lower leg)
+S0311	D034	Thyroid
+S0312	D010	Adipose - Subcutaneous
+S0313	D070	Muscle - Skeletal
+S0314	D064	Adipose - Subcutaneous
+S0315	D099	Skin - Sun Exposed (Lower leg)
+S0316	D009	Whole Blood
+S0317	D048	Thyroid
+S0318	D044	Thyroid
+S0319	D070	Adipose - Subcutaneous
+S0320	D047	Muscle - Skeletal
+S0321	D047	Thyroid
+S0322	D028	Thyroid
+S0323	D022	Thyroid
+S0324	D024	Skin - Sun Exposed (Lower leg)
+S0325	D027	Muscle - Skeletal
+S0326	D087	Whole Blood
+S0327	D030	Muscle - Skeletal
+S0328	D016	Adipose - Subcutaneous
+S0329	D044	Whole Blood
+S0330	D025	Muscle - Skeletal
+S0331	D067	Skin - Sun Exposed (Lower leg)
+S0332	D029	Thyroid
+S0333	D092	Muscle - Skeletal
+S0334	D072	Adipose - Subcutaneous
+S0335	D029	Skin - Sun Exposed (Lower leg)
+S0336	D008	Skin - Sun Exposed (Lower leg)
+S0337	D054	Skin - Sun Exposed (Lower leg)
+S0338	D023	Muscle - Skeletal
+S0339	D053	Whole Blood
+S0340	D062	Skin - Sun Exposed (Lower leg)
+S0341	D042	Thyroid
+S0342	D064	Thyroid
+S0343	D003	Muscle - Skeletal
+S0344	D088	Adipose - Subcutaneous
+S0345	D007	Thyroid
+S0346	D097	Thyroid
+S0347	D095	Whole Blood
+S0348	D089	Skin - Sun Exposed (Lower leg)
+S0349	D067	Adipose - Subcutaneous
+S0350	D007	Whole Blood
+S0351	D027	Thyroid
+S0352	D062	Thyroid
+S0353	D032	Muscle - Skeletal
+S0354	D087	Muscle - Skeletal
+S0355	D035	Muscle - Skeletal
+S0356	D013	Muscle - Skeletal
+S0357	D083	Whole Blood
+S0358	D060	Muscle - Skeletal
+S0359	D052	Thyroid
+S0360	D048	Skin - Sun Exposed (Lower leg)
+S0361	D064	Whole Blood
+S0362	D093	Thyroid
+S0363	D036	Skin - Sun Exposed (Lower leg)
+S0364	D042	Skin - Sun Exposed (Lower leg)
+S0365	D090	Thyroid
+S0366	D098	Thyroid
+S0367	D016	Skin - Sun Exposed (Lower leg)
+S0368	D078	Muscle - Skeletal
+S0369	D069	Adipose - Subcutaneous
+S0370	D025	Skin - Sun Exposed (Lower leg)
+S0371	D055	Skin - Sun Exposed (Lower leg)
+S0372	D055	Adipose - Subcutaneous
+S0373	D024	Thyroid
+S0374	D037	Skin - Sun Exposed (Lower leg)
+S0375	D033	Adipose - Subcutaneous
+S0376	D097	Whole Blood
+S0377	D100	Muscle - Skeletal
+S0378	D061	Muscle - Skeletal
+S0379	D025	Whole Blood
+S0380	D091	Thyroid
+S0381	D019	Thyroid
+S0382	D086	Adipose - Subcutaneous
+S0383	D074	Adipose - Subcutaneous
+S0384	D001	Thyroid
+S0385	D015	Thyroid
+S0386	D050	Skin - Sun Exposed (Lower leg)
+S0387	D011	Whole Blood
+S0388	D065	Whole Blood
+S0389	D022	Muscle - Skeletal
+S0390	D035	Thyroid
+S0391	D049	Muscle - Skeletal
+S0392	D071	Thyroid
+S0393	D019	Skin - Sun Exposed (Lower leg)
+S0394	D062	Adipose - Subcutaneous
+S0395	D045	Adipose - Subcutaneous
+S0396	D027	Whole Blood
+S0397	D068	Whole Blood
+S0398	D061	Thyroid
+S0399	D072	Whole Blood
+S0400	D085	Whole Blood
+S0401	D015	Adipose - Subcutaneous
+S0402	D079	Whole Blood
+S0403	D075	Adipose - Subcutaneous
+S0404	D044	Skin - Sun Exposed (Lower leg)
+S0405	D055	Muscle - Skeletal
+S0406	D063	Whole Blood
+S0407	D039	Thyroid
+S0408	D059	Skin - Sun Exposed (Lower leg)
+S0409	D063	Skin - Sun Exposed (Lower leg)
+S0410	D089	Muscle - Skeletal
+S0411	D086	Thyroid
+S0412	D024	Muscle - Skeletal
+S0413	D056	Whole Blood
+S0414	D085	Adipose - Subcutaneous
+S0415	D068	Muscle - Skeletal
+S0416	D038	Muscle - Skeletal
+S0417	D047	Whole Blood
+S0418	D070	Thyroid
+S0419	D052	Adipose - Subcutaneous
+S0420	D082	Skin - Sun Exposed (Lower leg)
+S0421	D071	Skin - Sun Exposed (Lower leg)
+S0422	D056	Adipose - Subcutaneous
+S0423	D094	Muscle - Skeletal
+S0424	D091	Whole Blood
+S0425	D015	Skin - Sun Exposed (Lower leg)
+S0426	D084	Muscle - Skeletal
+S0427	D052	Whole Blood
+S0428	D072	Muscle - Skeletal
+S0429	D077	Adipose - Subcutaneous
+S0430	D038	Thyroid
+S0431	D003	Adipose - Subcutaneous
+S0432	D079	Thyroid
+S0433	D073	Muscle - Skeletal
+S0434	D080	Skin - Sun Exposed (Lower leg)
+S0435	D099	Thyroid
+S0436	D001	Whole Blood
+S0437	D056	Skin - Sun Exposed (Lower leg)
+S0438	D088	Muscle - Skeletal
+S0439	D014	Muscle - Skeletal
+S0440	D078	Skin - Sun Exposed (Lower leg)
+S0441	D074	Thyroid
+S0442	D009	Muscle - Skeletal
+S0443	D066	Adipose - Subcutaneous
+S0444	D055	Thyroid
+S0445	D090	Adipose - Subcutaneous
+S0446	D014	Thyroid
+S0447	D051	Muscle - Skeletal
+S0448	D027	Adipose - Subcutaneous
+S0449	D080	Adipose - Subcutaneous
+S0450	D080	Thyroid
+S0451	D089	Adipose - Subcutaneous
+S0452	D013	Thyroid
+S0453	D100	Thyroid
+S0454	D022	Skin - Sun Exposed (Lower leg)
+S0455	D018	Adipose - Subcutaneous
+S0456	D034	Adipose - Subcutaneous
+S0457	D020	Skin - Sun Exposed (Lower leg)
+S0458	D018	Skin - Sun Exposed (Lower leg)
+S0459	D068	Thyroid
+S0460	D098	Whole Blood
+S0461	D071	Muscle - Skeletal
+S0462	D029	Whole Blood
+S0463	D086	Whole Blood
+S0464	D036	Thyroid
+S0465	D017	Adipose - Subcutaneous
+S0466	D034	Muscle - Skeletal
+S0467	D060	Skin - Sun Exposed (Lower leg)
+S0468	D067	Thyroid
+S0469	D100	Skin - Sun Exposed (Lower leg)
+S0470	D082	Adipose - Subcutaneous
+S0471	D035	Adipose - Subcutaneous
+S0472	D013	Skin - Sun Exposed (Lower leg)
+S0473	D039	Muscle - Skeletal
+S0474	D062	Whole Blood
+S0475	D019	Adipose - Subcutaneous
+S0476	D056	Thyroid
+S0477	D059	Whole Blood
+S0478	D094	Skin - Sun Exposed (Lower leg)
+S0479	D033	Muscle - Skeletal
+S0480	D046	Thyroid
+S0481	D094	Thyroid
+S0482	D049	Thyroid
+S0483	D082	Muscle - Skeletal
+S0484	D065	Muscle - Skeletal
+S0485	D057	Thyroid
+S0486	D039	Whole Blood
+S0487	D077	Muscle - Skeletal
+S0488	D018	Muscle - Skeletal
+S0489	D093	Adipose - Subcutaneous
+S0490	D002	Adipose - Subcutaneous
+S0491	D006	Muscle - Skeletal
+S0492	D056	Muscle - Skeletal
+S0493	D003	Whole Blood
+S0494	D080	Muscle - Skeletal
+S0495	D009	Skin - Sun Exposed (Lower leg)
+S0496	D070	Skin - Sun Exposed (Lower leg)
+S0497	D004	Muscle - Skeletal
+S0498	D050	Muscle - Skeletal
+S0499	D034	Skin - Sun Exposed (Lower leg)
+S0500	D075	Whole Blood

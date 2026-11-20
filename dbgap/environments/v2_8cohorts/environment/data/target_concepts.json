@@ -1,0 +1,1114 @@
+[
+ {
+  "concept": "cac_score_1",
+  "description": "Coronary artery calcification (CAC) score using Agatston scoring of CT scan(s) of coronary arteries",
+  "data_type": "decimal",
+  "units": null,
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "CHS",
+   "FHS",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "cac_volume_1",
+  "description": "Coronary artery calcium volume using CT scan(s) of coronary arteries",
+  "data_type": "decimal",
+  "units": "cubic millimeters",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "FHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "carotid_plaque_1",
+  "description": "Presence or absence of carotid plaque.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Plaque not present"
+   },
+   {
+    "code": "1",
+    "value": "Plaque present"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "carotid_stenosis_1",
+  "description": "Extent of narrowing of the carotid artery.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "None"
+   },
+   {
+    "code": "1",
+    "value": "1%-24%"
+   },
+   {
+    "code": "2",
+    "value": "25%-49%"
+   },
+   {
+    "code": "3",
+    "value": "50%-74%"
+   },
+   {
+    "code": "4",
+    "value": "75%-99%"
+   },
+   {
+    "code": "5",
+    "value": "100%"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "CHS",
+   "FHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "cimt_1",
+  "description": "Common carotid intima-media thickness, calculated as the mean of two values: mean of multiple thickness estimates from the left far wall and from the right far wall.",
+  "data_type": "decimal",
+  "units": "mm",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "FHS",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "cimt_2",
+  "description": "Common carotid intima-media thickness, calculated as the mean of four values: maximum of multiple thickness estimates from the left far wall, left near wall, right far wall, and right near wall.",
+  "data_type": "decimal",
+  "units": "mm",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "FHS",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "angina_prior_1",
+  "description": "An indicator of whether a subject had an angina event prior to the baseline visit.",
+  "data_type": "encoded",
+  "units": "angina_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a history of angina before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a history of angina before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "CHS",
+   "FHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "cabg_prior_1",
+  "description": "An indicator of whether a subject had a coronary artery bypass graft (CABG) procedure prior to the start of the baseline visit.",
+  "data_type": "encoded",
+  "units": "cabg_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a CABG procedure before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a CABG procedure before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "FHS",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "coronary_angioplasty_prior_1",
+  "description": "An indicator of whether a subject had a coronary angioplasty procedure prior to the start of the baseline visit.",
+  "data_type": "encoded",
+  "units": "coronary_angioplasty_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a coronary angioplasty procedure before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a coronary angioplasty procedure before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "mi_prior_1",
+  "description": "An indicator of whether a subject had a myocardial infarction (MI) prior to the start of the baseline visit.",
+  "data_type": "encoded",
+  "units": "mi_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a history of MI before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a history of MI before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "FHS",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "pad_prior_1",
+  "description": "An indicator of whether a subject had peripheral arterial disease prior to the baseline visit.",
+  "data_type": "encoded",
+  "units": "pad_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a history of PAD before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a history of PAD before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "FHS",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "current_smoker_baseline_1",
+  "description": "Indicates whether subject currently smokes cigarettes.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Does not currently smoke cigarettes"
+   },
+   {
+    "code": "1",
+    "value": "Currently smokes cigarettes"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "ever_smoker_baseline_1",
+  "description": "Indicates whether subject ever regularly smoked cigarettes.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Never a cigarette smoker"
+   },
+   {
+    "code": "1",
+    "value": "Current or former cigarette smoker"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "height_baseline_1",
+  "description": "Body height at baseline.",
+  "data_type": "decimal",
+  "units": "cm",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "weight_baseline_1",
+  "description": "Body weight at baseline.",
+  "data_type": "decimal",
+  "units": "kg",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "basophil_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of basophils in the blood (bld).",
+  "data_type": "decimal",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "eosinophil_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of eosinophils in the blood (bld).",
+  "data_type": "decimal",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "hematocrit_vfr_bld_1",
+  "description": "Measurement of hematocrit, the fraction of volume (vfr) of blood (bld) that is composed of red blood cells.",
+  "data_type": "decimal",
+  "units": "% = percentage",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "hemoglobin_mcnc_bld_1",
+  "description": "Measurement of mass per volume, or mass concentration (mcnc), of hemoglobin in the blood (bld).",
+  "data_type": "decimal",
+  "units": "g / dL = grams per deciliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "lymphocyte_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of lymphocytes in the blood (bld).",
+  "data_type": "decimal",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "mch_entmass_rbc_1",
+  "description": "Measurement of the average mass (entmass) of hemoglobin per red blood cell(rbc), known as mean corpuscular hemoglobin (MCH).",
+  "data_type": "decimal",
+  "units": "pg = picogram",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "mchc_mcnc_rbc_1",
+  "description": "Measurement of the mass concentration (mcnc) of hemoglobin in a given volume of packed red blood cells (rbc), known as mean corpuscular hemoglobin concentration (MCHC).",
+  "data_type": "decimal",
+  "units": "g /dL = grams per deciliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "mcv_entvol_rbc_1",
+  "description": "Measurement of the average volume (entvol) of red blood cells (rbc), known as mean corpuscular volume (MCV).",
+  "data_type": "decimal",
+  "units": "fL = femtoliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "monocyte_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of monocytes in the blood (bld).",
+  "data_type": "decimal",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "neutrophil_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of neutrophils in the blood (bld).",
+  "data_type": "decimal",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "platelet_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of platelets in the blood (bld).",
+  "data_type": "integer",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "pmv_entvol_bld_1",
+  "description": "Measurement of the mean volume (entvol) of platelets in the blood (bld), known as mean platelet volume (MPV or PMV).",
+  "data_type": "decimal",
+  "units": "fL = femtoliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "FHS",
+   "JHS"
+  ]
+ },
+ {
+  "concept": "rbc_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of red blood cells in the blood (bld).",
+  "data_type": "decimal",
+  "units": "millions / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "rdw_ratio_rbc_1",
+  "description": "Measurement of the ratio of variation in width to the mean width of the red blood cell (rbc) volume distribution curve taken at +/- 1 CV, known as red cell distribution width (RDW).",
+  "data_type": "decimal",
+  "units": "% = percentage",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "FHS",
+   "HCHS_SOL",
+   "JHS"
+  ]
+ },
+ {
+  "concept": "wbc_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of white blood cells in the blood (bld).",
+  "data_type": "decimal",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "antihypertensive_meds_1",
+  "description": "Indicator for use of antihypertensive medication at the time of blood pressure measurement.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Not taking antihypertensive medication"
+   },
+   {
+    "code": "1",
+    "value": "Taking antihypertensive medication"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "bp_diastolic_1",
+  "description": "Resting diastolic blood pressure from the upper arm in a clinical setting.",
+  "data_type": "decimal",
+  "units": "mmHg",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "bp_systolic_1",
+  "description": "Resting systolic blood pressure from the upper arm in a clinical setting.",
+  "data_type": "decimal",
+  "units": "mmHg",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "hispanic_or_latino_1",
+  "description": "Indicator of reported Hispanic or Latino ethnicity.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "both",
+    "value": "ethnicity component dbGaP variable values for a subject were inconsistent/contradictory (e.g. over multiple visits)"
+   },
+   {
+    "code": "HL",
+    "value": "Hispanic or Latino"
+   },
+   {
+    "code": "notHL",
+    "value": "not Hispanic or Latino"
+   }
+  ],
+  "requires_age_at_measurement": false,
+  "cohorts_to_map": [
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "hispanic_subgroup_1",
+  "description": "classification of Hispanic/Latino background for Hispanic/Latino subjects where country or region of origin information is available",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "CentralAmerican",
+    "value": "Central American"
+   },
+   {
+    "code": "CostaRican",
+    "value": "from Costa Rica"
+   },
+   {
+    "code": "Cuban",
+    "value": "Cuban"
+   },
+   {
+    "code": "Dominican",
+    "value": "Dominican"
+   },
+   {
+    "code": "Mexican",
+    "value": "Mexican"
+   },
+   {
+    "code": "PuertoRican",
+    "value": "Puerto Rican"
+   },
+   {
+    "code": "SouthAmerican",
+    "value": "South American"
+   }
+  ],
+  "requires_age_at_measurement": false,
+  "cohorts_to_map": [
+   "HCHS_SOL",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "race_us_1",
+  "description": "Reported race of participant according to the United States administrative definition of race.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "AI_AN",
+    "value": "American Indian, Alaskan Native, or Native American"
+   },
+   {
+    "code": "Asian",
+    "value": "Asian"
+   },
+   {
+    "code": "Black",
+    "value": "Black or African American"
+   },
+   {
+    "code": "HI_PI",
+    "value": "Native Hawaiian or other Pacific Islander"
+   },
+   {
+    "code": "Multiple",
+    "value": "More than one race"
+   },
+   {
+    "code": "Other",
+    "value": "Other race"
+   },
+   {
+    "code": "White",
+    "value": "White or Caucasian"
+   }
+  ],
+  "requires_age_at_measurement": false,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "cd40_1",
+  "description": "Cluster of differentiation 40 ligand (CD40) concentration in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "FHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "crp_1",
+  "description": "C-reactive protein (CRP) concentration in blood.",
+  "data_type": "decimal",
+  "units": "mg / L",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "eselectin_1",
+  "description": "E-selectin concentration in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "MESA"
+  ]
+ },
+ {
+  "concept": "icam1_1",
+  "description": "Intercellular adhesion molecule 1 (ICAM1) concentration in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "il10_1",
+  "description": "Interleukin 10 (IL10) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "MESA"
+  ]
+ },
+ {
+  "concept": "il18_1",
+  "description": "Interleukin 18 (IL18) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "FHS"
+  ]
+ },
+ {
+  "concept": "il6_1",
+  "description": "Interleukin 6 (IL6) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "isoprostane_8_epi_pgf2a_1",
+  "description": "Isoprostane 8-epi-prostaglandin F2 alpha (8-epi-PGF2a) concentration in urine.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "FHS"
+  ]
+ },
+ {
+  "concept": "lppla2_act_1",
+  "description": "Activity of lipoprotein-associated phospholipase A2 (LP-PLA2), also known as platelet-activating factor acetylhydrolase, measured in blood.",
+  "data_type": "decimal",
+  "units": "nmol / min / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "CHS",
+   "FHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "lppla2_mass_1",
+  "description": "Mass of lipoprotein-associated phospholipase A2 (LP-PLA2), also known as platelet-activating factor acetylhydrolase, measured in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "CHS",
+   "FHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "mcp1_1",
+  "description": "Monocyte chemoattractant protein-1 (MCP1), also known as C-C motif chemokine ligand 2, concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "FHS"
+  ]
+ },
+ {
+  "concept": "mmp9_1",
+  "description": "Matrix metalloproteinase 9 (MMP9) concentration in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "MESA"
+  ]
+ },
+ {
+  "concept": "mpo_1",
+  "description": "Myeloperoxidase (MPO) concentration in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "FHS"
+  ]
+ },
+ {
+  "concept": "opg_1",
+  "description": "Osteoprotegerin (OPG) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pmol / L",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "FHS"
+  ]
+ },
+ {
+  "concept": "pselectin_1",
+  "description": "P-selectin concentration in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "FHS"
+  ]
+ },
+ {
+  "concept": "tnfa_1",
+  "description": "Tumor necrosis factor alpha (TNFa) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "FHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "tnfa_r1_1",
+  "description": "Tumor necrosis factor alpha receptor 1 (TNFa-R1) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "MESA"
+  ]
+ },
+ {
+  "concept": "tnfr2_1",
+  "description": "Tumor necrosis factor receptor 2 (TNFR2) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "FHS"
+  ]
+ },
+ {
+  "concept": "fasting_lipids_1",
+  "description": "Indicates whether participant fasted for at least eight hours prior to blood draw to measure lipids phenotypes.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Participant did not fast, or fasted for fewer than eight hours prior to measurement of lipids phenotypes."
+   },
+   {
+    "code": "1",
+    "value": "Participant fasted for at least eight hours prior to measurement of lipids phenotypes."
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "hdl_1",
+  "description": "Blood mass concentration of high-density lipoprotein cholesterol",
+  "data_type": "decimal",
+  "units": "mg/dL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "lipid_lowering_medication_1",
+  "description": "Indicates whether participant was taking any lipid-lowering medication at blood draw to measure lipids phenotypes",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Participant was not taking lipid-lowering medication."
+   },
+   {
+    "code": "1",
+    "value": "Participant was taking lipid-lowering medication."
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "total_cholesterol_1",
+  "description": "Blood mass concentration of total cholesterol",
+  "data_type": "decimal",
+  "units": "mg/dL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "triglycerides_1",
+  "description": "Blood mass concentration of triglycerides",
+  "data_type": "decimal",
+  "units": "mg/dL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "concept": "sleep_duration_1",
+  "description": "Usual amount of time slept per day.",
+  "data_type": "decimal",
+  "units": "hours/day",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "concept": "vte_prior_history_1",
+  "description": "An indicator of whether a subject had a venous thromboembolism (VTE) event prior to the start of the medical review process (including self-reported events).",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "did not have prior VTE event"
+   },
+   {
+    "code": "1",
+    "value": "had prior VTE event"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "FHS",
+   "WHI"
+  ]
+ }
+]

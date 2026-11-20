@@ -1,0 +1,710 @@
+[
+ {
+  "description": "An indicator of whether a subject had an angina event (that was verified by adjudication or by medical professionals) during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Angina event did not occur during follow-up"
+   },
+   {
+    "code": "1",
+    "value": "Angina event occurred during follow-up"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "angina_incident_1",
+  "cohorts_to_map": [
+   "FHS",
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether a subject had an angina event prior to the baseline visit.",
+  "data_type": "encoded",
+  "units": "angina_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a history of angina before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a history of angina before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "angina_prior_1",
+  "cohorts_to_map": [
+   "CHS",
+   "COPDGene",
+   "FHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "description": "Indicator for use of antihypertensive medication at the time of blood pressure measurement.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Not taking antihypertensive medication"
+   },
+   {
+    "code": "1",
+    "value": "Taking antihypertensive medication"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "antihypertensive_meds_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "Amish",
+   "CARDIA",
+   "CFS",
+   "CHS",
+   "FHS",
+   "GENOA",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "SAS",
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether a subject had a coronary artery bypass graft (CABG) procedure (that was verified by adjudication or by medical professionals) during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "CABG procedure did not occur during follow-up"
+   },
+   {
+    "code": "1",
+    "value": "CABG procedure occurred during follow-up"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "cabg_incident_1",
+  "cohorts_to_map": [
+   "FHS",
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether a subject had a coronary artery bypass graft (CABG) procedure prior to the start of the baseline visit.",
+  "data_type": "encoded",
+  "units": "cabg_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a CABG procedure before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a CABG procedure before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "cabg_prior_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "COPDGene",
+   "FHS",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "description": "Age of subject at the start of the follow-up period during which atherosclerosis events were reviewed and adjudicated.",
+  "data_type": "decimal",
+  "units": "cad_followup_start_age",
+  "encoded_values": null,
+  "requires_age_at_measurement": false,
+  "concept": "cad_followup_start_age_1",
+  "cohorts_to_map": [
+   "FHS",
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether the cause of death was determined by medical professionals or technicians to be \"definite\" coronary heart disease for subjects who died during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Death did not occur during follow-up, or cause of CHD death was not determined as definite CHD"
+   },
+   {
+    "code": "1",
+    "value": "CHD death occurred during follow-up and was determined as definite"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "chd_death_definite_1",
+  "cohorts_to_map": [
+   "FHS",
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether the cause of death was determined by medical professionals or technicians to be \"probable\" or \"definite\" coronary heart disease for subjects who died during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Death did not occur during follow-up, or cause of CHD death was not determined as definite or probable CHD"
+   },
+   {
+    "code": "1",
+    "value": "CHD death occurred during follow-up and was determined as probable or definite"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "chd_death_probable_1",
+  "cohorts_to_map": [
+   "FHS",
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether a subject had a coronary angioplasty procedure (that was verified by adjudication or by medical professionals) during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Coronary angioplasty procedure did not occur during follow-up"
+   },
+   {
+    "code": "1",
+    "value": "Coronary angioplasty procedure occurred during follow-up"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "coronary_angioplasty_incident_1",
+  "cohorts_to_map": [
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether a subject had a coronary angioplasty procedure prior to the start of the baseline visit.",
+  "data_type": "encoded",
+  "units": "coronary_angioplasty_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a coronary angioplasty procedure before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a coronary angioplasty procedure before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "coronary_angioplasty_prior_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "COPDGene",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether a subject had a coronary revascularization procedure prior to the start of the baseline visit. This includes angioplasty, CABG, and other coronary revascularization procedures.",
+  "data_type": "encoded",
+  "units": "coronary_revascularization_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a coronary revascularization procedure before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a coronary revascularization procedure before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "coronary_revascularization_prior_1",
+  "cohorts_to_map": [
+   "GENOA"
+  ]
+ },
+ {
+  "description": "Indicates whether subject currently smokes cigarettes.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Does not currently smoke cigarettes"
+   },
+   {
+    "code": "1",
+    "value": "Currently smokes cigarettes"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "current_smoker_baseline_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "Amish",
+   "BAGS",
+   "CARDIA",
+   "CFS",
+   "CHS",
+   "COPDGene",
+   "CRA",
+   "FHS",
+   "GALAII",
+   "GENOA",
+   "GeneSTAR",
+   "HCHS_SOL",
+   "HVH",
+   "JHS",
+   "MESA",
+   "Mayo_VTE_GENEVA",
+   "Mayo_VTE_TOPMed",
+   "SAGE",
+   "SAS",
+   "WGHS",
+   "WHI"
+  ]
+ },
+ {
+  "description": "Indicates whether subject ever regularly smoked cigarettes.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Never a cigarette smoker"
+   },
+   {
+    "code": "1",
+    "value": "Current or former cigarette smoker"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "ever_smoker_baseline_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "BAGS",
+   "CARDIA",
+   "CFS",
+   "CHS",
+   "COPDGene",
+   "CRA",
+   "FHS",
+   "GENOA",
+   "GeneSTAR",
+   "HCHS_SOL",
+   "HVH",
+   "JHS",
+   "MESA",
+   "Mayo_VTE_GENEVA",
+   "Mayo_VTE_TOPMed",
+   "SAS",
+   "WGHS",
+   "WHI"
+  ]
+ },
+ {
+  "description": "Indicates whether participant fasted for at least eight hours prior to blood draw to measure lipids phenotypes.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Participant did not fast, or fasted for fewer than eight hours prior to measurement of lipids phenotypes."
+   },
+   {
+    "code": "1",
+    "value": "Participant fasted for at least eight hours prior to measurement of lipids phenotypes."
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "fasting_lipids_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "Amish",
+   "CARDIA",
+   "CFS",
+   "CHS",
+   "FHS",
+   "GENOA",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "SAS"
+  ]
+ },
+ {
+  "description": "Indicator of reported Hispanic or Latino ethnicity.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "both",
+    "value": "ethnicity component dbGaP variable values for a subject were inconsistent/contradictory (e.g. over multiple visits)"
+   },
+   {
+    "code": "HL",
+    "value": "Hispanic or Latino"
+   },
+   {
+    "code": "notHL",
+    "value": "not Hispanic or Latino"
+   }
+  ],
+  "requires_age_at_measurement": false,
+  "concept": "hispanic_or_latino_1",
+  "cohorts_to_map": [
+   "BAGS",
+   "CCAF",
+   "CFS",
+   "CHS",
+   "COPDGene",
+   "CRA",
+   "FHS",
+   "GALAII",
+   "GENOA",
+   "HCHS_SOL",
+   "HVH",
+   "MESA",
+   "MGH",
+   "Mayo_VTE_GENEVA",
+   "Mayo_VTE_TOPMed",
+   "Partners",
+   "VAFAR",
+   "VU",
+   "WHI"
+  ]
+ },
+ {
+  "description": "classification of Hispanic/Latino background for Hispanic/Latino subjects where country or region of origin information is available",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "CentralAmerican",
+    "value": "Central American"
+   },
+   {
+    "code": "CostaRican",
+    "value": "from Costa Rica"
+   },
+   {
+    "code": "Cuban",
+    "value": "Cuban"
+   },
+   {
+    "code": "Dominican",
+    "value": "Dominican"
+   },
+   {
+    "code": "Mexican",
+    "value": "Mexican"
+   },
+   {
+    "code": "PuertoRican",
+    "value": "Puerto Rican"
+   },
+   {
+    "code": "SouthAmerican",
+    "value": "South American"
+   }
+  ],
+  "requires_age_at_measurement": false,
+  "concept": "hispanic_subgroup_1",
+  "cohorts_to_map": [
+   "CRA",
+   "HCHS_SOL",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "description": "Indicates whether participant was taking any lipid-lowering medication at blood draw to measure lipids phenotypes",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Participant was not taking lipid-lowering medication."
+   },
+   {
+    "code": "1",
+    "value": "Participant was taking lipid-lowering medication."
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "lipid_lowering_medication_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "Amish",
+   "CFS",
+   "CHS",
+   "FHS",
+   "GENOA",
+   "HCHS_SOL",
+   "JHS",
+   "MESA"
+  ]
+ },
+ {
+  "description": "An indicator of whether a subject had a myocardial infarction (MI) event (that was verified by adjudication or by medical professionals) during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "MI event did not occur during follow-up"
+   },
+   {
+    "code": "1",
+    "value": "MI event occurred during follow-up"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "mi_incident_1",
+  "cohorts_to_map": [
+   "FHS",
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether a subject had a myocardial infarction (MI) prior to the start of the baseline visit.",
+  "data_type": "encoded",
+  "units": "mi_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a history of MI before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a history of MI before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "mi_prior_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "Amish",
+   "CHS",
+   "COPDGene",
+   "FHS",
+   "GENOA",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether a subject had peripheral arterial disease (that was verified by adjudication or by medical professionals) during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "No diagnosis of PAD during follow-up"
+   },
+   {
+    "code": "1",
+    "value": "PAD was diagnosed during follow-up"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "pad_incident_1",
+  "cohorts_to_map": [
+   "FHS",
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether a subject had peripheral arterial disease prior to the baseline visit.",
+  "data_type": "encoded",
+  "units": "pad_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a history of PAD before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a history of PAD before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "pad_prior_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "COPDGene",
+   "FHS",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "description": "Reported race of participant according to the United States administrative definition of race.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "AI_AN",
+    "value": "American Indian, Alaskan Native, or Native American"
+   },
+   {
+    "code": "Asian",
+    "value": "Asian"
+   },
+   {
+    "code": "Black",
+    "value": "Black or African American"
+   },
+   {
+    "code": "HI_PI",
+    "value": "Native Hawaiian or other Pacific Islander"
+   },
+   {
+    "code": "Multiple",
+    "value": "More than one race"
+   },
+   {
+    "code": "Other",
+    "value": "Other race"
+   },
+   {
+    "code": "White",
+    "value": "White or Caucasian"
+   }
+  ],
+  "requires_age_at_measurement": false,
+  "concept": "race_us_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "Amish",
+   "CARDIA",
+   "CCAF",
+   "CFS",
+   "CHS",
+   "COPDGene",
+   "DHS",
+   "FHS",
+   "GALAII",
+   "GENOA",
+   "GOLDN",
+   "GeneSTAR",
+   "HCHS_SOL",
+   "HVH",
+   "JHS",
+   "MESA",
+   "MGH",
+   "Mayo_VTE_GENEVA",
+   "Mayo_VTE_TOPMed",
+   "Partners",
+   "SAGE",
+   "VAFAR",
+   "VU",
+   "WGHS",
+   "WHI"
+  ]
+ },
+ {
+  "description": "Usual amount of time slept per day.",
+  "data_type": "decimal",
+  "units": "hours/day",
+  "encoded_values": null,
+  "requires_age_at_measurement": true,
+  "concept": "sleep_duration_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "CARDIA",
+   "CFS",
+   "CHS",
+   "FHS",
+   "HCHS_SOL",
+   "JHS",
+   "MESA",
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether a subject experienced a venous thromboembolism event (VTE) that was verified by adjudication or by medical professionals.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Not known to ever have a VTE event, either self-reported or from medical records"
+   },
+   {
+    "code": "1",
+    "value": "Experienced a VTE event as verified by adjudication or by medical professionals"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "vte_case_status_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "FHS",
+   "HVH",
+   "Mayo_VTE_GENEVA",
+   "Mayo_VTE_TOPMed",
+   "WHI"
+  ]
+ },
+ {
+  "description": "Age of subject at the start of the follow up period during which venous thromboembolism (VTE) events were reviewed and adjudicated.",
+  "data_type": "decimal",
+  "units": "years",
+  "encoded_values": null,
+  "requires_age_at_measurement": false,
+  "concept": "vte_followup_start_age_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "FHS",
+   "WHI"
+  ]
+ },
+ {
+  "description": "An indicator of whether a subject had a venous thromboembolism (VTE) event prior to the start of the medical review process (including self-reported events).",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "did not have prior VTE event"
+   },
+   {
+    "code": "1",
+    "value": "had prior VTE event"
+   }
+  ],
+  "requires_age_at_measurement": true,
+  "concept": "vte_prior_history_1",
+  "cohorts_to_map": [
+   "ARIC",
+   "CHS",
+   "FHS",
+   "HVH",
+   "WHI"
+  ]
+ }
+]

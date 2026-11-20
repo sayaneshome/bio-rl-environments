@@ -1,0 +1,9 @@
+id: gtex-confounded-de
+category: genomics / statistics
+difficulty: hard
+data_source: GTEx v8 open-access lung gene read counts; donors anonymised; all counts binomially down-sampled
+ground_truth: planted by construction from real GTEx libraries; answer key held privately (not in this repository)
+reward: continuous [0,1]; pass >= 0.90
+calibration: see gtex/README.md (aggregate scores only)
+environment: python3 with numpy, pandas, scipy, scikit-learn, statsmodels; no internet
+max_agent_time_min: 60

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+**/tests/hidden/
+**/solution/
+build/
+data_raw/
+.DS_Store
+*.env

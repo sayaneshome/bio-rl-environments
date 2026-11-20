@@ -1,0 +1,10 @@
+id: dbgap-harmonization-roles
+category: biomedical data curation / epidemiology
+difficulty: hard (defined a priori by phenotype category, not by model failure)
+data_source: dbGaP public tier only (data dictionaries + variable summaries) for 29 TOPMed cohorts; no individual-level data
+hard_set_definition: every TOPMed DCC unit for race/ethnicity, smoking, antihypertensive and lipid medication, fasting, sleep, and all prior/incident cardiovascular events, CHD death, VTE and follow-up-start phenotypes; 26 phenotypes, 237 curator units -> 197 phenotype-cohort pairs
+ground_truth: TOPMed DCC component variables (UW-GAC/topmed-dcc-harmonized-phenotypes); each variable's role (measurement / modifier / selector / age, plus constant-by-design) labelled by Claude Opus reading the curators' R harmonization code; 5 random units spot-checked against the code by hand, all consistent. Known soft spot: timing variables (days since enrolment) vary between age/modifier/measurement.
+roles_in_key: measurement 474, modifier 29, selector 103, age 272; 19 constant-by-design pairs; 56 pairs have supporting variables
+reward: per pair 0.2 age + 0.5 measurement (0.5 table Jaccard + 0.5 variable Jaccard; constant pairs need constant=true) + 0.3 supporting Jaccard; pairs without curator supporting variables use 0.25 age + 0.75 measurement, minus 0.1 for spurious supporting variables. Mean over 197 pairs; pass >= 0.70
+calibration: keyword baseline 0.359; curator variables with roles stripped 0.823; curator key 1.000
+environment: python3 with pandas, numpy, scikit-learn; no internet
