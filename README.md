@@ -21,7 +21,7 @@ Agentic RL environments and benchmarks for biomedical data work, built on open d
 - **The GTEx tasks are solved.** Their answers were planted, so a careful analyst (or model) can reconstruct them. They are useful as training gyms, because naive methods score 0.3–0.7.
 - **The dbGaP tasks are harder.** The answers are real expert curation decisions. On the role-scored version, Opus, Fable and Sonnet all score 0.14 (Haiku 0.00) on finding the variables that correct, screen or select data, and under 0.5 on adjudicated event phenotypes.
 
-All evaluations use Anthropic's Claude models through Claude Code. Any Claude model can be run blind with [`dbgap/tools/run_claude_agent.py`](dbgap/tools/run_claude_agent.py).
+Scoring is deterministic code first. A validated Claude LLM judge (shadow mode) also credits equally valid alternative answers on dbGaP: with it, Opus reaches 0.77, Fable 0.78, Sonnet 0.75 and Haiku 0.50. All evaluations use Anthropic's Claude models through Claude Code. Any Claude model can be run blind with [`dbgap/tools/run_claude_agent.py`](dbgap/tools/run_claude_agent.py).
 
 ## What is not in this repository
 To keep the benchmarks usable for evaluation, **answer keys, reference solutions, expert notes and raw model outputs are held privately**. The graders (`tests/test_outputs.py`) expect a `tests/hidden/key.json` that is not included.

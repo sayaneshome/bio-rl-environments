@@ -1,0 +1,38 @@
+{
+ "rubric": "dbgap-judge-1.0",
+ "judge_model": "opus",
+ "probes": 50,
+ "accuracy_rep1": 1.0,
+ "abstention_rate_rep1": 0.0,
+ "false_pass": "0/32",
+ "false_pass_upper95_rule_of_three": 0.094,
+ "false_fail": "0/18",
+ "order_flip_rate": 0.0,
+ "repeat_agreement": 1.0,
+ "by_kind": {
+  "age_only": 1.0,
+  "cleaning_dropped": 1.0,
+  "duplicate_copy": 1.0,
+  "duplicate_copy_INVALID_relabelled": 1.0,
+  "identical": 1.0,
+  "wrong_phenotype": 1.0
+ },
+ "probe_correction": "4 'duplicate_copy' probes (all WHI) matched baseline self-report and adjudicated follow-up variables that share a name; they are not copies. Relabelled NOT_EQUIVALENT (judge was correct). See error_notebook.md.",
+ "confusion_rep1": {
+  "EQUIVALENT": {
+   "EQUIVALENT": 18,
+   "MINOR_DIFFERENCE/NOT_EQUIVALENT": 0,
+   "NOT_EQUIVALENT": 0
+  },
+  "MINOR_DIFFERENCE": {
+   "EQUIVALENT": 0,
+   "MINOR_DIFFERENCE/NOT_EQUIVALENT": 7,
+   "NOT_EQUIVALENT": 0
+  },
+  "NOT_EQUIVALENT": {
+   "EQUIVALENT": 0,
+   "MINOR_DIFFERENCE/NOT_EQUIVALENT": 1,
+   "NOT_EQUIVALENT": 24
+  }
+ }
+}

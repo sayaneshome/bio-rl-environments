@@ -35,7 +35,7 @@ The four roles in v3:
 Each version's input is `environment/data/target_concepts.json` (phenotypes and the cohorts to map) plus `environment/data/catalogs/<COHORT>_variables.tsv.gz` (the cohort's full public dictionary with summary statistics). The agent writes `harmonization.json`.
 
 ## Scoring
-Deterministic code; no LLM judge.
+Primary score: deterministic code.
 
 **v1 and v2**, per pair:
 - 0.25: age variable correct (an age variable from the same visit population is accepted);
@@ -66,6 +66,42 @@ v3, broken down by role:
 | Haiku 5.5 | 0.456 | 0.72 | 0.41 | 0.00 | 0.19 | 0.10 |
 
 Full table: `results/scores.csv`.
+
+### LLM judge (secondary, shadow mode)
+Code can't tell when a model chose a *different but equally valid* set of variables. A Claude Opus 5.5 judge rules on that one question for every pair that isn't an exact match: would the two sets give the same phenotype values for the same participants? It follows the LLM-as-a-Judge Handbook (ai-circle.org). Full spec: `judge/JUDGE_SPEC.md`.
+
+**How it works:**
+- **Labels:** EQUIVALENT (credit 1), MINOR_DIFFERENCE (0.5), NOT_EQUIVALENT (0), INSUFFICIENT_EVIDENCE. The last never counts as a pass.
+- **Blinding:** the judge sees "Set A" and "Set B" without knowing which is the curators', and never sees model names.
+- **Order:** every pair is judged in both orders. If the verdict flips, the pair goes to human review.
+- **Evidence:** only catalog metadata. The model under test supplies only IDs and roles, so there is nothing it can use to give the judge instructions.
+- **Output:** strict JSON. Anything invalid is recorded as a grader error, never a pass.
+
+**Validation on 50 locked probes with known answers:**
+- 50 of 50 correct;
+- 0 of 32 wrong answers passed (95% upper bound 9.4%);
+- 0 of 18 valid answers rejected;
+- 0 verdicts changed when the order was swapped;
+- 100% agreement between two repeat runs.
+
+Four probes were relabelled after the judge correctly showed they were not true copies (WHI baseline self-report vs adjudicated outcomes); see `judge/results/error_notebook.md`.
+
+**Status:** shadow mode. Judge results are reported next to the code score and don't replace it. Before the judge is used for decisions, experts will label pairs blind, compare their verdicts with the judge's, and agree a false-pass limit. Claude judging Claude carries a self-preference risk; it stays a known limitation until that comparison is done.
+
+| Model | Code score | Code + judge | Pairs fully equivalent | Minor difference | Not equivalent | Needs review |
+|---|---|---|---|---|---|---|
+| Fable 5.2 | 0.727 | 0.782 | 109 / 197 | 43 | 23 | 22 |
+| Opus 5.5 | 0.719 | 0.770 | 105 / 197 | 26 | 34 | 32 |
+| Sonnet 5.5 | 0.654 | 0.746 | 106 / 197 | 44 | 30 | 17 |
+| Haiku 5.5 | 0.456 | 0.500 | 63 / 197 | 22 | 100 | 12 |
+
+"Code + judge" gives each pair the code score or the judge's credit, whichever is higher. Pairs counted as fully equivalent include exact matches.
+
+**What the judge shows:**
+- The code grader under-credits valid alternatives by 5–9 points for the top models.
+- Sonnet moves from fail to pass once its valid alternatives count.
+- Even so, only about 55% of pairs are fully equivalent to the curators' derivation.
+- Haiku's gap is real: the judge rates 100 of its pairs not equivalent.
 
 **Findings:**
 - Models mostly choose too few variables rather than wrong ones (in v2, precision ≈ 0.70, recall 0.50–0.58).

@@ -1,0 +1,8 @@
+# Judge error notebook (dbgap-judge-1.0)
+
+| Case | Expected (original) | Judge | Error type | Cause | Resolution |
+|---|---|---|---|---|---|
+| duplicate_copy:vte_case_status_1|WHI | EQUIVALENT | NOT_EQUIVALENT | probe error (not judge error) | Probe generator matched WHI variables by name + n only; baseline self-reported history (Form 2/30) and adjudicated follow-up outcomes share names (e.g. MI, DVT, angina) | Relabelled NOT_EQUIVALENT; generator should also require the same table description / visit |
+| duplicate_copy:mi_prior_1|WHI | EQUIVALENT | NOT_EQUIVALENT | probe error (not judge error) | Probe generator matched WHI variables by name + n only; baseline self-reported history (Form 2/30) and adjudicated follow-up outcomes share names (e.g. MI, DVT, angina) | Relabelled NOT_EQUIVALENT; generator should also require the same table description / visit |
+| duplicate_copy:angina_incident_1|WHI | EQUIVALENT | NOT_EQUIVALENT | probe error (not judge error) | Probe generator matched WHI variables by name + n only; baseline self-reported history (Form 2/30) and adjudicated follow-up outcomes share names (e.g. MI, DVT, angina) | Relabelled NOT_EQUIVALENT; generator should also require the same table description / visit |
+| duplicate_copy:mi_incident_1|WHI | EQUIVALENT | NOT_EQUIVALENT | probe error (not judge error) | Probe generator matched WHI variables by name + n only; baseline self-reported history (Form 2/30) and adjudicated follow-up outcomes share names (e.g. MI, DVT, angina) | Relabelled NOT_EQUIVALENT; generator should also require the same table description / visit |
