@@ -1,0 +1,9 @@
+id: cdisc-adam-derivation
+category: clinical trials / statistical programming
+difficulty: hard
+data_source: CDISC SDTM/ADaM pilot study CDISCPILOT01 (public; distributed via github.com/phuse-org/phuse-scripts). SDTM domains as input; sponsor ADaM define.xml specification for ADSL and ADAE.
+ground_truth: the official pilot ADSL (254 subjects) and ADAE (1,191 events) produced by the study team; 35 derived ADSL variables and 18 derived ADAE variables scored cell by cell.
+reward: 0.6 x ADSL mean variable accuracy + 0.4 x ADAE mean variable accuracy; pass >= 0.90 (fixed before any model run)
+contamination_note: the pilot data are public and widely used (e.g. in open-source ADaM packages), so derivation logic may be familiar to models; the task still requires executing every rule correctly on the data.
+environment: python3 with pandas, numpy; no internet
+calibration: naive copy-from-DM baseline 0.303 (ADSL 0.359, ADAE 0.219); official key 1.000

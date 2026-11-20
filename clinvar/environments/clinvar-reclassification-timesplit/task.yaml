@@ -1,0 +1,8 @@
+id: clinvar-reclassification-timesplit
+category: clinical genomics / variant interpretation
+difficulty: hard
+data_source: ClinVar variant_summary (germline, GRCh38) monthly archives, 2026-06 (input) and 2026-11 (labels); public domain (NCBI)
+ground_truth: 400 variants (200 pathogenic, 200 benign; <=8 per gene; 253 genes) that were Uncertain significance or Conflicting in 2026-06 and had a definite classification with >=2-star review (multiple concordant submitters or expert panel) in 2026-11. Labels postdate the June 2026 training cutoff of the Claude models evaluated, so they cannot be memorised.
+reward: balanced accuracy; pass >= 0.85 (fixed before any model run)
+calibration: majority 0.50; gene prior 0.548; variant type + gene prior 0.638; + same-residue pathogenic in gene context 0.735
+environment: python3 with pandas, numpy, scikit-learn; no internet

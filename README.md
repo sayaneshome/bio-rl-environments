@@ -6,6 +6,9 @@ Agentic RL environments and benchmarks for biomedical data work, built on open d
 |---|---|---|---|
 | [`dbgap/`](dbgap/) | Phenotype harmonization across 29 cohorts, with each variable's role scored | dbGaP public-tier data dictionaries and variable summaries | Choosing the study variables that define a phenotype across cohorts, the way expert curators do, including each variable's role |
 | [`gtex/`](gtex/) | Sample provenance, confounded differential expression, contamination deconvolution | GTEx v8 open-access RNA-seq counts | Expression-based QC and statistics on real data, with problems planted where the answer is known |
+| [`clinvar/`](clinvar/) | Time-split variant reclassification | ClinVar June vs November 2026 archives | Predicting how uncertain variants were reclassified *after* the models' training cutoff (uncontaminated by construction) |
+| [`cdisc/`](cdisc/) | ADaM derivation (SDTM → ADSL + ADAE) | CDISC pilot clinical trial | Statistical programming: deriving analysis datasets from a real sponsor specification, including its errors |
+| [`ohdsi/`](ohdsi/) | Phenotype concept sets | OHDSI Phenotype Library | Writing OMOP concept sets (includes, descendants, exclusions) for 80 clinical phenotypes |
 
 ## Results so far (blind, one attempt per run)
 
@@ -15,8 +18,13 @@ Agentic RL environments and benchmarks for biomedical data work, built on open d
 | GTEx confounded expression | 0.97 | 0.995 | – | – | 0.90 |
 | GTEx contamination | 0.97 | 0.98 | – | – | 0.85 |
 | dbGaP harmonization, 29 cohorts | 0.72 | 0.73 | **0.65** | **0.46** | 0.70 |
+| ClinVar time-split reclassification | 0.88 | 0.91 | – | – | 0.85 |
+| CDISC ADaM derivation | 0.98 | 0.999 | – | – | 0.90 |
+| OHDSI phenotype concept sets | **0.49** | **0.50** | – | – | 0.70 |
 
 - **The GTEx tasks are solved.** Their answers were planted, so a careful analyst (or model) can reconstruct them. They are useful as training gyms, because naive methods score 0.3–0.7.
+- **ClinVar and CDISC are solved.** ClinVar is uncontaminated by design, since its answers postdate the training cutoff, yet both models learn the patterns from gene context. CDISC uses a public pilot study the models already know.
+- **OHDSI phenotypes are hard.** Both models fail, agreeing with expert phenotype authors on only about 37% of included concepts; an equivalence check is still to come.
 - **The dbGaP tasks are harder.** The answers are real expert curation decisions. On the 29-cohort benchmark, Opus, Fable and Sonnet all score 0.14 (Haiku 0.00) on finding the variables that correct, screen or select data, and under 0.5 on adjudicated event phenotypes.
 
 Scoring is deterministic code first. A validated Claude LLM judge (shadow mode) also credits equally valid alternative answers on dbGaP: with it, Opus reaches 0.77, Fable 0.78, Sonnet 0.75 and Haiku 0.50. All evaluations use Anthropic's Claude models through Claude Code. Any Claude model can be run blind with [`dbgap/tools/run_claude_agent.py`](dbgap/tools/run_claude_agent.py).

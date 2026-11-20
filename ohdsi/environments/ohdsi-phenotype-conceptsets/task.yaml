@@ -1,0 +1,9 @@
+id: ohdsi-phenotype-conceptsets
+category: real-world evidence / computable phenotypes
+difficulty: hard
+data_source: OHDSI PhenotypeLibrary (github.com/OHDSI/PhenotypeLibrary, Apache-2.0). Concept catalog = union of all 18,223 concepts used anywhere in the library (no hierarchy).
+ground_truth: entry-event concept set expressions (concepts, includeDescendants, isExcluded) written by phenotype authors for 80 condition-entry phenotypes with >=3 concepts each (median 7; 40 with exclusions; 4 accepted/peer-reviewed, the rest pending peer review). Near-duplicate phenotypes removed.
+reward: per phenotype 0.6 included-overlap + 0.2 excluded-overlap + 0.2 descendant-flag agreement; mean over 80; pass >= 0.70 (fixed before any model run)
+calibration: name-match baseline 0.212; expert key 1.000
+contamination_note: the library is public on GitHub; a no-data control run is needed to measure recall of concept IDs from memory.
+environment: python3 with pandas, numpy; no internet
