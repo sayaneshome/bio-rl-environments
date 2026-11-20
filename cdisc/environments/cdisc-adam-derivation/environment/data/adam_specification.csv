@@ -1,0 +1,104 @@
+dataset,variable,label,type,origin,derivation,allowed_values,scored
+ADAE,STUDYID,Study Identifier,text,Derived,ADSL.STUDYID,,False
+ADAE,SITEID,Study Site Identifier,text,Derived,ADSL.SITEID,,False
+ADAE,USUBJID,Unique Subject Identifier,text,Derived,ADSL.USUBJID,,False
+ADAE,TRTA,Actual Treatment,text,Derived,ADSL.TRT01A,Placebo; Xanomeline Low Dose; Xanomeline High Dose,True
+ADAE,TRTAN,Actual Treatment (N),integer,Derived,ADSL.TRT01AN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,True
+ADAE,AGE,Age,integer,Derived,ADSL.AGE,,False
+ADAE,AGEGR1,Pooled Age Group 1,text,Derived,ADSL.AGEGR1,<65; 65-80; >80,False
+ADAE,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,ADSL.AGEGR1N,1=<65; 2=65-80; 3=>80,False
+ADAE,RACE,Race,text,Derived,ADSL.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN,False
+ADAE,RACEN,Race (N),integer,Derived,ADSL.RACEN,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN,False
+ADAE,SEX,Sex,text,Derived,ADSL.SEX,F =Female; M =Male; U =Unknown,False
+ADAE,SAFFL,Safety Population Flag,text,Derived,ADSL.SAFFL,N=No; Y=Yes,False
+ADAE,TRTSDT,Date of First Exposure to Treatment,integer,Derived,ADSL.TRTSDT,,False
+ADAE,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,ADSL.TRTEDT,,False
+ADAE,ASTDT,Analysis Start Date,integer,Derived,"AE.AESTDTC, converted to a numeric SAS date. Some events with partial dates are imputed in a conservative manner. If the day component is missing, a value of '01' is used. If both the month and day are missing no imputation is performed as these dates clearly indicate a start prior to the beginning of treatment. There are no events with completely missing start dates.",,True
+ADAE,ASTDTF,Analysis Start Date Imputation Flag,text,Derived,ASTDTF='D' if the day value within the character date is imputed. Note that only day values needed to be imputed for this study.,"D=Day imputed; M=Day and Month imputed; Y=Date (Day, Month and Year) imputed",True
+ADAE,ASTDY,Analysis Start Relative Day,integer,Derived,IF ASTDT>=TRTSDT>MISSING then ASTDY=ASTDT-TRTSDT+1 Else if TRTSDT>ASTDT>MISSING then ASTDY=ASTDT-TRTSDT,,True
+ADAE,AENDT,Analysis End Date,integer,Derived,"AE.AEENDTC, converted to a numeric SAS date",,True
+ADAE,AENDY,Analysis End Relative Day,integer,Derived,IF AENDT>=TRTSDT>MISSING then AENDY=AENDT-TRTSDT+1 Else if TRTSDT>AENDT>MISSING then AENDY=AENDT-TRTSDT,,True
+ADAE,ADURN,AE Duration (N),integer,Derived,ADURN=AENDT-ASTDT+1,,True
+ADAE,ADURU,AE Duration Units,text,Derived,If ADURN is not missing then ADURU='DAY',,True
+ADAE,AETERM,Reported Term for the Adverse Event,text,Derived,AE.AETERM,,False
+ADAE,AELLT,Lowest Level Term,text,Derived,AE.AELLT,,False
+ADAE,AELLTCD,Lowest Level Term Code,integer,Derived,AE.AELLTCD,,False
+ADAE,AEDECOD,Dictionary-Derived Term,text,Derived,AE.AEDECOD,,False
+ADAE,AEPTCD,Preferred Term Code,integer,Derived,AE.AEPTCD,,False
+ADAE,AEHLT,High Level Term,text,Derived,AE.AEHLT,,False
+ADAE,AEHLTCD,High Level Term Code,integer,Derived,AE.AEHLTCD,,False
+ADAE,AEHLGT,High Level Group Term,text,Derived,AE.AEHLGT,,False
+ADAE,AEHLGTCD,High Level Group Term Code,integer,Derived,AE.AEHLGTCD,,False
+ADAE,AEBODSYS,Body System or Organ Class,text,Derived,AE.AEBODSYS,,False
+ADAE,AESOC,Primary System Organ Class,text,Derived,AE.AESOC,,False
+ADAE,AESOCCD,Primary System Organ Class Code,integer,Derived,AE.AESOCCD,,False
+ADAE,AESEV,Severity/Intensity,text,Derived,AE.AESEV,MILD; MODERATE; SEVERE,False
+ADAE,AESER,Serious Event,text,Derived,AE.AESER,N=No; Y=Yes,False
+ADAE,AESCAN,Involves Cancer,text,Derived,AE.AESCAN,N=No; Y=Yes,False
+ADAE,AESCONG,Congenital Anomaly or Birth Defect,text,Derived,AE.AESCONG,N=No; Y=Yes,False
+ADAE,AESDISAB,Persist or Signif Disability/Incapacity,text,Derived,AE.AESDISAB,N=No; Y=Yes,False
+ADAE,AESDTH,Results in Death,text,Derived,AE.AESDTH,N=No; Y=Yes,False
+ADAE,AESHOSP,Requires or Prolongs Hospitalization,text,Derived,AE.AESHOSP,N=No; Y=Yes,False
+ADAE,AESLIFE,Is Life Threatening,text,Derived,AE.AESLIFE,N=No; Y=Yes,False
+ADAE,AESOD,Occurred with Overdose,text,Derived,AE.AESOD,N=No; Y=Yes,False
+ADAE,AEREL,Causality,text,Derived,AE.AEREL,NONE; POSSIBLE; PROBABLE; REMOTE,False
+ADAE,AEACN,Action Taken with Study Treatment,text,Derived,AE.AEACN,,False
+ADAE,AEOUT,Outcome of Adverse Event,text,Derived,AE.AEOUT,RECOVERED/RESOLVED; NOT RECOVERED/NOT RESOLVED; FATAL,False
+ADAE,AESEQ,Sequence Number,integer,Derived,AE.AESEQ,,False
+ADAE,TRTEMFL,Treatment Emergent Analysis Flag,text,Derived,If ASTDT >= TRTSDT > . then TRTEMFL='Y'. Otherwise TRTEMFL='N',N=No; Y=Yes,True
+ADAE,AOCCFL,1st Occurrence of Any AE Flag,text,Derived,"Subset to TRTEMFL='Y' and sort by Subject (USUBJID), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCCFL=Y) within each Subject",Y =Yes,True
+ADAE,AOCCSFL,1st Occurrence of SOC Flag,text,Derived,"Subset to TRTEMFL='Y' and sort by Subject (USUBJID), System Organ Class (AEBODSYS), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCCSFL=Y) within each Subject and SOC",Y =Yes,True
+ADAE,AOCCPFL,1st Occurrence of Preferred Term Flag,text,Derived,"Subset to TRTEMFL='Y' and sort by Subject (USUBJID), System Organ Class (AEBODSYS), Preferred Term (AEDECOD), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCCPFL=Y) within each Subject, SOC, and PT",Y =Yes,True
+ADAE,AOCC02FL,1st Occurrence 02 Flag for Serious,text,Derived,"Subset to TRTEMFL='Y' and AESER='Y' and sort by Subject (USUBJID), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCC02FL=Y) within each Subject",Y =Yes,True
+ADAE,AOCC03FL,1st Occurrence 03 Flag for Serious SOC,text,Derived,"Subset to TRTEMFL='Y' and AESER='Y' and sort by Subject (USUBJID), System Organ Class (AEBODSYS), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCC03FL=Y) within each Subject and SOC",Y =Yes,True
+ADAE,AOCC04FL,1st Occurrence 04 Flag for Serious PT,text,Derived,"Subset to TRTEMFL='Y' and AESER='Y' and sort by Subject (USUBJID), System Organ Class (AEBODSYS), Preferred Term (AEDECOD), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCC04FL=Y) within each Subject, SOC, and PT",Y =Yes,True
+ADAE,CQ01NAM,Customized Query 01 Name,text,Derived,"If AEDECOD contains any of the character strings of ('APPLICATION', 'DERMATITIS', 'ERYTHEMA', 'BLISTER') OR if AEBODSYS='SKIN AND SUBC UTANEOUS TISSUE DISORDERS' but AEDECOD is not in ('COLD SWEAT', 'HYPERHIDROSIS', 'ALOPECIA') then CQ01NAM='DERMATOLOGIC EVENTS' Otherwise CQ01NAM=NULL",,True
+ADAE,AOCC01FL,1st Occurrence 01 Flag for CQ01,text,Derived,"Subset to CQ01NAM='' and TRTEMFL='Y' and sort by Subject (USUBJID), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCC01FL=Y) within each Subject (Flag First Treatment Emergent Dermatological Event for Time to Event Analysis)",Y =Yes,True
+ADSL,STUDYID,Study Identifier,text,Derived,DM.STUDYID,,False
+ADSL,USUBJID,Unique Subject Identifier,text,Derived,DM.USUBJID,,False
+ADSL,SUBJID,Subject Identifier for the Study,text,Derived,DM.SUBJID,,False
+ADSL,SITEID,Study Site Identifier,text,Derived,DM.SITEID,,False
+ADSL,SITEGR1,Pooled Site Group 1,text,Derived,"refer to SAP, Section 7.1 - if not pooled then SITEGR1=SITEID. If pooled, SITEGR1 will be 900",,True
+ADSL,ARM,Description of Planned Arm,text,Derived,DM.ARM,Placebo; Xanomeline Low Dose; Xanomeline High Dose,False
+ADSL,TRT01P,Planned Treatment for Period 01,text,Derived,DM.ARM,Placebo; Xanomeline Low Dose; Xanomeline High Dose,True
+ADSL,TRT01PN,Planned Treatment for Period 01 (N),integer,Derived,Numeric code for TRT01P which corresponds to the randomized dose,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,True
+ADSL,TRT01A,Actual Treatment for Period 01,text,Derived,"TRT01A=TRT01P, i.e., no difference between actual and randomized treatment in this study.",Placebo; Xanomeline Low Dose; Xanomeline High Dose,True
+ADSL,TRT01AN,Actual Treatment for Period 01 (N),integer,Derived,Numeric code for TRT01A which corresponds to the randomized dose,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,True
+ADSL,TRTSDT,Date of First Exposure to Treatment,integer,Derived,"SV.SVSTDTC when SV.VISITNUM=3, converted to SAS date",,True
+ADSL,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,"The date of final dose (from the CRF) is EX.EXENDTC on the subject's last EX record. If the date of final dose is missing for the subject and the subject discontinued after visit 3, use the date of discontinuation as the date of last dose. Convert the date to a SAS date.",,True
+ADSL,TRTDUR,Duration of Treatment (days),integer,Derived,TRTEDT-TRTSDT+1,,True
+ADSL,AVGDD,Avg Daily Dose (as planned),float,Derived,CUMDOSE/TRTDUR,,True
+ADSL,CUMDOSE,Cumulative Dose (as planned),float,Derived,"For ARMN=0 or 1: CUMDOSE=TRT01PN*TRTDUR. --- For ARMN=2: CUMDOSE will be based on 54mg per day for the # of days subj was in 1st dosing interval (i.e., visit4date-TRTSTDT+1 if 1st interval completed, TRTEDT-TRTSTDT+1 if subj discontinued <=visit 4 and > visit 3), 81mg per day for the # of days subj was in 2nd dosing interval (i.e., visit12date-visit4date if 2nd interval completed, TRTEDT-visit4date if subj discontinued <= visit 12 and > visit 4), and 54mg per day for the # of days subj was in 3rd dosing interval (i.e., TRTEDT - visit12date if subj continued after visit 12).",,True
+ADSL,AGE,Age,integer,Derived,DM.AGE,,False
+ADSL,AGEGR1,Pooled Age Group 1,text,Derived,Character variable derived from ADSL.AGEGR1N,<65; 65-80; >80,True
+ADSL,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,AGEGR1 = 1 if AGE <65. AGEGR1 = 2 if AGE 65-80. AGEGR1 = 3 if AGE >80.,1=<65; 2=65-80; 3=>80,True
+ADSL,AGEU,Age Units,text,Derived,DM.AGEU,YEARS,False
+ADSL,RACE,Race,text,Derived,DM.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN,False
+ADSL,RACEN,Race (N),integer,Derived,Numeric code for RACE,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN,True
+ADSL,SEX,Sex,text,Derived,DM.SEX,F =Female; M =Male; U =Unknown,False
+ADSL,ETHNIC,Ethnicity,text,Derived,DM.ETHNIC,NOT HISPANIC OR LATINO; HISPANIC OR LATINO,False
+ADSL,SAFFL,Safety Population Flag,text,Derived,Y if ITTFL='Y' and TRTSDT ne missing. N otherwise,N=No; Y=Yes,True
+ADSL,ITTFL,Intent-To-Treat Population Flag,text,Derived,Y if ARMCD ne ' '. N otherwise,N=No; Y=Yes,True
+ADSL,EFFFL,Efficacy Population Flag,text,Derived,"Y if SAFFL='Y AND subject has at least one record in QS for ADAS-Cog with VISITNUM>3 AND at least one record in QS for CIBIC+ with VISITNUM>3, N otherwise",N=No; Y=Yes,True
+ADSL,COMP8FL,Completers of Week 8 Population Flag,text,Derived,"Y if subject has a SV.VISITNUM=8 and ENDDT >= date of visit 8, N otherwise",N=No; Y=Yes,True
+ADSL,COMP16FL,Completers of Week 16 Population Flag,text,Derived,"Y if subject has a SV.VISITNUM=10 and ENDDT>=date of visit 10, N otherwise",N=No; Y=Yes,True
+ADSL,COMP24FL,Completers of Week 24 Population Flag,text,Derived,"Y if subject has a SV.VISITNUM=12 and ENDDT>= date of visit 12 , N otherwise",N=No; Y=Yes,True
+ADSL,DISCONFL,Did the Subject Discontinue the Study?,text,Derived,Y if DCREASCD ^= 'Completed'. Null otherwise,Y =Yes,True
+ADSL,DSRAEFL,Discontinued due to AE?,text,Derived,Y if DCREASCD='Adverse Event'. Null otherwise,Y =Yes,True
+ADSL,DTHFL,Subject Died?,text,Derived,DM.DTHFL,Y =Yes,False
+ADSL,BMIBL,Baseline BMI (kg/m^2),float,Derived,WEIGHTBL / ((HEIGHTBL*100)**2),,True
+ADSL,BMIBLGR1,Pooled Baseline BMI Group 1,text,Derived,BMIBLGR1=Normal if . < BMIBL <25. BMIBLGR1=Overweight if 25 <=BMIBL <30. BMIBLGR1=Obese if BMIBL >=30,<25=Normal; 25-<30=Overweight; >30=Obese,True
+ADSL,HEIGHTBL,Baseline Height (cm),float,Derived,VSSTRESN when VS.VSTESTCD='HEIGHT' and VS.VISITNUM=1,,True
+ADSL,WEIGHTBL,Baseline Weight (kg),float,Derived,VSSTRESN when VS.VSTESTCD='WEIGHT' and VS.VISITNUM=3,,True
+ADSL,EDUCLVL,Years of Education,integer,Derived,SC.SCSTRESN where SC.SCTESTCD=YEARSEDU,,True
+ADSL,DISONSDT,Date of Onset of Disease,integer,Derived,MH.MHSTDTC where MHCAT='PRIMARY DIAGNOSIS' converted to SAS date,,True
+ADSL,DURDIS,Duration of Disease (Months),float,Derived,number of months between VISIT1DT and DISONSET,,True
+ADSL,DURDSGR1,Pooled Disease Duration Group 1,text,Derived,grouping DURDIS values as <12 and >=12,<12; >=12,True
+ADSL,VISIT1DT,Date of Visit 1,integer,Derived,"SV.SVSTDTC when SV.VISITNUM=1, converted to SAS date",,True
+ADSL,RFSTDTC,Subject Reference Start Date/Time,datetime,Derived,DM.RFSTDTC,,False
+ADSL,RFENDTC,Subject Reference End Date/Time,datetime,Derived,DM.RFENDTC,,False
+ADSL,VISNUMEN,End of Trt Visit (Vis 12 or Early Term.),integer,Derived,"if DS.VISITNUM=13 where DSTERM='PROTCOL COMPLETED' then VISNUMEN=12, otherwise VISNUMEN=DS.VISITNUM where DSTERM='PROTCOL COMPLETED'",,True
+ADSL,RFENDT,Date of Discontinuation/Completion,integer,Derived,RFENDTC converted to SAS date,,True
+ADSL,DCDECOD,Standardized Disposition Term,text,Derived,DS.DSDECOD where DSCAT='DISPOSITION EVENT',COMPLETED; ADVERSE EVENT; DEATH; LACK OF EFFICACY; LOST TO FOLLOW-UP; WITHDRAWAL BY SUBJECT; STUDY TERMINATED BY SPONSOR; PHYSICIAN DECISION; PROTOCOL VIOLATION,True
+ADSL,DCREASCD,Reason for Discontinuation,text,Derived,Grouping of DCDECOD values to support summarizing study completion status and reason for discontinuation,Completed; Adverse Event; Death; I/E Not Met; Lack of Efficacy; Lost to Follow-up; Physician Decision; Protocol Violation; Sponsor Decision; Withdrew Consent,True
+ADSL,MMSETOT,MMSE Total,integer,Derived,sum of QS.QSORRES values for the subject,,True
