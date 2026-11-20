@@ -1,0 +1,81 @@
+phenotype_id	name	description
+P001	Acute respiratory distress syndrome (ARDS) or Acute Respiratory Failure	All events of Acute respiratory distress syndrome (ARDS) or Acute Respiratory Failure
+P002	Transverse myelitis or symptoms indexed on symptoms or diagnosis	events with a diagnosis of transverse myelitis indexed on diagnosis of transverse myelitis, related spinal disease or symptoms of transverse myelitis, followed by a diagnosis of transverse myelitis within 30 days. Events have a 365 days washout period. The events persist for 1 day. Symptoms of Transverse Myelitis included asthenia, muscle weakness, myelitis, paresthesia
+P003	Stroke (ischemic or hemorrhagic) with inpatient admission	all events of ischemic or hemorrhagic stroke in an inpatient or ER visit
+P004	Gastrointestinal bleeding with inpatient admission	all events of gastrointestinal hemorrhage in inpatient or ER setting
+P005	Primary or malignant urothelial bladder cancer	all events of Primary or malignant urothelial bladder cancer
+P006	Crohns disease or its complication	All events of crohns disease or complications
+P007	Ulcerative colitis or complications	All events of Ulcerative colitis or complications
+P008	Isolated Immune Thrombocytopenia in absence of common thrombocytopenia causes	events of Immune Thrombocytopenia (ITP) with no evidence of congenital or genetic thrombocytopenia, and no simultaneous neutropenia, pancytopenia, bone marrow involvement, anemia. Persons exit after 180 days or when they have normal platelet count. Also no evidence of common causes of thrombocytopenia including hypersplenism, antiphospholipid syndrome, paroxysmal noctural hemoglobinuria, hemolytic uremic syndrome, thrombotic microangiopathy, major autoimmune disorders, chronic liver disease, pregnancy HELLP, tumors of hematopoietic cells or nutritional deficiency
+P009	Angioedema	all events of angioedema, with no recent cardiac edema, cellulitis, erysipelas, dermatitis or eczema, lymphedema or insect bites
+P010	Hemorrhagic stroke	all events of hemorrhagic stroke during an inpatient or ER visit
+P011	Deep Vein Thrombosis DVT	first event of non obstetric Deep Vein Thrombosis
+P012	Ischemic (Non-hemorrhagic) Stroke In Inpatient	events of cerebral infarction while in an inpatient or ER setting
+P013	Polymorphic Ventricular Tachycardia or Torsades de Pointes	Polymorphic Ventricular Tachycardia or Torsades de Pointes
+P014	Myocarditis or Pericarditis	All events of Myocarditis or Pericarditis
+P015	Transverse myelitis includes Myelitis Unspecified and neuromyelitis optica	events with a diagnosis of transverse myelitis indexed on diagnosis of transverse myelitis, OR related spinal disease or symptoms of transverse myelitis, followed by a diagnosis of transverse myelitis within 30 days OR events of myelitis unspecified with weakness or asthenia, neuromyelitis optica with weakness or asthenia. Symptoms of Transverse Myelitis included asthenia, muscle weakness, myelitis, paresthesia
+P016	Acute Hepatic Injury or inpatient jaundice	All events of Acute Liver Injury, indexed on the diagnosis of Acute Liver Injury, with no chronic hepatic failure. Sequela of chronic liver disease maps to codes that historically were used for acute liver injury
+P017	Urinary bleed events in persons without renal glomerular disease	all events of urinary bleeds in persons with no recent kidney biopsy, no chronic kidney disease or recent renal glomerular disease
+P018	Parasomnia	All events of Parasomnia that may be expected to persist for atleast 30 days with events collapse 1 day after
+P019	Pain or ache that is Chronic	all events of non chronic non generalized or diffuse pain
+P020	Hives, Erythema, Eruption, Urticaria	All events of Hives, Erythema, Eruption, Urticaria
+P021	Nasal Congestion or Rhinitis or Common Cold	all events of Nasal Congestion or Rhinitis or Common Cold
+P022	Peripheral Neuropathy or Neuritits	first occurrence of peripheral neuritis or neuropathy
+P023	Acute Skin Eruption symptoms	All events of certain skin eruption symptoms
+P024	Cirrhosis of liver or its sequela	earliest event of Cirrhosis of liver or its sequela. Persons exit on end of observation period
+P025	Alcoholic hepatitis or alcohol liver disorder	all events of Alcoholic hepatitis or alcohol liver disorder
+P026	Parasomnia or Sleep dysfunction with arousal disturbance	All events of Parasomnia or Sleep dysfunction with arousal disturbance with events collapse 1 day after
+P027	Inflammatory Bowel Disease	First occurrence of Inflammatory Bowel Disease
+P028	Pulmonary hypertension associated with left heart disease	First occurrence of Pulmonary hypertension associated with left heart disease (WHO Group 2)
+P029	Non-infectious uveitis and iridocyclitis	Earliest diagnosis of non-infectious uveitis or iridocyclitis, indexed on the first ever event. This event must either be followed by a second event in the 31 to 365 days in the future or the event must occur at the time of an ophthalmology visit.
+P030	Pulmonary arterial hypertension with Prior Left Heart or Vice Versa	Index date of either PAH or left heart disease whichever comes last
+P031	Pulmonary Hypertension	First occurrence of Pulmonary hypertension associated with lung diseases and/or hypoxia (WHO Group 3)
+P032	Raynaud’s disease or Raynaud's phenomenon	First occurrence of Raynaud’s disease or Raynaud’s phenomenon
+P033	Distant metastasis following colorectal cancer	First event distant metastasis following colorectal cancer
+P034	Earliest event of Urinary tract infections	Earliest event of diagnosis of urinary tract infections, cohort exist is end of observation period.
+P035	Decreased libido	The first condition record of decreased libido
+P036	Diarrhea including enteritis	Diarrhea condition record of any type successive records with > 30 day gap are considered independent episodes
+P037	Hypotension	Hypotension condition record of any type successive records with > 90 day gap are considered independent episodes
+P038	Anxiety	The first condition record of anxiety, which is followed by another anxiety condition record or a drug used to treat anxiety
+P039	Cardiovascular disease	A condition record of ischemic stroke, hemorrhagic stroke, heart failure, acute myocardial infarction or sudden cardiac death during an inpatient or ER visit successive records with > 180 day gap are considered independent episodes
+P040	Kidney disease	The first condition record of chronic kidney disease, which is followed by either another chronic kidney disease condition record or a dialysis procedure or observation
+P041	Depression2	The first condition record of depression, which is followed by another depression condition record, at least two drugs used to treat depression without another indication, or two psychotherapy procedures
+P042	Neutropenia or agranulocytosis	The first condition record of neutropenia or agranulocytosis
+P043	Rhabdomyolysis2	Rhabdomyolysis condition record or muscle disorder condition record with creatine measurement 5*ULN during an inpatient or ER visit successive records with >90 day gap are considered independent episodes
+P044	Sudden cardiac death in inpatient	Sudden cardiac death condition record during an inpatient or ER visit successive records with > 180 day gap are considered independent episodes
+P045	Syncope	Syncope condition record of any type successive records with > 180 day gap are considered independent episodes
+P046	Type 2 diabetes mellitus	The first condition record of Type 2 Diabetes Mellitus, which is followed by another Type 2 Diabetes Mellitus condition record, at least 2 drugs used to treat Type 2 diabetes, or at least 2 HbA1c measurements with value > 6.5%
+P047	Vomiting	Vomiting condition record of any type successive records with > 30 day gap are considered independent episodes
+P048	Chronic kidney disease	Persons with chronic kidney disease with 2+ diagnoses across 30d or 2+ dialysis
+P049	Stroke (ischemic or hemorrhagic) in inpatient	Condition record of hemorrhagic or ischemic stroke during an inpatient or ER visit
+P050	Vomiting symptoms	Vomiting condition record of any type successive records with > 30 day gap are considered independent episodes
+P051	Earliest event of Waldenstrom macroglobulinemia	Earliest occurrence of Waldenstrom macroglobulinemia indexed on diagnosis date, for the first time in history cohort exit is the end of continuous observation
+P052	Earliest event of Ankylosing Spondylitis	Earliest occurrence of Ankylosing Spondylitis indexed on diagnosis date, for the first time in history cohort exit is the end of continuous observation
+P053	Earliest event of Polyarticular juvenile idiopathic arthritis	First occurrence of Polyarticular juvenile idiopathic arthritis (JIA)) indexed on diagnosis date, for the first time in history. Requiring that events occurred on or after January of 2016 and limited to patients with age less or equal to 16 years old. cohort exit is the end of continuous observation.
+P054	Earliest event of Neonatal Thrombocytopenia (NT), less than 1 year old	Earliest occurrence of Neonatal Thrombocytopenia indexed on diagnosis date, for the first time in history limited to patients less than 1 years old, cohort exit is the end of continuous observation
+P055	All events of Hemolytic Disease Fetus and Newborn (HDFN), RhD type, with a pregnancy episode	All events of Hemolytic Disease Fetus and Newborn (HDFN) indexed on diagnosis date, requiring a pregnancy episode that started any time prior index and pregnancy ends between 14 days pre to all time post index patients exit the cohort 270 days post index or on events signaling pregnancy end. Reoccurrence events are collapsed if the next event starts within 90 days of end of prior event.
+P056	Earliest event of Major depressive disorder, with NO occurrence of certain psychiatric disorder	Earliest occurrence of major depressive disorder indexed on diagnosis date requiring no occurrence anytime prior including day 0 of Bipolar disorder, Schizoaffective, Schizophrenia not including paraphrenia, Dementia or Psychotic disorder cohort exit is the end of continuous observation.
+P057	Earliest Event of Depressive Disorder with Anhedonia	Earliest occurrence of either 1) a depressive disorder diagnosis that is preceded by an Anhedonia diagnosis in the prior year or 2) an anhedonia diagnosis that is preceded by a depressive disorder diagnosis in the prior year cohort exit is the end of continuous observation.
+P058	Earliest Event of Multiple Sclerosis	Earliest occurrence of multiple sclerosis indexed on diagnosis date for the first time in persons history cohort exit is the end of continuous observation.
+P059	Earliest event of Chronic Leukocytic Leukemia	Earliest event of Chronic Leukocytic Leukemia (not including Hairy cell, prolymphocytic leukemia, T cell, reticuloendotheliosis) for the first time in persons history, exit cohort at the end of continuous observation period.
+P060	Heart failure 10	First Heart failure continues until observation end
+P061	Angina 10	First Angina in 30 days continues for 1 days
+P062	Acute Respiratory failure 10	First Acute Respiratory failure record in 365 days continues for 14 days
+P063	Inflammatory Bowel Disease 10	First Inflammatory Bowel Disease continues until end of observation
+P064	Osteoarthritis 10	First Osteoarthritis continues until end of observation
+P065	Type 1 diabetes and no prior specific nonT1DM diabetes 10	Earliest Type 1 diabetes with no prior type 2 or secondary diabetes continues until end of observation.
+P066	Asthma or Chronic obstructive pulmonary disease	Asthma or Chronic obstructive pulmonary disease (COPD)
+P067	Lung Mass	Lung Mass (not acute, necrotic, atlectatic, abscess, fibrosis)
+P068	Lung Lesion	Lung Lesion (not acute, necrotic, atlectatic, abscess, fibrosis)
+P069	Non Small Cell Lung Cancer (Stage 3) without second diagnosis	Non Small Cell Lung Cancer (Stage 3) without second diagnosis
+P070	Acquired Neutropenia or unspecified leukopenia	All events of neutropenia indexed on diagnosis or lab results, with no congenital or genetic neutropenia all days pre to 7 days post index. Also excluded, events with normal neutrophil count or a diagnosis of Neutrophilia on index. patients exit 21 days post end date or with the occurrence of a normal neutrophil count. Reoccurring events for the same patients will be combined into event eras if they are within 365 days of each other.
+P071	Acute Overdose (or “Acute Toxicity”) by substances with abuse potential	Acute Overdose (or Acute Toxicity) by substances with abuse potential events
+P072	Advanced liver disease	earliest event of Advanced Liver Disease. Persons exit on end of observation period
+P073	Human immunodeficiency virus infection earliest occurrence	Earliest diagnosis of Human immunodeficiency virus infection
+P074	Psychosis caused by ethanol - condition	All events of [P] Psychosis caused by ethanol - condition
+P075	Methamphetamine use disorder	All events of [P] Methamphetamine use disorder
+P076	Benzodiazepines use disorder	All events of [P] Benzodiazepines use disorder
+P077	Barbiturates use disorder	All events of [P] Barbiturates use disorder
+P078	Controlled Medication Use	All events of [P] Controlled Medication Use
+P079	Prescription Drug Misuse	All events of [P] Prescription Drug Misuse
+P080	Withdrawal of substances with abuse potential	All events of [P] Withdrawal of substances with abuse potential
