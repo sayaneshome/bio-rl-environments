@@ -1,0 +1,64 @@
+[opus] ohdsi-0258 (hard): 0.250 0.5m ok
+[opus] ohdsi-0505 (easy): 1.000 0.3m ok
+[opus] ohdsi-0412 (medium): 0.241 0.6m ok
+[opus] ohdsi-0298 (hard): 0.899 0.8m ok
+[opus] ohdsi-0224 (easy): 1.000 0.4m ok
+[opus] ohdsi-0275 (medium): 1.000 0.3m ok
+[opus] ohdsi-0750 (hard): 0.058 0.4m ok
+[opus] ohdsi-0458 (easy): 0.719 0.5m ok
+[opus] ohdsi-0923 (medium): 0.428 0.6m ok
+[opus] ohdsi-0293 (hard): 0.651 0.9m ok
+[opus] ohdsi-0559 (easy): 1.000 0.2m ok
+[opus] ohdsi-0772 (medium): 0.122 0.3m ok
+[opus] ohdsi-0227 (hard): 1.000 0.4m ok
+[opus] ohdsi-0919 (easy): 0.903 0.7m ok
+[opus] ohdsi-0284 (medium): 0.971 0.5m ok
+[opus] ohdsi-0994 (hard): 0.696 1.6m ok
+[opus] ohdsi-0544 (easy): 1.000 0.5m ok
+[opus] ohdsi-0964 (medium): 0.496 0.6m ok
+[opus] ohdsi-0228 (hard): 1.000 0.4m ok
+Traceback (most recent call last):
+  File "/Users/sshome/Desktop/Mextropic_RL_Environments/common/run_episodes.py", line 57, in <module>
+    if __name__ == "__main__": main()
+                               ~~~~^^
+  File "/Users/sshome/Desktop/Mextropic_RL_Environments/common/run_episodes.py", line 55, in main
+    for r in ex.map(lambda e: run_one(env, e, a.model, a.python, a.timeout_min, a.keep), eps):
+             ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/concurrent/futures/_base.py", line 645, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/concurrent/futures/_base.py", line 312, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/Users/sshome/Desktop/Mextropic_RL_Environments/common/run_episodes.py", line 55, in <lambda>
+    for r in ex.map(lambda e: run_one(env, e, a.model, a.python, a.timeout_min, a.keep), eps):
+                              ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sshome/Desktop/Mextropic_RL_Environments/common/run_episodes.py", line 18, in run_one
+    p = subprocess.run(["claude", "-p", PROMPT.format(work=work, python=python), "--model", model,
+                        "--allowedTools", "Bash,Read,Write,Edit,Glob,Grep", "--output-format", "text"],
+                       cwd=work, capture_output=True, text=True, timeout=timeout_min * 60)
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/subprocess.py", line 555, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/subprocess.py", line 1990, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'claude'

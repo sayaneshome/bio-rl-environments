@@ -1,0 +1,9 @@
+date,env,split,episode_id,difficulty,model,reward,parts,minutes,status,work
+2026-12-06,gtex_provenance,test,gtex-prov-test-0019,hard,haiku,0.6667,"{""n_misattributed"": 2, ""found"": 2, ""exact"": 2, ""false_flags"": 1}",4.1,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0019_haiku_z2lladmt
+2026-12-06,gtex_provenance,test,gtex-prov-test-0098,easy,haiku,0.0,"{""n_misattributed"": 0, ""found"": 0, ""exact"": 0, ""false_flags"": 1}",5.6,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0098_haiku_lx1xr8xc
+2026-12-06,gtex_provenance,test,gtex-prov-test-0059,medium,haiku,0.8,"{""n_misattributed"": 10, ""found"": 8, ""exact"": 8, ""false_flags"": 0}",3.1,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0059_haiku_pwkg0qmg
+2026-12-06,gtex_provenance,test,gtex-prov-test-0055,hard,haiku,1.0,"{""n_misattributed"": 6, ""found"": 6, ""exact"": 6, ""false_flags"": 0}",3.1,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0055_haiku_vec0qet0
+2026-12-06,gtex_provenance,test,gtex-prov-test-0001,easy,haiku,1.0,"{""n_misattributed"": 10, ""found"": 10, ""exact"": 10, ""false_flags"": 0}",3.7,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0001_haiku_69szo9zb
+2026-12-06,gtex_provenance,test,gtex-prov-test-0066,medium,haiku,1.0,"{""n_misattributed"": 5, ""found"": 5, ""exact"": 5, ""false_flags"": 0}",6.1,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0066_haiku_tylge74z
+2026-12-06,gtex_provenance,test,gtex-prov-test-0086,hard,haiku,1.0,"{""n_misattributed"": 4, ""found"": 4, ""exact"": 4, ""false_flags"": 0}",3.4,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0086_haiku_518fv2ux
+2026-12-06,gtex_provenance,test,gtex-prov-test-0028,easy,haiku,0.5,"{""n_misattributed"": 1, ""found"": 1, ""exact"": 0, ""false_flags"": 0}",2.8,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0028_haiku_ymp8k1gi

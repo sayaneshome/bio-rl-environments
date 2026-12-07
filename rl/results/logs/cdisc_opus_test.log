@@ -1,0 +1,12 @@
+[opus] cdisc-ADSL-VISIT1DT (easy): 1.000 0.3m ok
+[opus] cdisc-ADSL-DURDSGR1 (medium): 1.000 0.7m ok
+[opus] cdisc-ADAE-family-adae_occ (hard): 1.000 0.6m ok
+[opus] cdisc-ADSL-TRTSDT (easy): 1.000 0.3m ok
+[opus] cdisc-ADSL-TRTDUR (medium): 1.000 0.6m ok
+[opus] cdisc-ADSL-DURDIS (hard): 0.945 0.4m ok
+[opus] cdisc-ADSL-TRTEDT (easy): 1.000 0.4m ok
+[opus] cdisc-ADSL-DISONSDT (medium): 1.000 0.3m ok
+[opus] cdisc-ADSL-family-adsl_disease (hard): 1.000 0.4m ok
+[opus] cdisc-ADAE-AOCCSFL (hard): 1.000 0.4m ok
+[opus] cdisc-ADAE-AOCC03FL (hard): 1.000 0.4m ok
+[opus] cdisc-ADAE-AOCC02FL (hard): 1.000 0.5m ok

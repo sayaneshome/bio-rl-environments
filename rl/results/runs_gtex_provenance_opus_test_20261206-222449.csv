@@ -1,0 +1,9 @@
+date,env,split,episode_id,difficulty,model,reward,parts,minutes,status,work
+2026-12-06,gtex_provenance,test,gtex-prov-test-0019,hard,opus,1.0,"{""n_misattributed"": 2, ""found"": 2, ""exact"": 2, ""false_flags"": 0}",10.0,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0019_opus_56zvcf2e
+2026-12-06,gtex_provenance,test,gtex-prov-test-0098,easy,opus,1.0,"{""n_misattributed"": 0, ""found"": 0, ""exact"": 0, ""false_flags"": 0}",2.2,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0098_opus_hbzhl6xz
+2026-12-06,gtex_provenance,test,gtex-prov-test-0059,medium,opus,0.7273,"{""n_misattributed"": 10, ""found"": 8, ""exact"": 8, ""false_flags"": 1}",8.1,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0059_opus_pevmtyed
+2026-12-06,gtex_provenance,test,gtex-prov-test-0055,hard,opus,1.0,"{""n_misattributed"": 6, ""found"": 6, ""exact"": 6, ""false_flags"": 0}",12.7,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0055_opus_ilo88s5f
+2026-12-06,gtex_provenance,test,gtex-prov-test-0001,easy,opus,1.0,"{""n_misattributed"": 10, ""found"": 10, ""exact"": 10, ""false_flags"": 0}",7.3,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0001_opus_0beimwj0
+2026-12-06,gtex_provenance,test,gtex-prov-test-0066,medium,opus,1.0,"{""n_misattributed"": 5, ""found"": 5, ""exact"": 5, ""false_flags"": 0}",5.1,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0066_opus_f12rwoh0
+2026-12-06,gtex_provenance,test,gtex-prov-test-0086,hard,opus,1.0,"{""n_misattributed"": 4, ""found"": 4, ""exact"": 4, ""false_flags"": 0}",5.4,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0086_opus_tdc2uaw8
+2026-12-06,gtex_provenance,test,gtex-prov-test-0028,easy,opus,1.0,"{""n_misattributed"": 1, ""found"": 1, ""exact"": 1, ""false_flags"": 0}",12.0,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-prov-test-0028_opus_6xi7kxgo

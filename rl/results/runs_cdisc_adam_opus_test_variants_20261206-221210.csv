@@ -1,0 +1,13 @@
+date,env,split,episode_id,difficulty,model,reward,parts,minutes,status,work
+2026-12-06,cdisc_adam,test,cdisc-ADSL-VISIT1DT~v1,easy,opus,1.0,"{""ADSL.VISIT1DT"": 1.0}",0.3,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADSL-VISIT1DT~v1_opus_22al0fsz
+2026-12-06,cdisc_adam,test,cdisc-ADSL-DURDSGR1~v1,medium,opus,1.0,"{""ADSL.DURDSGR1"": 1.0}",0.5,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADSL-DURDSGR1~v1_opus_myz9zajk
+2026-12-06,cdisc_adam,test,cdisc-ADAE-family-adae_occ~v1,hard,opus,1.0,"{""ADAE.AOCCFL"": 1.0, ""ADAE.AOCCSFL"": 1.0, ""ADAE.AOCCPFL"": 1.0, ""ADAE.AOCC02FL"": 1.0, ""ADAE.AOCC03FL"": 1.0, ""ADAE.AOCC04FL"": 1.0}",0.6,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADAE-family-adae_occ~v1_opus_2je5kwaa
+2026-12-06,cdisc_adam,test,cdisc-ADSL-TRTSDT~v1,easy,opus,1.0,"{""ADSL.TRTSDT"": 1.0}",0.3,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADSL-TRTSDT~v1_opus_e6nxkra0
+2026-12-06,cdisc_adam,test,cdisc-ADSL-TRTDUR~v1,medium,opus,1.0,"{""ADSL.TRTDUR"": 1.0}",0.6,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADSL-TRTDUR~v1_opus_cz5fgxob
+2026-12-06,cdisc_adam,test,cdisc-ADSL-DURDIS~v1,hard,opus,0.9412,"{""ADSL.DURDIS"": 0.941}",0.4,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADSL-DURDIS~v1_opus_tj7eq06o
+2026-12-06,cdisc_adam,test,cdisc-ADSL-TRTEDT~v1,easy,opus,1.0,"{""ADSL.TRTEDT"": 1.0}",0.5,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADSL-TRTEDT~v1_opus_1ba_6y0z
+2026-12-06,cdisc_adam,test,cdisc-ADSL-DISONSDT~v1,medium,opus,1.0,"{""ADSL.DISONSDT"": 1.0}",0.3,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADSL-DISONSDT~v1_opus_lt0k6t3g
+2026-12-06,cdisc_adam,test,cdisc-ADSL-family-adsl_disease~v1,hard,opus,1.0,"{""ADSL.DISONSDT"": 1.0, ""ADSL.VISIT1DT"": 1.0, ""ADSL.DURDIS"": 1.0, ""ADSL.DURDSGR1"": 1.0}",0.4,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADSL-family-adsl_disease~v1_opus_8l1m4bj7
+2026-12-06,cdisc_adam,test,cdisc-ADAE-AOCCSFL~v1,hard,opus,1.0,"{""ADAE.AOCCSFL"": 1.0}",0.4,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADAE-AOCCSFL~v1_opus_a_o266vx
+2026-12-06,cdisc_adam,test,cdisc-ADAE-AOCC03FL~v1,hard,opus,1.0,"{""ADAE.AOCC03FL"": 1.0}",0.4,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADAE-AOCC03FL~v1_opus_knqizivq
+2026-12-06,cdisc_adam,test,cdisc-ADAE-AOCC02FL~v1,hard,opus,1.0,"{""ADAE.AOCC02FL"": 1.0}",0.4,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADAE-AOCC02FL~v1_opus_bf01t5u3

@@ -10,7 +10,29 @@ Agentic RL environments and benchmarks for biomedical data work, built on open d
 | [`cdisc/`](cdisc/) | ADaM derivation (SDTM → ADSL + ADAE) | CDISC pilot clinical trial | Statistical programming: deriving analysis datasets from a real sponsor specification, including its errors |
 | [`ohdsi/`](ohdsi/) | Phenotype concept sets | OHDSI Phenotype Library | Writing OMOP concept sets (includes, descendants, exclusions) for 80 clinical phenotypes |
 
-## Results so far (blind, one attempt per run)
+## RL training environments ([`rl/`](rl/))
+
+Every dataset above is also packaged as a **training** environment. Each one has:
+- many short episodes, each with a 0–1 reward;
+- a held-out test split;
+- thousands of surface-changed variants;
+- one shared `Env` interface.
+
+Together there are 2,555 base episodes and about 12,700 variants across 7 environments. The GTEx environments are procedural generators, so they can produce unlimited episodes.
+
+| Environment | Opus 5.5 | Haiku 5.5 | Training value |
+|---|---|---|---|
+| dbGaP harmonization | 0.72 | 0.66 | High |
+| OHDSI concept sets (with vocabulary browser) | 0.74 | 0.72 | High |
+| GTEx contamination | 0.88 | 0.80 | High |
+| GTEx confounded DE | 0.93 | 0.41 | High for smaller models |
+| GTEx provenance | 0.97 | 0.75 | Medium |
+| ClinVar reclassification | 0.95 | 0.88 | Low for frontier models |
+| CDISC ADaM | 0.99 | 0.99 | Warm-up only |
+
+See [`rl/README.md`](rl/README.md) for how to use them and [`rl/ROADMAP.md`](rl/ROADMAP.md) for what is pending.
+
+## One-shot benchmark results (blind, one attempt per run)
 
 | Environment | Claude Opus 5.5 | Claude Fable 5.2 | Claude Sonnet 5.5 | Claude Haiku 5.5 | Pass mark |
 |---|---|---|---|---|---|

@@ -1,0 +1,9 @@
+date,env,split,episode_id,difficulty,model,reward,parts,minutes,status,work
+2026-12-06,gtex_contamination,test,gtex-ct-test-0042,hard,opus,0.9135,"{""detection_exact"": 0.962, ""n_reported"": 52, ""n_queries"": 52}",5.6,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0042_opus_y1591uwd
+2026-12-06,gtex_contamination,test,gtex-ct-test-0093,easy,opus,0.9167,"{""detection_exact"": 0.976, ""n_reported"": 42, ""n_queries"": 42}",2.9,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0093_opus_dg4spu2i
+2026-12-06,gtex_contamination,test,gtex-ct-test-0096,medium,opus,0.9079,"{""detection_exact"": 0.982, ""n_reported"": 57, ""n_queries"": 57}",0.9,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0096_opus_xthm6g7n
+2026-12-06,gtex_contamination,test,gtex-ct-test-0064,hard,opus,0.8636,"{""detection_exact"": 0.982, ""n_reported"": 55, ""n_queries"": 55}",3.9,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0064_opus_y5quzsfr
+2026-12-06,gtex_contamination,test,gtex-ct-test-0004,easy,opus,0.895,"{""detection_exact"": 0.98, ""n_reported"": 50, ""n_queries"": 50}",2.6,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0004_opus_24fss0et
+2026-12-06,gtex_contamination,test,gtex-ct-test-0058,medium,opus,0.7973,"{""detection_exact"": 0.973, ""n_reported"": 37, ""n_queries"": 37}",2.5,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0058_opus_8mmnd0q6
+2026-12-06,gtex_contamination,test,gtex-ct-test-0028,hard,opus,0.8788,"{""detection_exact"": 0.97, ""n_reported"": 33, ""n_queries"": 33}",5.2,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0028_opus_e7v9f0hn
+2026-12-06,gtex_contamination,test,gtex-ct-test-0035,easy,opus,0.8415,"{""detection_exact"": 0.951, ""n_reported"": 41, ""n_queries"": 41}",2.4,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0035_opus_hdzavk08

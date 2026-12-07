@@ -1,0 +1,12 @@
+[haiku] cdisc-ADSL-VISIT1DT (easy): 1.000 0.3m ok
+[haiku] cdisc-ADSL-DURDSGR1 (medium): 0.992 0.5m ok
+[haiku] cdisc-ADAE-family-adae_occ (hard): 1.000 0.6m ok
+[haiku] cdisc-ADSL-TRTSDT (easy): 1.000 0.4m ok
+[haiku] cdisc-ADSL-TRTDUR (medium): 1.000 0.5m ok
+[haiku] cdisc-ADSL-DURDIS (hard): 0.976 0.5m ok
+[haiku] cdisc-ADSL-TRTEDT (easy): 1.000 0.5m ok
+[haiku] cdisc-ADSL-DISONSDT (medium): 1.000 0.4m ok
+[haiku] cdisc-ADSL-family-adsl_disease (hard): 0.992 0.4m ok
+[haiku] cdisc-ADAE-AOCCSFL (hard): 1.000 0.5m ok
+[haiku] cdisc-ADAE-AOCC03FL (hard): 1.000 0.5m ok
+[haiku] cdisc-ADAE-AOCC02FL (hard): 1.000 0.6m ok

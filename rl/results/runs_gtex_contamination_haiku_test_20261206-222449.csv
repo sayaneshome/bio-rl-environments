@@ -1,0 +1,9 @@
+date,env,split,episode_id,difficulty,model,reward,parts,minutes,status,work
+2026-12-06,gtex_contamination,test,gtex-ct-test-0042,hard,haiku,0.7981,"{""detection_exact"": 0.808, ""n_reported"": 52, ""n_queries"": 52}",2.0,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0042_haiku_fvin2yr_
+2026-12-06,gtex_contamination,test,gtex-ct-test-0093,easy,haiku,0.7083,"{""detection_exact"": 0.786, ""n_reported"": 42, ""n_queries"": 42}",2.0,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0093_haiku_w5c8nlb7
+2026-12-06,gtex_contamination,test,gtex-ct-test-0096,medium,haiku,0.886,"{""detection_exact"": 0.965, ""n_reported"": 57, ""n_queries"": 57}",2.1,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0096_haiku_xixhnf6z
+2026-12-06,gtex_contamination,test,gtex-ct-test-0064,hard,haiku,0.7364,"{""detection_exact"": 0.818, ""n_reported"": 55, ""n_queries"": 55}",1.8,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0064_haiku_qawp5qve
+2026-12-06,gtex_contamination,test,gtex-ct-test-0004,easy,haiku,0.905,"{""detection_exact"": 0.98, ""n_reported"": 50, ""n_queries"": 50}",1.9,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0004_haiku_rmxzmizv
+2026-12-06,gtex_contamination,test,gtex-ct-test-0058,medium,haiku,0.7297,"{""detection_exact"": 0.973, ""n_reported"": 37, ""n_queries"": 37}",3.2,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0058_haiku_7o3k65_y
+2026-12-06,gtex_contamination,test,gtex-ct-test-0028,hard,haiku,0.8788,"{""detection_exact"": 0.909, ""n_reported"": 33, ""n_queries"": 33}",1.5,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0028_haiku_agsuby7_
+2026-12-06,gtex_contamination,test,gtex-ct-test-0035,easy,haiku,0.7805,"{""detection_exact"": 0.951, ""n_reported"": 41, ""n_queries"": 41}",1.8,ok,/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/gtex-ct-test-0035_haiku_th0wzd07

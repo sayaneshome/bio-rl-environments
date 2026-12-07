@@ -1,0 +1,1318 @@
+{
+ "cac_score_1": {
+  "concept": "cac_score_1",
+  "description": "Coronary artery calcification (CAC) score using Agatston scoring of CT scan(s) of coronary arteries",
+  "data_type": "decimal",
+  "units": null,
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "cac_volume_1": {
+  "concept": "cac_volume_1",
+  "description": "Coronary artery calcium volume using CT scan(s) of coronary arteries",
+  "data_type": "decimal",
+  "units": "cubic millimeters",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "carotid_plaque_1": {
+  "concept": "carotid_plaque_1",
+  "description": "Presence or absence of carotid plaque.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Plaque not present"
+   },
+   {
+    "code": "1",
+    "value": "Plaque present"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "carotid_stenosis_1": {
+  "concept": "carotid_stenosis_1",
+  "description": "Extent of narrowing of the carotid artery.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "None"
+   },
+   {
+    "code": "1",
+    "value": "1%-24%"
+   },
+   {
+    "code": "2",
+    "value": "25%-49%"
+   },
+   {
+    "code": "3",
+    "value": "50%-74%"
+   },
+   {
+    "code": "4",
+    "value": "75%-99%"
+   },
+   {
+    "code": "5",
+    "value": "100%"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "cimt_1": {
+  "concept": "cimt_1",
+  "description": "Common carotid intima-media thickness, calculated as the mean of two values: mean of multiple thickness estimates from the left far wall and from the right far wall.",
+  "data_type": "decimal",
+  "units": "mm",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "cimt_2": {
+  "concept": "cimt_2",
+  "description": "Common carotid intima-media thickness, calculated as the mean of four values: maximum of multiple thickness estimates from the left far wall, left near wall, right far wall, and right near wall.",
+  "data_type": "decimal",
+  "units": "mm",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "angina_incident_1": {
+  "concept": "angina_incident_1",
+  "description": "An indicator of whether a subject had an angina event (that was verified by adjudication or by medical professionals) during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Angina event did not occur during follow-up"
+   },
+   {
+    "code": "1",
+    "value": "Angina event occurred during follow-up"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "cabg_incident_1": {
+  "concept": "cabg_incident_1",
+  "description": "An indicator of whether a subject had a coronary artery bypass graft (CABG) procedure (that was verified by adjudication or by medical professionals) during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "CABG procedure did not occur during follow-up"
+   },
+   {
+    "code": "1",
+    "value": "CABG procedure occurred during follow-up"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "cad_followup_start_age_1": {
+  "concept": "cad_followup_start_age_1",
+  "description": "Age of subject at the start of the follow-up period during which atherosclerosis events were reviewed and adjudicated.",
+  "data_type": "decimal",
+  "units": "cad_followup_start_age",
+  "encoded_values": null,
+  "requires_age_at_measurement": false
+ },
+ "chd_death_definite_1": {
+  "concept": "chd_death_definite_1",
+  "description": "An indicator of whether the cause of death was determined by medical professionals or technicians to be \"definite\" coronary heart disease for subjects who died during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Death did not occur during follow-up, or cause of CHD death was not determined as definite CHD"
+   },
+   {
+    "code": "1",
+    "value": "CHD death occurred during follow-up and was determined as definite"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "chd_death_probable_1": {
+  "concept": "chd_death_probable_1",
+  "description": "An indicator of whether the cause of death was determined by medical professionals or technicians to be \"probable\" or \"definite\" coronary heart disease for subjects who died during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Death did not occur during follow-up, or cause of CHD death was not determined as definite or probable CHD"
+   },
+   {
+    "code": "1",
+    "value": "CHD death occurred during follow-up and was determined as probable or definite"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "coronary_angioplasty_incident_1": {
+  "concept": "coronary_angioplasty_incident_1",
+  "description": "An indicator of whether a subject had a coronary angioplasty procedure (that was verified by adjudication or by medical professionals) during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Coronary angioplasty procedure did not occur during follow-up"
+   },
+   {
+    "code": "1",
+    "value": "Coronary angioplasty procedure occurred during follow-up"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "mi_incident_1": {
+  "concept": "mi_incident_1",
+  "description": "An indicator of whether a subject had a myocardial infarction (MI) event (that was verified by adjudication or by medical professionals) during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "MI event did not occur during follow-up"
+   },
+   {
+    "code": "1",
+    "value": "MI event occurred during follow-up"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "pad_incident_1": {
+  "concept": "pad_incident_1",
+  "description": "An indicator of whether a subject had peripheral arterial disease (that was verified by adjudication or by medical professionals) during the follow-up period.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "No diagnosis of PAD during follow-up"
+   },
+   {
+    "code": "1",
+    "value": "PAD was diagnosed during follow-up"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "angina_prior_1": {
+  "concept": "angina_prior_1",
+  "description": "An indicator of whether a subject had an angina event prior to the baseline visit.",
+  "data_type": "encoded",
+  "units": "angina_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a history of angina before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a history of angina before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "cabg_prior_1": {
+  "concept": "cabg_prior_1",
+  "description": "An indicator of whether a subject had a coronary artery bypass graft (CABG) procedure prior to the start of the baseline visit.",
+  "data_type": "encoded",
+  "units": "cabg_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a CABG procedure before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a CABG procedure before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "coronary_angioplasty_prior_1": {
+  "concept": "coronary_angioplasty_prior_1",
+  "description": "An indicator of whether a subject had a coronary angioplasty procedure prior to the start of the baseline visit.",
+  "data_type": "encoded",
+  "units": "coronary_angioplasty_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a coronary angioplasty procedure before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a coronary angioplasty procedure before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "coronary_revascularization_prior_1": {
+  "concept": "coronary_revascularization_prior_1",
+  "description": "An indicator of whether a subject had a coronary revascularization procedure prior to the start of the baseline visit. This includes angioplasty, CABG, and other coronary revascularization procedures.",
+  "data_type": "encoded",
+  "units": "coronary_revascularization_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a coronary revascularization procedure before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a coronary revascularization procedure before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "mi_prior_1": {
+  "concept": "mi_prior_1",
+  "description": "An indicator of whether a subject had a myocardial infarction (MI) prior to the start of the baseline visit.",
+  "data_type": "encoded",
+  "units": "mi_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a history of MI before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a history of MI before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "pad_prior_1": {
+  "concept": "pad_prior_1",
+  "description": "An indicator of whether a subject had peripheral arterial disease prior to the baseline visit.",
+  "data_type": "encoded",
+  "units": "pad_prior",
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Did not have a history of PAD before baseline"
+   },
+   {
+    "code": "1",
+    "value": "Had a history of PAD before baseline"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "bmi_baseline_1": {
+  "concept": "bmi_baseline_1",
+  "description": "Body mass index calculated at baseline.",
+  "data_type": "decimal",
+  "units": "kg/m^2",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "current_smoker_baseline_1": {
+  "concept": "current_smoker_baseline_1",
+  "description": "Indicates whether subject currently smokes cigarettes.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Does not currently smoke cigarettes"
+   },
+   {
+    "code": "1",
+    "value": "Currently smokes cigarettes"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "ever_smoker_baseline_1": {
+  "concept": "ever_smoker_baseline_1",
+  "description": "Indicates whether subject ever regularly smoked cigarettes.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Never a cigarette smoker"
+   },
+   {
+    "code": "1",
+    "value": "Current or former cigarette smoker"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "height_baseline_1": {
+  "concept": "height_baseline_1",
+  "description": "Body height at baseline.",
+  "data_type": "decimal",
+  "units": "cm",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "weight_baseline_1": {
+  "concept": "weight_baseline_1",
+  "description": "Body weight at baseline.",
+  "data_type": "decimal",
+  "units": "kg",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "basophil_ncnc_bld_1": {
+  "concept": "basophil_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of basophils in the blood (bld).",
+  "data_type": "decimal",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "eosinophil_ncnc_bld_1": {
+  "concept": "eosinophil_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of eosinophils in the blood (bld).",
+  "data_type": "decimal",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "hematocrit_vfr_bld_1": {
+  "concept": "hematocrit_vfr_bld_1",
+  "description": "Measurement of hematocrit, the fraction of volume (vfr) of blood (bld) that is composed of red blood cells.",
+  "data_type": "decimal",
+  "units": "% = percentage",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "hemoglobin_mcnc_bld_1": {
+  "concept": "hemoglobin_mcnc_bld_1",
+  "description": "Measurement of mass per volume, or mass concentration (mcnc), of hemoglobin in the blood (bld).",
+  "data_type": "decimal",
+  "units": "g / dL = grams per deciliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "lymphocyte_ncnc_bld_1": {
+  "concept": "lymphocyte_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of lymphocytes in the blood (bld).",
+  "data_type": "decimal",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "mch_entmass_rbc_1": {
+  "concept": "mch_entmass_rbc_1",
+  "description": "Measurement of the average mass (entmass) of hemoglobin per red blood cell(rbc), known as mean corpuscular hemoglobin (MCH).",
+  "data_type": "decimal",
+  "units": "pg = picogram",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "mchc_mcnc_rbc_1": {
+  "concept": "mchc_mcnc_rbc_1",
+  "description": "Measurement of the mass concentration (mcnc) of hemoglobin in a given volume of packed red blood cells (rbc), known as mean corpuscular hemoglobin concentration (MCHC).",
+  "data_type": "decimal",
+  "units": "g /dL = grams per deciliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "mcv_entvol_rbc_1": {
+  "concept": "mcv_entvol_rbc_1",
+  "description": "Measurement of the average volume (entvol) of red blood cells (rbc), known as mean corpuscular volume (MCV).",
+  "data_type": "decimal",
+  "units": "fL = femtoliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "monocyte_ncnc_bld_1": {
+  "concept": "monocyte_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of monocytes in the blood (bld).",
+  "data_type": "decimal",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "neutrophil_ncnc_bld_1": {
+  "concept": "neutrophil_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of neutrophils in the blood (bld).",
+  "data_type": "decimal",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "platelet_ncnc_bld_1": {
+  "concept": "platelet_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of platelets in the blood (bld).",
+  "data_type": "integer",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "pmv_entvol_bld_1": {
+  "concept": "pmv_entvol_bld_1",
+  "description": "Measurement of the mean volume (entvol) of platelets in the blood (bld), known as mean platelet volume (MPV or PMV).",
+  "data_type": "decimal",
+  "units": "fL = femtoliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "rbc_ncnc_bld_1": {
+  "concept": "rbc_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of red blood cells in the blood (bld).",
+  "data_type": "decimal",
+  "units": "millions / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "rdw_ratio_rbc_1": {
+  "concept": "rdw_ratio_rbc_1",
+  "description": "Measurement of the ratio of variation in width to the mean width of the red blood cell (rbc) volume distribution curve taken at +/- 1 CV, known as red cell distribution width (RDW).",
+  "data_type": "decimal",
+  "units": "% = percentage",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "wbc_ncnc_bld_1": {
+  "concept": "wbc_ncnc_bld_1",
+  "description": "Count by volume, or number concentration (ncnc), of white blood cells in the blood (bld).",
+  "data_type": "decimal",
+  "units": "thousands / microliter",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "antihypertensive_meds_1": {
+  "concept": "antihypertensive_meds_1",
+  "description": "Indicator for use of antihypertensive medication at the time of blood pressure measurement.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Not taking antihypertensive medication"
+   },
+   {
+    "code": "1",
+    "value": "Taking antihypertensive medication"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "bp_diastolic_1": {
+  "concept": "bp_diastolic_1",
+  "description": "Resting diastolic blood pressure from the upper arm in a clinical setting.",
+  "data_type": "decimal",
+  "units": "mmHg",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "bp_systolic_1": {
+  "concept": "bp_systolic_1",
+  "description": "Resting systolic blood pressure from the upper arm in a clinical setting.",
+  "data_type": "decimal",
+  "units": "mmHg",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "annotated_sex_1": {
+  "concept": "annotated_sex_1",
+  "description": "Subject sex, as recorded by the study.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "female",
+    "value": "Female"
+   },
+   {
+    "code": "male",
+    "value": "Male"
+   }
+  ],
+  "requires_age_at_measurement": false
+ },
+ "geographic_site_1": {
+  "concept": "geographic_site_1",
+  "description": "Recruitment/field center, baseline clinic, or geographic region.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "ARIC_A",
+    "value": "field center A representing one of four anonymized centers (Forsyth County, NC, USA; Jackson, MS, USA; the northwest suburbs of Minneapolis, MN, USA; and Washington County, MD, USA) where baseline exam was conducted for ARIC (Atherosclerosis Risk in Communities)"
+   },
+   {
+    "code": "ARIC_B",
+    "value": "field center B representing one of four anonymized centers (Forsyth County, NC, USA; Jackson, MS, USA; the northwest suburbs of Minneapolis, MN, USA; and Washington County, MD, USA) where baseline exam was conducted for ARIC (Atherosclerosis Risk in Communities)"
+   },
+   {
+    "code": "ARIC_C",
+    "value": "field center C representing one of four anonymized centers (Forsyth County, NC, USA; Jackson, MS, USA; the northwest suburbs of Minneapolis, MN, USA; and Washington County, MD, USA) where baseline exam was conducted for ARIC (Atherosclerosis Risk in Communities)"
+   },
+   {
+    "code": "ARIC_D",
+    "value": "field center D representing one of four anonymized centers (Forsyth County, NC, USA; Jackson, MS, USA; the northwest suburbs of Minneapolis, MN, USA; and Washington County, MD, USA) where baseline exam was conducted for ARIC (Atherosclerosis Risk in Communities)"
+   },
+   {
+    "code": "CARDIA_1",
+    "value": "field center 1 representing one of four anonymized field centers (University of Alabama, Birmingham, AL, USA; Northwestern University, IL, USA; University of Minnesota, MN, USA; Kaiser Foundation Research Institute, Oakland, CA, USA) for subjects in the CARE project within CARDIA (Coronary Artery Risk Development in Young Adults)"
+   },
+   {
+    "code": "CARDIA_2",
+    "value": "field center 2 representing one of four anonymized field centers (University of Alabama, Birmingham, AL, USA; Northwestern University, IL, USA; University of Minnesota, MN, USA; Kaiser Foundation Research Institute, Oakland, CA, USA) for subjects in the CARE project within CARDIA (Coronary Artery Risk Development in Young Adults)"
+   },
+   {
+    "code": "CARDIA_3",
+    "value": "field center 3 representing one of four anonymized field centers (University of Alabama, Birmingham, AL, USA; Northwestern University, IL, USA; University of Minnesota, MN, USA; Kaiser Foundation Research Institute, Oakland, CA, USA) for subjects in the CARE project within CARDIA (Coronary Artery Risk Development in Young Adults)"
+   },
+   {
+    "code": "CARDIA_4",
+    "value": "field center 4 representing one of four anonymized field centers (University of Alabama, Birmingham, AL, USA; Northwestern University, IL, USA; University of Minnesota, MN, USA; Kaiser Foundation Research Institute, Oakland, CA, USA) for subjects in the CARE project within CARDIA (Coronary Artery Risk Development in Young Adults)"
+   },
+   {
+    "code": "CHS_BOWMAN.GRAY",
+    "value": "clinic at Bowman Gray University (Forsyth County, NC, USA) for CHS (Cardiovascular Health Study)"
+   },
+   {
+    "code": "CHS_DAVIS",
+    "value": "clinic at Davis University (Sacramento County, CA, USA) for CHS (Cardiovascular Health Study)"
+   },
+   {
+    "code": "CHS_HOPKINS",
+    "value": "clinic at Johns Hopkins University (Washington County, MD, USA) for CHS (Cardiovascular Health Study)"
+   },
+   {
+    "code": "CHS_PITT",
+    "value": "clinic at University of Pittsburgh (Pittsburgh, PA, USA) for CHS (Cardiovascular Health Study)"
+   },
+   {
+    "code": "COPDGene_C01",
+    "value": "clinical center C01 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C02",
+    "value": "clinical center C02 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C03",
+    "value": "clinical center C03 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C04",
+    "value": "clinical center C04 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C05",
+    "value": "clinical center C05 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C06",
+    "value": "clinical center C06 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C07",
+    "value": "clinical center C07 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C08",
+    "value": "clinical center C08 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C09",
+    "value": "clinical center C09 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C10",
+    "value": "clinical center C10 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C11",
+    "value": "clinical center C11 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C12",
+    "value": "clinical center C12 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C13",
+    "value": "clinical center C13 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C14",
+    "value": "clinical center C14 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C15",
+    "value": "clinical center C15 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C16",
+    "value": "clinical center C16 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C17",
+    "value": "clinical center C17 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C18",
+    "value": "clinical center C18 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C19",
+    "value": "clinical center C19 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C20",
+    "value": "clinical center C20 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "COPDGene_C21",
+    "value": "clinical center C21 representing one of 21 de-identified clinical centers for COPDGene (Genetic Epidemiology of COPD)"
+   },
+   {
+    "code": "GENOA_MN",
+    "value": "recruitment from Rochester, MN, US"
+   },
+   {
+    "code": "GENOA_MS",
+    "value": "recruitment from Jackson, MS, US"
+   },
+   {
+    "code": "GOLDN_MN",
+    "value": "recruitment center at Minneapolis, MN, USA for GOLDN (Genetics of Lipid Lowering Drugs and Diet Network Lipodemics Study)"
+   },
+   {
+    "code": "GOLDN_UT",
+    "value": "recruitment center at Salt Lake City, UT, USA for GOLDN (Genetics of Lipid Lowering Drugs and Diet Network Lipodemics Study)"
+   },
+   {
+    "code": "HCHS_SOL_Bronx",
+    "value": "recruitment center Bronx, NY, USA for HCHS/SOL (Hispanic Community Health Study/Study of Latinos)"
+   },
+   {
+    "code": "HCHS_SOL_Chicago",
+    "value": "recruitment center Chicago, IL, USA for HCHS/SOL (Hispanic Community Health Study/Study of Latinos)"
+   },
+   {
+    "code": "HCHS_SOL_Miami",
+    "value": "recruitment center Miami, FL, USA for HCHS/SOL (Hispanic Community Health Study/Study of Latinos)"
+   },
+   {
+    "code": "HCHS_SOL_SanDiego",
+    "value": "recruitment center San Diego, CA, USA for HCHS/SOL (Hispanic Community Health Study/Study of Latinos)"
+   },
+   {
+    "code": "JHS_Hinds",
+    "value": "recruitment from urban and rural areas of Hinds county, MS, USA for JHS (Jackson Heart Study)"
+   },
+   {
+    "code": "JHS_Madison",
+    "value": "recruitment from urban and rural areas of Madison county, MS, USA for JHS (Jackson Heart Study)"
+   },
+   {
+    "code": "JHS_Rankin",
+    "value": "recruitment from urban and rural areas of Rankin county, MS, USA for JHS (Jackson Heart Study)"
+   },
+   {
+    "code": "JHS_Unknown",
+    "value": "recruitment from unknown county in MS, USA for JHS (Jackson Heart Study)"
+   },
+   {
+    "code": "MESA_COL",
+    "value": "field center/baseline clinic at Columbia University, NY, USA for MESA (Multi-Ethnic Study of Atherosclerosis Cohort)"
+   },
+   {
+    "code": "MESA_JHU",
+    "value": "field center/baseline clinic at Johns Hopkins University, MD, USA for MESA (Multi-Ethnic Study of Atherosclerosis Cohort)"
+   },
+   {
+    "code": "MESA_NWU",
+    "value": "field center/baseline clinic at Northwestern University, IL, USA for MESA (Multi-Ethnic Study of Atherosclerosis Cohort)"
+   },
+   {
+    "code": "MESA_UCLA",
+    "value": "field center/baseline clinic at University of California, Los Angeles, CA, USA for MESA (Multi-Ethnic Study of Atherosclerosis Cohort)"
+   },
+   {
+    "code": "MESA_UMN",
+    "value": "field center/baseline clinic at University of Minnesota, MN, USA for MESA (Multi-Ethnic Study of Atherosclerosis Cohort)"
+   },
+   {
+    "code": "MESA_WFU",
+    "value": "field center/baseline clinic at Wake Forest University, NC, USA for MESA (Multi-Ethnic Study of Atherosclerosis Cohort)"
+   },
+   {
+    "code": "SAS_Apia.urban",
+    "value": "recruitment census region of Apia Urban Area in Samoa for SAS (Genome-wide Association Study of Adiposity in Samoans)"
+   },
+   {
+    "code": "SAS_NW.Upola",
+    "value": "recruitment census region of Northwest Upola in Samoa for SAS (Genome-wide Association Study of Adiposity in Samoans)"
+   },
+   {
+    "code": "SAS_rest.Upola",
+    "value": "recruitment census region including rest of Upola in Samoa for SAS (Genome-wide Association Study of Adiposity in Samoans)"
+   },
+   {
+    "code": "SAS_Savaii",
+    "value": "recruitment census region of Savaii in Samoa for SAS (Genome-wide Association Study of Adiposity in Samoans)"
+   },
+   {
+    "code": "WHI_Midwest",
+    "value": "recruitment from Midwest region of the USA for WHI (Womens Health Initiative)"
+   },
+   {
+    "code": "WHI_Northeast",
+    "value": "recruitment from Northeast region of the USA for WHI (Womens Health Initiative)"
+   },
+   {
+    "code": "WHI_South",
+    "value": "recruitment from South region of the USA for WHI (Womens Health Initiative)"
+   },
+   {
+    "code": "WHI_West",
+    "value": "recruitment from West region of the USA for WHI (Womens Health Initiative)"
+   }
+  ],
+  "requires_age_at_measurement": false
+ },
+ "hispanic_or_latino_1": {
+  "concept": "hispanic_or_latino_1",
+  "description": "Indicator of reported Hispanic or Latino ethnicity.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "both",
+    "value": "ethnicity component dbGaP variable values for a subject were inconsistent/contradictory (e.g. over multiple visits)"
+   },
+   {
+    "code": "HL",
+    "value": "Hispanic or Latino"
+   },
+   {
+    "code": "notHL",
+    "value": "not Hispanic or Latino"
+   }
+  ],
+  "requires_age_at_measurement": false
+ },
+ "hispanic_subgroup_1": {
+  "concept": "hispanic_subgroup_1",
+  "description": "classification of Hispanic/Latino background for Hispanic/Latino subjects where country or region of origin information is available",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "CentralAmerican",
+    "value": "Central American"
+   },
+   {
+    "code": "CostaRican",
+    "value": "from Costa Rica"
+   },
+   {
+    "code": "Cuban",
+    "value": "Cuban"
+   },
+   {
+    "code": "Dominican",
+    "value": "Dominican"
+   },
+   {
+    "code": "Mexican",
+    "value": "Mexican"
+   },
+   {
+    "code": "PuertoRican",
+    "value": "Puerto Rican"
+   },
+   {
+    "code": "SouthAmerican",
+    "value": "South American"
+   }
+  ],
+  "requires_age_at_measurement": false
+ },
+ "race_us_1": {
+  "concept": "race_us_1",
+  "description": "Reported race of participant according to the United States administrative definition of race.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "AI_AN",
+    "value": "American Indian, Alaskan Native, or Native American"
+   },
+   {
+    "code": "Asian",
+    "value": "Asian"
+   },
+   {
+    "code": "Black",
+    "value": "Black or African American"
+   },
+   {
+    "code": "HI_PI",
+    "value": "Native Hawaiian or other Pacific Islander"
+   },
+   {
+    "code": "Multiple",
+    "value": "More than one race"
+   },
+   {
+    "code": "Other",
+    "value": "Other race"
+   },
+   {
+    "code": "White",
+    "value": "White or Caucasian"
+   }
+  ],
+  "requires_age_at_measurement": false
+ },
+ "subcohort_1": {
+  "concept": "subcohort_1",
+  "description": "A distinct subgroup within a study, generally indicating subjects who share similar characteristics due to study design. Subjects may belong to only one subcohort.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "Amish_HAPI",
+    "value": "Amish Heredity and Phenotype Intervention Heart Study"
+   },
+   {
+    "code": "Amish_Longevity",
+    "value": "Amish Longevity Study"
+   },
+   {
+    "code": "Amish_Wellness",
+    "value": "Amish Family Wellness Study"
+   },
+   {
+    "code": "ARIC_NoSubcohortStructure",
+    "value": "ARIC: No Subcohort Structure"
+   },
+   {
+    "code": "BAGS_NoSubcohortStructure",
+    "value": "BAGS: No Subcohort Structure"
+   },
+   {
+    "code": "CARDIA_NoSubcohortStructure",
+    "value": "CARDIA: No Subcohort Structure"
+   },
+   {
+    "code": "CCAF_NoSubcohortStructure",
+    "value": "CCAF: No Subcohort Structure"
+   },
+   {
+    "code": "CFS_NoSubcohortStructure",
+    "value": "CFS: No Subcohort Structure"
+   },
+   {
+    "code": "CHS_AfricanAmerican",
+    "value": "CHS Additional African-American Cohort"
+   },
+   {
+    "code": "CHS_Original",
+    "value": "CHS Original Cohort"
+   },
+   {
+    "code": "COPDGene_NoSubcohortStructure",
+    "value": "COPDGene: No Subcohort Structure"
+   },
+   {
+    "code": "CRA_NoSubcohortStructure",
+    "value": "CRA: No Subcohort Structure"
+   },
+   {
+    "code": "DHS_NoSubcohortStructure",
+    "value": "DHS: No Subcohort Structure"
+   },
+   {
+    "code": "FHS_Gen3",
+    "value": "FHS Third Generation Cohort"
+   },
+   {
+    "code": "FHS_NewOffspringSpouse",
+    "value": "FHS New Offspring Spouse Cohort"
+   },
+   {
+    "code": "FHS_Offspring",
+    "value": "FHS Offspring Cohort"
+   },
+   {
+    "code": "FHS_Omni1",
+    "value": "FHS Omni Cohort 1"
+   },
+   {
+    "code": "FHS_Omni2",
+    "value": "FHS Omni Cohort 2"
+   },
+   {
+    "code": "FHS_Original",
+    "value": "FHS Original Cohort"
+   },
+   {
+    "code": "GALAII_NoSubcohortStructure",
+    "value": "GALAII: No Subcohort Structure"
+   },
+   {
+    "code": "GENOA_AfricanAmerican",
+    "value": "GENOA African-American Cohort"
+   },
+   {
+    "code": "GENOA_EuropeanAmerican",
+    "value": "GENOA European-American Cohort"
+   },
+   {
+    "code": "GeneSTAR_CoparentOffspring",
+    "value": "GeneSTAR Co-parent and Offspring Cohort"
+   },
+   {
+    "code": "GeneSTAR_Sibling",
+    "value": "GeneSTAR Sibling Cohort"
+   },
+   {
+    "code": "GOLDN_NoSubcohortStructure",
+    "value": "GOLDN: No Subcohort Structure"
+   },
+   {
+    "code": "HCHS_SOL_NoSubcohortStructure",
+    "value": "HCHS/SOL: No Subcohort Structure"
+   },
+   {
+    "code": "HVH_NoSubcohortStructure",
+    "value": "HVH: No Subcohort Structure"
+   },
+   {
+    "code": "JHS_NoSubcohortStructure",
+    "value": "JHS: No Subcohort Structure"
+   },
+   {
+    "code": "Mayo_VTE_GENEVA",
+    "value": "Mayo VTE GENEVA"
+   },
+   {
+    "code": "Mayo_VTE_Olmsted",
+    "value": "Mayo VTE Olmsted County"
+   },
+   {
+    "code": "MESA_AirNR",
+    "value": "MESA Air New Recruit Cohort"
+   },
+   {
+    "code": "MESA_Classic",
+    "value": "MESA Classic Cohort"
+   },
+   {
+    "code": "MESA_Family",
+    "value": "MESA Family Cohort"
+   },
+   {
+    "code": "MGH_AF_NoSubcohortStructure",
+    "value": "MGH AF: No Subcohort Structure"
+   },
+   {
+    "code": "Partners_NoSubcohortStructure",
+    "value": "Partners: No Subcohort Structure"
+   },
+   {
+    "code": "SAGE_NoSubcohortStructure",
+    "value": "SAGE: No Subcohort Structure"
+   },
+   {
+    "code": "SAS_NoSubcohortStructure",
+    "value": "SAS: No Subcohort Structure"
+   },
+   {
+    "code": "VAFAR_NoSubcohortStructure",
+    "value": "VAFAR: No Subcohort Structure"
+   },
+   {
+    "code": "VU_AF_NoSubcohortStructure",
+    "value": "VU AF: No Subcohort Structure"
+   },
+   {
+    "code": "WGHS_NoSubcohortStructure",
+    "value": "WGHS: No Subcohort Structure"
+   },
+   {
+    "code": "WHI_ClinicalTrial",
+    "value": "WHI Clinical Trial"
+   },
+   {
+    "code": "WHI_ObservationalStudy",
+    "value": "WHI Observational Study"
+   }
+  ],
+  "requires_age_at_measurement": false
+ },
+ "cd40_1": {
+  "concept": "cd40_1",
+  "description": "Cluster of differentiation 40 ligand (CD40) concentration in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "crp_1": {
+  "concept": "crp_1",
+  "description": "C-reactive protein (CRP) concentration in blood.",
+  "data_type": "decimal",
+  "units": "mg / L",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "eselectin_1": {
+  "concept": "eselectin_1",
+  "description": "E-selectin concentration in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "icam1_1": {
+  "concept": "icam1_1",
+  "description": "Intercellular adhesion molecule 1 (ICAM1) concentration in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "il10_1": {
+  "concept": "il10_1",
+  "description": "Interleukin 10 (IL10) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "il18_1": {
+  "concept": "il18_1",
+  "description": "Interleukin 18 (IL18) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "il1_beta_1": {
+  "concept": "il1_beta_1",
+  "description": "Interleukin 1 beta (IL1b) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "il6_1": {
+  "concept": "il6_1",
+  "description": "Interleukin 6 (IL6) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "isoprostane_8_epi_pgf2a_1": {
+  "concept": "isoprostane_8_epi_pgf2a_1",
+  "description": "Isoprostane 8-epi-prostaglandin F2 alpha (8-epi-PGF2a) concentration in urine.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "lppla2_act_1": {
+  "concept": "lppla2_act_1",
+  "description": "Activity of lipoprotein-associated phospholipase A2 (LP-PLA2), also known as platelet-activating factor acetylhydrolase, measured in blood.",
+  "data_type": "decimal",
+  "units": "nmol / min / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "lppla2_mass_1": {
+  "concept": "lppla2_mass_1",
+  "description": "Mass of lipoprotein-associated phospholipase A2 (LP-PLA2), also known as platelet-activating factor acetylhydrolase, measured in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "mcp1_1": {
+  "concept": "mcp1_1",
+  "description": "Monocyte chemoattractant protein-1 (MCP1), also known as C-C motif chemokine ligand 2, concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "mmp9_1": {
+  "concept": "mmp9_1",
+  "description": "Matrix metalloproteinase 9 (MMP9) concentration in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "mpo_1": {
+  "concept": "mpo_1",
+  "description": "Myeloperoxidase (MPO) concentration in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "opg_1": {
+  "concept": "opg_1",
+  "description": "Osteoprotegerin (OPG) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pmol / L",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "pselectin_1": {
+  "concept": "pselectin_1",
+  "description": "P-selectin concentration in blood.",
+  "data_type": "decimal",
+  "units": "ng / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "tnfa_1": {
+  "concept": "tnfa_1",
+  "description": "Tumor necrosis factor alpha (TNFa) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "tnfa_r1_1": {
+  "concept": "tnfa_r1_1",
+  "description": "Tumor necrosis factor alpha receptor 1 (TNFa-R1) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "tnfr2_1": {
+  "concept": "tnfr2_1",
+  "description": "Tumor necrosis factor receptor 2 (TNFR2) concentration in blood.",
+  "data_type": "decimal",
+  "units": "pg / mL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "fasting_lipids_1": {
+  "concept": "fasting_lipids_1",
+  "description": "Indicates whether participant fasted for at least eight hours prior to blood draw to measure lipids phenotypes.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Participant did not fast, or fasted for fewer than eight hours prior to measurement of lipids phenotypes."
+   },
+   {
+    "code": "1",
+    "value": "Participant fasted for at least eight hours prior to measurement of lipids phenotypes."
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "hdl_1": {
+  "concept": "hdl_1",
+  "description": "Blood mass concentration of high-density lipoprotein cholesterol",
+  "data_type": "decimal",
+  "units": "mg/dL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "lipid_lowering_medication_1": {
+  "concept": "lipid_lowering_medication_1",
+  "description": "Indicates whether participant was taking any lipid-lowering medication at blood draw to measure lipids phenotypes",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Participant was not taking lipid-lowering medication."
+   },
+   {
+    "code": "1",
+    "value": "Participant was taking lipid-lowering medication."
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "total_cholesterol_1": {
+  "concept": "total_cholesterol_1",
+  "description": "Blood mass concentration of total cholesterol",
+  "data_type": "decimal",
+  "units": "mg/dL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "triglycerides_1": {
+  "concept": "triglycerides_1",
+  "description": "Blood mass concentration of triglycerides",
+  "data_type": "decimal",
+  "units": "mg/dL",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "sleep_duration_1": {
+  "concept": "sleep_duration_1",
+  "description": "Usual amount of time slept per day.",
+  "data_type": "decimal",
+  "units": "hours/day",
+  "encoded_values": null,
+  "requires_age_at_measurement": true
+ },
+ "vte_case_status_1": {
+  "concept": "vte_case_status_1",
+  "description": "An indicator of whether a subject experienced a venous thromboembolism event (VTE) that was verified by adjudication or by medical professionals.",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "Not known to ever have a VTE event, either self-reported or from medical records"
+   },
+   {
+    "code": "1",
+    "value": "Experienced a VTE event as verified by adjudication or by medical professionals"
+   }
+  ],
+  "requires_age_at_measurement": true
+ },
+ "vte_followup_start_age_1": {
+  "concept": "vte_followup_start_age_1",
+  "description": "Age of subject at the start of the follow up period during which venous thromboembolism (VTE) events were reviewed and adjudicated.",
+  "data_type": "decimal",
+  "units": "years",
+  "encoded_values": null,
+  "requires_age_at_measurement": false
+ },
+ "vte_prior_history_1": {
+  "concept": "vte_prior_history_1",
+  "description": "An indicator of whether a subject had a venous thromboembolism (VTE) event prior to the start of the medical review process (including self-reported events).",
+  "data_type": "encoded",
+  "units": null,
+  "encoded_values": [
+   {
+    "code": "0",
+    "value": "did not have prior VTE event"
+   },
+   {
+    "code": "1",
+    "value": "had prior VTE event"
+   }
+  ],
+  "requires_age_at_measurement": true
+ }
+}

@@ -7,3 +7,8 @@ build/
 data_raw/
 .DS_Store
 *.env
+
+# RL training environments: answer keys, test-split salts and the GTEx source pool stay private
+rl/*/keys/
+rl/gtex_pool/
+**/salt.txt
