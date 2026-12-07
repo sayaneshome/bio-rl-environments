@@ -1,0 +1,46 @@
+{"episode_id": "cdisc-ADSL-TRT01P", "dataset": "ADSL", "variables": ["ADSL.TRT01P"], "family": "adsl_trt", "split": "train", "baseline_reward": 1.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-TRT01PN", "dataset": "ADSL", "variables": ["ADSL.TRT01PN"], "family": "adsl_trt", "split": "train", "baseline_reward": 0.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-TRT01A", "dataset": "ADSL", "variables": ["ADSL.TRT01A"], "family": "adsl_trt", "split": "train", "baseline_reward": 1.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-TRT01AN", "dataset": "ADSL", "variables": ["ADSL.TRT01AN"], "family": "adsl_trt", "split": "train", "baseline_reward": 0.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-SITEGR1", "dataset": "ADSL", "variables": ["ADSL.SITEGR1"], "family": "adsl_demog", "split": "train", "baseline_reward": 0.9091, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-AGEGR1", "dataset": "ADSL", "variables": ["ADSL.AGEGR1"], "family": "adsl_demog", "split": "train", "baseline_reward": 1.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-AGEGR1N", "dataset": "ADSL", "variables": ["ADSL.AGEGR1N"], "family": "adsl_demog", "split": "train", "baseline_reward": 1.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-RACEN", "dataset": "ADSL", "variables": ["ADSL.RACEN"], "family": "adsl_demog", "split": "train", "baseline_reward": 0.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-EDUCLVL", "dataset": "ADSL", "variables": ["ADSL.EDUCLVL"], "family": "adsl_demog", "split": "train", "baseline_reward": 0.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-MMSETOT", "dataset": "ADSL", "variables": ["ADSL.MMSETOT"], "family": "adsl_demog", "split": "train", "baseline_reward": 0.0, "difficulty": "hard"}
+{"episode_id": "cdisc-ADSL-SAFFL", "dataset": "ADSL", "variables": ["ADSL.SAFFL"], "family": "adsl_pop", "split": "train", "baseline_reward": 1.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-ITTFL", "dataset": "ADSL", "variables": ["ADSL.ITTFL"], "family": "adsl_pop", "split": "train", "baseline_reward": 1.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-EFFFL", "dataset": "ADSL", "variables": ["ADSL.EFFFL"], "family": "adsl_pop", "split": "train", "baseline_reward": 0.5, "difficulty": "hard"}
+{"episode_id": "cdisc-ADSL-COMP8FL", "dataset": "ADSL", "variables": ["ADSL.COMP8FL"], "family": "adsl_pop", "split": "train", "baseline_reward": 0.5, "difficulty": "hard"}
+{"episode_id": "cdisc-ADSL-COMP16FL", "dataset": "ADSL", "variables": ["ADSL.COMP16FL"], "family": "adsl_pop", "split": "train", "baseline_reward": 0.5, "difficulty": "hard"}
+{"episode_id": "cdisc-ADSL-COMP24FL", "dataset": "ADSL", "variables": ["ADSL.COMP24FL"], "family": "adsl_pop", "split": "train", "baseline_reward": 0.5, "difficulty": "hard"}
+{"episode_id": "cdisc-ADSL-HEIGHTBL", "dataset": "ADSL", "variables": ["ADSL.HEIGHTBL"], "family": "adsl_baseline", "split": "train", "baseline_reward": 0.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-WEIGHTBL", "dataset": "ADSL", "variables": ["ADSL.WEIGHTBL"], "family": "adsl_baseline", "split": "train", "baseline_reward": 0.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-BMIBL", "dataset": "ADSL", "variables": ["ADSL.BMIBL"], "family": "adsl_baseline", "split": "train", "baseline_reward": 0.0, "difficulty": "medium"}
+{"episode_id": "cdisc-ADSL-BMIBLGR1", "dataset": "ADSL", "variables": ["ADSL.BMIBLGR1"], "family": "adsl_baseline", "split": "train", "baseline_reward": 0.0, "difficulty": "medium"}
+{"episode_id": "cdisc-ADSL-VISNUMEN", "dataset": "ADSL", "variables": ["ADSL.VISNUMEN"], "family": "adsl_dispo", "split": "train", "baseline_reward": 0.0, "difficulty": "hard"}
+{"episode_id": "cdisc-ADSL-RFENDT", "dataset": "ADSL", "variables": ["ADSL.RFENDT"], "family": "adsl_dispo", "split": "train", "baseline_reward": 1.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-DCDECOD", "dataset": "ADSL", "variables": ["ADSL.DCDECOD"], "family": "adsl_dispo", "split": "train", "baseline_reward": 0.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADSL-DCREASCD", "dataset": "ADSL", "variables": ["ADSL.DCREASCD"], "family": "adsl_dispo", "split": "train", "baseline_reward": 0.0, "difficulty": "hard"}
+{"episode_id": "cdisc-ADSL-DISCONFL", "dataset": "ADSL", "variables": ["ADSL.DISCONFL"], "family": "adsl_dispo", "split": "train", "baseline_reward": 0.0, "difficulty": "medium"}
+{"episode_id": "cdisc-ADSL-DSRAEFL", "dataset": "ADSL", "variables": ["ADSL.DSRAEFL"], "family": "adsl_dispo", "split": "train", "baseline_reward": 0.0, "difficulty": "medium"}
+{"episode_id": "cdisc-ADAE-TRTA", "dataset": "ADAE", "variables": ["ADAE.TRTA"], "family": "adae_trt", "split": "train", "baseline_reward": 1.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADAE-TRTAN", "dataset": "ADAE", "variables": ["ADAE.TRTAN"], "family": "adae_trt", "split": "train", "baseline_reward": 0.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADAE-ASTDT", "dataset": "ADAE", "variables": ["ADAE.ASTDT"], "family": "adae_dates", "split": "train", "baseline_reward": 0.9908, "difficulty": "easy"}
+{"episode_id": "cdisc-ADAE-ASTDTF", "dataset": "ADAE", "variables": ["ADAE.ASTDTF"], "family": "adae_dates", "split": "train", "baseline_reward": 0.0, "difficulty": "hard"}
+{"episode_id": "cdisc-ADAE-ASTDY", "dataset": "ADAE", "variables": ["ADAE.ASTDY"], "family": "adae_dates", "split": "train", "baseline_reward": 0.0, "difficulty": "medium"}
+{"episode_id": "cdisc-ADAE-AENDT", "dataset": "ADAE", "variables": ["ADAE.AENDT"], "family": "adae_dates", "split": "train", "baseline_reward": 0.6029, "difficulty": "easy"}
+{"episode_id": "cdisc-ADAE-AENDY", "dataset": "ADAE", "variables": ["ADAE.AENDY"], "family": "adae_dates", "split": "train", "baseline_reward": 0.0, "difficulty": "medium"}
+{"episode_id": "cdisc-ADAE-ADURN", "dataset": "ADAE", "variables": ["ADAE.ADURN"], "family": "adae_dates", "split": "train", "baseline_reward": 0.0, "difficulty": "medium"}
+{"episode_id": "cdisc-ADAE-ADURU", "dataset": "ADAE", "variables": ["ADAE.ADURU"], "family": "adae_dates", "split": "train", "baseline_reward": 0.0, "difficulty": "easy"}
+{"episode_id": "cdisc-ADAE-TRTEMFL", "dataset": "ADAE", "variables": ["ADAE.TRTEMFL"], "family": "adae_dates", "split": "train", "baseline_reward": 0.5, "difficulty": "medium"}
+{"episode_id": "cdisc-ADAE-CQ01NAM", "dataset": "ADAE", "variables": ["ADAE.CQ01NAM"], "family": "adae_cq", "split": "train", "baseline_reward": 0.0, "difficulty": "hard"}
+{"episode_id": "cdisc-ADAE-AOCC01FL", "dataset": "ADAE", "variables": ["ADAE.AOCC01FL"], "family": "adae_cq", "split": "train", "baseline_reward": 0.0, "difficulty": "hard"}
+{"episode_id": "cdisc-ADSL-family-adsl_trt", "dataset": "ADSL", "variables": ["ADSL.TRT01P", "ADSL.TRT01PN", "ADSL.TRT01A", "ADSL.TRT01AN"], "family": "adsl_trt", "split": "train", "baseline_reward": 0.5, "difficulty": "medium"}
+{"episode_id": "cdisc-ADSL-family-adsl_demog", "dataset": "ADSL", "variables": ["ADSL.SITEGR1", "ADSL.AGEGR1", "ADSL.AGEGR1N", "ADSL.RACEN", "ADSL.EDUCLVL", "ADSL.MMSETOT"], "family": "adsl_demog", "split": "train", "baseline_reward": 0.4848, "difficulty": "hard"}
+{"episode_id": "cdisc-ADSL-family-adsl_pop", "dataset": "ADSL", "variables": ["ADSL.SAFFL", "ADSL.ITTFL", "ADSL.EFFFL", "ADSL.COMP8FL", "ADSL.COMP16FL", "ADSL.COMP24FL"], "family": "adsl_pop", "split": "train", "baseline_reward": 0.6667, "difficulty": "hard"}
+{"episode_id": "cdisc-ADSL-family-adsl_baseline", "dataset": "ADSL", "variables": ["ADSL.HEIGHTBL", "ADSL.WEIGHTBL", "ADSL.BMIBL", "ADSL.BMIBLGR1"], "family": "adsl_baseline", "split": "train", "baseline_reward": 0.0, "difficulty": "medium"}
+{"episode_id": "cdisc-ADSL-family-adsl_dispo", "dataset": "ADSL", "variables": ["ADSL.VISNUMEN", "ADSL.RFENDT", "ADSL.DCDECOD", "ADSL.DCREASCD", "ADSL.DISCONFL", "ADSL.DSRAEFL"], "family": "adsl_dispo", "split": "train", "baseline_reward": 0.1667, "difficulty": "hard"}
+{"episode_id": "cdisc-ADAE-family-adae_trt", "dataset": "ADAE", "variables": ["ADAE.TRTA", "ADAE.TRTAN"], "family": "adae_trt", "split": "train", "baseline_reward": 0.5, "difficulty": "medium"}
+{"episode_id": "cdisc-ADAE-family-adae_dates", "dataset": "ADAE", "variables": ["ADAE.ASTDT", "ADAE.ASTDTF", "ADAE.ASTDY", "ADAE.AENDT", "ADAE.AENDY", "ADAE.ADURN", "ADAE.ADURU", "ADAE.TRTEMFL"], "family": "adae_dates", "split": "train", "baseline_reward": 0.2617, "difficulty": "hard"}
+{"episode_id": "cdisc-ADAE-family-adae_cq", "dataset": "ADAE", "variables": ["ADAE.CQ01NAM", "ADAE.AOCC01FL"], "family": "adae_cq", "split": "train", "baseline_reward": 0.0, "difficulty": "hard"}
