@@ -1,0 +1,151 @@
+{"episode_id": "clinvar-ABCC6", "gene": "ABCC6", "split": "test", "n_variants": 1, "variation_ids": ["6559"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-ABCC9", "gene": "ABCC9", "split": "test", "n_variants": 2, "variation_ids": ["263712", "1323823"], "baseline_reward": 0.542, "difficulty": "hard"}
+{"episode_id": "clinvar-ABCG8", "gene": "ABCG8", "split": "test", "n_variants": 1, "variation_ids": ["2741362"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-ACTA1", "gene": "ACTA1", "split": "test", "n_variants": 4, "variation_ids": ["197716", "224672", "951155", "1051987"], "baseline_reward": 0.942, "difficulty": "medium"}
+{"episode_id": "clinvar-ACVRL1", "gene": "ACVRL1", "split": "test", "n_variants": 1, "variation_ids": ["1760317"], "baseline_reward": 0.93, "difficulty": "medium"}
+{"episode_id": "clinvar-AIP", "gene": "AIP", "split": "test", "n_variants": 1, "variation_ids": ["968198"], "baseline_reward": 0.991, "difficulty": "easy"}
+{"episode_id": "clinvar-AKT1", "gene": "AKT1", "split": "test", "n_variants": 1, "variation_ids": ["1772362"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-ALAS2", "gene": "ALAS2", "split": "test", "n_variants": 1, "variation_ids": ["214088"], "baseline_reward": 0.97, "difficulty": "medium"}
+{"episode_id": "clinvar-ANO10", "gene": "ANO10", "split": "test", "n_variants": 1, "variation_ids": ["2955146"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-ARID1A", "gene": "ARID1A", "split": "test", "n_variants": 5, "variation_ids": ["521449", "521627", "1897704", "2163161", "2976045"], "baseline_reward": 0.829, "difficulty": "medium"}
+{"episode_id": "clinvar-ASXL3", "gene": "ASXL3", "split": "test", "n_variants": 1, "variation_ids": ["2630606"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-ATM", "gene": "ATM", "split": "test", "n_variants": 8, "variation_ids": ["3044", "133625", "199662", "226114", "236776", "418777", "1495088", "3253978"], "baseline_reward": 0.884, "difficulty": "medium"}
+{"episode_id": "clinvar-C19orf12", "gene": "C19orf12", "split": "test", "n_variants": 1, "variation_ids": ["434549"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-C1GALT1C1", "gene": "C1GALT1C1", "split": "test", "n_variants": 1, "variation_ids": ["10792"], "baseline_reward": 0.963, "difficulty": "medium"}
+{"episode_id": "clinvar-C1S", "gene": "C1S", "split": "test", "n_variants": 1, "variation_ids": ["741459"], "baseline_reward": 0.991, "difficulty": "easy"}
+{"episode_id": "clinvar-CACNA1G", "gene": "CACNA1G", "split": "test", "n_variants": 1, "variation_ids": ["1711441"], "baseline_reward": 0.999, "difficulty": "easy"}
+{"episode_id": "clinvar-CARD11", "gene": "CARD11", "split": "test", "n_variants": 1, "variation_ids": ["636643"], "baseline_reward": 0.998, "difficulty": "easy"}
+{"episode_id": "clinvar-CDKN1C", "gene": "CDKN1C", "split": "test", "n_variants": 1, "variation_ids": ["3253443"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-CHD8", "gene": "CHD8", "split": "test", "n_variants": 3, "variation_ids": ["870572", "1029213", "2629066"], "baseline_reward": 0.728, "difficulty": "hard"}
+{"episode_id": "clinvar-CHEK2", "gene": "CHEK2", "split": "test", "n_variants": 3, "variation_ids": ["187694", "415917", "530044"], "baseline_reward": 0.723, "difficulty": "hard"}
+{"episode_id": "clinvar-CLRN1", "gene": "CLRN1", "split": "test", "n_variants": 1, "variation_ids": ["1706269"], "baseline_reward": 0.274, "difficulty": "hard"}
+{"episode_id": "clinvar-CNGA1", "gene": "CNGA1", "split": "test", "n_variants": 1, "variation_ids": ["866043"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-CNGB1", "gene": "CNGB1", "split": "test", "n_variants": 1, "variation_ids": ["812284"], "baseline_reward": 0.216, "difficulty": "hard"}
+{"episode_id": "clinvar-COL1A1", "gene": "COL1A1", "split": "test", "n_variants": 2, "variation_ids": ["2631638", "2853102"], "baseline_reward": 0.624, "difficulty": "hard"}
+{"episode_id": "clinvar-COL4A5", "gene": "COL4A5", "split": "test", "n_variants": 1, "variation_ids": ["242725"], "baseline_reward": 0.354, "difficulty": "hard"}
+{"episode_id": "clinvar-COL7A1", "gene": "COL7A1", "split": "test", "n_variants": 1, "variation_ids": ["765320"], "baseline_reward": 0.968, "difficulty": "medium"}
+{"episode_id": "clinvar-COQ8A", "gene": "COQ8A", "split": "test", "n_variants": 1, "variation_ids": ["296015"], "baseline_reward": 0.211, "difficulty": "hard"}
+{"episode_id": "clinvar-CPLANE1", "gene": "CPLANE1", "split": "test", "n_variants": 1, "variation_ids": ["2429463"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-CPT2", "gene": "CPT2", "split": "test", "n_variants": 1, "variation_ids": ["460425"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-CSF3R", "gene": "CSF3R", "split": "test", "n_variants": 1, "variation_ids": ["636923"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-CTNNA1", "gene": "CTNNA1", "split": "test", "n_variants": 2, "variation_ids": ["664131", "819995"], "baseline_reward": 0.993, "difficulty": "easy"}
+{"episode_id": "clinvar-CYP1B1", "gene": "CYP1B1", "split": "test", "n_variants": 3, "variation_ids": ["707692", "1030597", "3907622"], "baseline_reward": 0.748, "difficulty": "hard"}
+{"episode_id": "clinvar-CYP21A2", "gene": "CYP21A2", "split": "test", "n_variants": 1, "variation_ids": ["12155"], "baseline_reward": 0.095, "difficulty": "hard"}
+{"episode_id": "clinvar-CYP27A1", "gene": "CYP27A1", "split": "test", "n_variants": 1, "variation_ids": ["498394"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-DARS2", "gene": "DARS2", "split": "test", "n_variants": 1, "variation_ids": ["1188834"], "baseline_reward": 0.234, "difficulty": "hard"}
+{"episode_id": "clinvar-DDX41", "gene": "DDX41", "split": "test", "n_variants": 2, "variation_ids": ["3715036", "3838941"], "baseline_reward": 0.984, "difficulty": "medium"}
+{"episode_id": "clinvar-DICER1", "gene": "DICER1", "split": "test", "n_variants": 7, "variation_ids": ["315110", "477242", "477280", "568788", "577285", "826421", "1687238"], "baseline_reward": 0.981, "difficulty": "medium"}
+{"episode_id": "clinvar-DMD", "gene": "DMD", "split": "test", "n_variants": 6, "variation_ids": ["162497", "264085", "373618", "409932", "642610", "1189170"], "baseline_reward": 0.694, "difficulty": "hard"}
+{"episode_id": "clinvar-DSC2", "gene": "DSC2", "split": "test", "n_variants": 1, "variation_ids": ["1300575"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-ELOVL4", "gene": "ELOVL4", "split": "test", "n_variants": 2, "variation_ids": ["547008", "761509"], "baseline_reward": 0.573, "difficulty": "hard"}
+{"episode_id": "clinvar-F7", "gene": "F7", "split": "test", "n_variants": 2, "variation_ids": ["12080", "3381103"], "baseline_reward": 0.66, "difficulty": "hard"}
+{"episode_id": "clinvar-F8", "gene": "F8", "split": "test", "n_variants": 2, "variation_ids": ["10315", "810977"], "baseline_reward": 0.985, "difficulty": "medium"}
+{"episode_id": "clinvar-FA2H", "gene": "FA2H", "split": "test", "n_variants": 1, "variation_ids": ["1044"], "baseline_reward": 0.239, "difficulty": "hard"}
+{"episode_id": "clinvar-FANCA", "gene": "FANCA", "split": "test", "n_variants": 1, "variation_ids": ["408166"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-FGFR1", "gene": "FGFR1", "split": "test", "n_variants": 1, "variation_ids": ["1712685"], "baseline_reward": 0.263, "difficulty": "hard"}
+{"episode_id": "clinvar-FKTN", "gene": "FKTN", "split": "test", "n_variants": 1, "variation_ids": ["3215"], "baseline_reward": 0.212, "difficulty": "hard"}
+{"episode_id": "clinvar-FOXG1", "gene": "FOXG1", "split": "test", "n_variants": 3, "variation_ids": ["205472", "288531", "872519"], "baseline_reward": 0.713, "difficulty": "hard"}
+{"episode_id": "clinvar-GALT-1", "gene": "GALT", "split": "test", "n_variants": 7, "variation_ids": ["25167", "25195", "36143", "284981", "286433", "366697", "632827"], "baseline_reward": 0.712, "difficulty": "hard"}
+{"episode_id": "clinvar-GALT-2", "gene": "GALT", "split": "test", "n_variants": 7, "variation_ids": ["3622", "25166", "25192", "25254", "203732", "366698", "2195720"], "baseline_reward": 0.655, "difficulty": "hard"}
+{"episode_id": "clinvar-GCK", "gene": "GCK", "split": "test", "n_variants": 12, "variation_ids": ["393454", "435305", "447408", "804841", "1338576", "1700675", "1705456", "1800884", "1933344", "2136526", "3234001", "3901863"], "baseline_reward": 0.979, "difficulty": "medium"}
+{"episode_id": "clinvar-GEMIN5", "gene": "GEMIN5", "split": "test", "n_variants": 1, "variation_ids": ["1327697"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-GFAP-1", "gene": "GFAP", "split": "test", "n_variants": 9, "variation_ids": ["190351", "225373", "558830", "804868", "1298708", "1920000", "2053943", "2148298", "4751393"], "baseline_reward": 0.865, "difficulty": "medium"}
+{"episode_id": "clinvar-GFAP-2", "gene": "GFAP", "split": "test", "n_variants": 9, "variation_ids": ["994616", "1466016", "1485530", "1487674", "1896013", "1946941", "3344171", "3519802", "3519803"], "baseline_reward": 0.878, "difficulty": "medium"}
+{"episode_id": "clinvar-GFAP-3", "gene": "GFAP", "split": "test", "n_variants": 9, "variation_ids": ["1199219", "1416421", "1510421", "1709470", "1804738", "1971438", "2183241", "2201672", "2402507"], "baseline_reward": 0.883, "difficulty": "medium"}
+{"episode_id": "clinvar-GFER", "gene": "GFER", "split": "test", "n_variants": 1, "variation_ids": ["214470"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-GJB2", "gene": "GJB2", "split": "test", "n_variants": 1, "variation_ids": ["1806861"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-HSPB1", "gene": "HSPB1", "split": "test", "n_variants": 1, "variation_ids": ["410715"], "baseline_reward": 0.967, "difficulty": "medium"}
+{"episode_id": "clinvar-INF2", "gene": "INF2", "split": "test", "n_variants": 1, "variation_ids": ["1728374"], "baseline_reward": 0.998, "difficulty": "easy"}
+{"episode_id": "clinvar-KATNIP", "gene": "KATNIP", "split": "test", "n_variants": 1, "variation_ids": ["828110"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-KCNA2", "gene": "KCNA2", "split": "test", "n_variants": 1, "variation_ids": ["424910"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-KCNH2", "gene": "KCNH2", "split": "test", "n_variants": 2, "variation_ids": ["222673", "519313"], "baseline_reward": 0.962, "difficulty": "medium"}
+{"episode_id": "clinvar-KCNQ4", "gene": "KCNQ4", "split": "test", "n_variants": 1, "variation_ids": ["3391584"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-KCNT1", "gene": "KCNT1", "split": "test", "n_variants": 4, "variation_ids": ["211243", "374745", "389495", "1685902"], "baseline_reward": 0.993, "difficulty": "easy"}
+{"episode_id": "clinvar-KDM3B", "gene": "KDM3B", "split": "test", "n_variants": 1, "variation_ids": ["2237505"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-KIAA0586", "gene": "KIAA0586", "split": "test", "n_variants": 1, "variation_ids": ["766846"], "baseline_reward": 0.982, "difficulty": "medium"}
+{"episode_id": "clinvar-KLHL7", "gene": "KLHL7", "split": "test", "n_variants": 1, "variation_ids": ["731601"], "baseline_reward": 0.983, "difficulty": "medium"}
+{"episode_id": "clinvar-KMT2D", "gene": "KMT2D", "split": "test", "n_variants": 6, "variation_ids": ["309079", "1026426", "1181297", "1181563", "1337800", "1346506"], "baseline_reward": 0.841, "difficulty": "medium"}
+{"episode_id": "clinvar-LAMA1", "gene": "LAMA1", "split": "test", "n_variants": 1, "variation_ids": ["501474"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-LDB3", "gene": "LDB3", "split": "test", "n_variants": 1, "variation_ids": ["2825796"], "baseline_reward": 0.998, "difficulty": "easy"}
+{"episode_id": "clinvar-LITAF", "gene": "LITAF", "split": "test", "n_variants": 1, "variation_ids": ["872382"], "baseline_reward": 0.998, "difficulty": "easy"}
+{"episode_id": "clinvar-LMNA", "gene": "LMNA", "split": "test", "n_variants": 2, "variation_ids": ["66763", "654200"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-LPL", "gene": "LPL", "split": "test", "n_variants": 1, "variation_ids": ["521082"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-MARS1", "gene": "MARS1", "split": "test", "n_variants": 1, "variation_ids": ["242615"], "baseline_reward": 1.0, "difficulty": "easy"}
+{"episode_id": "clinvar-MBD4", "gene": "MBD4", "split": "test", "n_variants": 1, "variation_ids": ["2867248"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-MECR", "gene": "MECR", "split": "test", "n_variants": 1, "variation_ids": ["374882"], "baseline_reward": 0.121, "difficulty": "hard"}
+{"episode_id": "clinvar-MLH1-1", "gene": "MLH1", "split": "test", "n_variants": 7, "variation_ids": ["90126", "90286", "135853", "455460", "491726", "959603", "3773551"], "baseline_reward": 0.536, "difficulty": "hard"}
+{"episode_id": "clinvar-MLH1-2", "gene": "MLH1", "split": "test", "n_variants": 6, "variation_ids": ["89816", "90010", "90151", "90303", "90340", "230139"], "baseline_reward": 0.713, "difficulty": "hard"}
+{"episode_id": "clinvar-MMAB", "gene": "MMAB", "split": "test", "n_variants": 1, "variation_ids": ["445684"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-MYBPC3", "gene": "MYBPC3", "split": "test", "n_variants": 1, "variation_ids": ["449067"], "baseline_reward": 0.346, "difficulty": "hard"}
+{"episode_id": "clinvar-MYH2", "gene": "MYH2", "split": "test", "n_variants": 1, "variation_ids": ["1457602"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-MYO7A", "gene": "MYO7A", "split": "test", "n_variants": 1, "variation_ids": ["43168"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-NAA15", "gene": "NAA15", "split": "test", "n_variants": 1, "variation_ids": ["2279264"], "baseline_reward": 0.365, "difficulty": "hard"}
+{"episode_id": "clinvar-NDUFS1", "gene": "NDUFS1", "split": "test", "n_variants": 1, "variation_ids": ["50924"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-NKAP", "gene": "NKAP", "split": "test", "n_variants": 2, "variation_ids": ["827653", "827655"], "baseline_reward": 0.165, "difficulty": "hard"}
+{"episode_id": "clinvar-NPR2", "gene": "NPR2", "split": "test", "n_variants": 1, "variation_ids": ["760980"], "baseline_reward": 0.946, "difficulty": "medium"}
+{"episode_id": "clinvar-PDE6B", "gene": "PDE6B", "split": "test", "n_variants": 2, "variation_ids": ["865898", "866493"], "baseline_reward": 0.618, "difficulty": "hard"}
+{"episode_id": "clinvar-PGK1", "gene": "PGK1", "split": "test", "n_variants": 1, "variation_ids": ["740889"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-PIEZO1", "gene": "PIEZO1", "split": "test", "n_variants": 1, "variation_ids": ["2635786"], "baseline_reward": 0.994, "difficulty": "easy"}
+{"episode_id": "clinvar-PIGQ", "gene": "PIGQ", "split": "test", "n_variants": 1, "variation_ids": ["636279"], "baseline_reward": 0.103, "difficulty": "hard"}
+{"episode_id": "clinvar-PKD1L1", "gene": "PKD1L1", "split": "test", "n_variants": 1, "variation_ids": ["2634939"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-PKHD1", "gene": "PKHD1", "split": "test", "n_variants": 7, "variation_ids": ["4111", "167494", "528296", "554925", "598347", "632491", "2780087"], "baseline_reward": 0.375, "difficulty": "hard"}
+{"episode_id": "clinvar-PLEC", "gene": "PLEC", "split": "test", "n_variants": 1, "variation_ids": ["471632"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-PMS2", "gene": "PMS2", "split": "test", "n_variants": 3, "variation_ids": ["234652", "1036854", "2674188"], "baseline_reward": 0.985, "difficulty": "medium"}
+{"episode_id": "clinvar-POLG", "gene": "POLG", "split": "test", "n_variants": 4, "variation_ids": ["381522", "594491", "619308", "619447"], "baseline_reward": 0.789, "difficulty": "hard"}
+{"episode_id": "clinvar-POMC", "gene": "POMC", "split": "test", "n_variants": 1, "variation_ids": ["2634319"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-PRKDC", "gene": "PRKDC", "split": "test", "n_variants": 3, "variation_ids": ["379416", "444753", "542005"], "baseline_reward": 0.998, "difficulty": "easy"}
+{"episode_id": "clinvar-PRPH2", "gene": "PRPH2", "split": "test", "n_variants": 3, "variation_ids": ["418425", "437965", "866971"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-PRRT2", "gene": "PRRT2", "split": "test", "n_variants": 1, "variation_ids": ["206696"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-PSMB4", "gene": "PSMB4", "split": "test", "n_variants": 1, "variation_ids": ["1598329"], "baseline_reward": 1.0, "difficulty": "easy"}
+{"episode_id": "clinvar-PSMC3", "gene": "PSMC3", "split": "test", "n_variants": 1, "variation_ids": ["2504972"], "baseline_reward": 0.886, "difficulty": "medium"}
+{"episode_id": "clinvar-RAD21", "gene": "RAD21", "split": "test", "n_variants": 1, "variation_ids": ["2631614"], "baseline_reward": 0.178, "difficulty": "hard"}
+{"episode_id": "clinvar-RAD51D", "gene": "RAD51D", "split": "test", "n_variants": 1, "variation_ids": ["142102"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-RB1", "gene": "RB1", "split": "test", "n_variants": 3, "variation_ids": ["527940", "574925", "2444868"], "baseline_reward": 0.971, "difficulty": "medium"}
+{"episode_id": "clinvar-RDH12", "gene": "RDH12", "split": "test", "n_variants": 2, "variation_ids": ["663830", "805925"], "baseline_reward": 0.63, "difficulty": "hard"}
+{"episode_id": "clinvar-RHO", "gene": "RHO", "split": "test", "n_variants": 1, "variation_ids": ["866244"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-RMRP", "gene": "RMRP", "split": "test", "n_variants": 4, "variation_ids": ["533768", "941203", "1385427", "2445847"], "baseline_reward": 0.996, "difficulty": "easy"}
+{"episode_id": "clinvar-ROGDI", "gene": "ROGDI", "split": "test", "n_variants": 1, "variation_ids": ["624079"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-RP1L1", "gene": "RP1L1", "split": "test", "n_variants": 1, "variation_ids": ["866349"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-RPE65", "gene": "RPE65", "split": "test", "n_variants": 3, "variation_ids": ["298019", "467826", "4848993"], "baseline_reward": 0.77, "difficulty": "hard"}
+{"episode_id": "clinvar-RPGR", "gene": "RPGR", "split": "test", "n_variants": 7, "variation_ids": ["98786", "98792", "696052", "1339960", "1516251", "1802340", "2199913"], "baseline_reward": 0.566, "difficulty": "hard"}
+{"episode_id": "clinvar-RS1", "gene": "RS1", "split": "test", "n_variants": 1, "variation_ids": ["4526703"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-RUNX1", "gene": "RUNX1", "split": "test", "n_variants": 5, "variation_ids": ["415829", "464000", "575051", "3657150", "3723861"], "baseline_reward": 0.676, "difficulty": "hard"}
+{"episode_id": "clinvar-SACS", "gene": "SACS", "split": "test", "n_variants": 4, "variation_ids": ["193711", "240890", "260394", "260401"], "baseline_reward": 0.989, "difficulty": "medium"}
+{"episode_id": "clinvar-SCN10A", "gene": "SCN10A", "split": "test", "n_variants": 1, "variation_ids": ["414621"], "baseline_reward": 1.0, "difficulty": "easy"}
+{"episode_id": "clinvar-SDHB", "gene": "SDHB", "split": "test", "n_variants": 1, "variation_ids": ["3904700"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-SDHC", "gene": "SDHC", "split": "test", "n_variants": 1, "variation_ids": ["407050"], "baseline_reward": 0.976, "difficulty": "medium"}
+{"episode_id": "clinvar-SEPHS1", "gene": "SEPHS1", "split": "test", "n_variants": 1, "variation_ids": ["1343385"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-SHH", "gene": "SHH", "split": "test", "n_variants": 1, "variation_ids": ["3350965"], "baseline_reward": 0.927, "difficulty": "medium"}
+{"episode_id": "clinvar-SHOX", "gene": "SHOX", "split": "test", "n_variants": 1, "variation_ids": ["992441"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-SLC10A1", "gene": "SLC10A1", "split": "test", "n_variants": 1, "variation_ids": ["2634275"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-SLC12A3", "gene": "SLC12A3", "split": "test", "n_variants": 2, "variation_ids": ["448391", "1028205"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-SLC7A9", "gene": "SLC7A9", "split": "test", "n_variants": 1, "variation_ids": ["208614"], "baseline_reward": 0.291, "difficulty": "hard"}
+{"episode_id": "clinvar-SMAD3", "gene": "SMAD3", "split": "test", "n_variants": 2, "variation_ids": ["405567", "952385"], "baseline_reward": 0.988, "difficulty": "medium"}
+{"episode_id": "clinvar-SMARCA4", "gene": "SMARCA4", "split": "test", "n_variants": 2, "variation_ids": ["659297", "937431"], "baseline_reward": 0.543, "difficulty": "hard"}
+{"episode_id": "clinvar-SMC3", "gene": "SMC3", "split": "test", "n_variants": 1, "variation_ids": ["2716605"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-SMS", "gene": "SMS", "split": "test", "n_variants": 1, "variation_ids": ["1175812"], "baseline_reward": 0.273, "difficulty": "hard"}
+{"episode_id": "clinvar-SOX11", "gene": "SOX11", "split": "test", "n_variants": 1, "variation_ids": ["3586731"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-SPG7", "gene": "SPG7", "split": "test", "n_variants": 2, "variation_ids": ["42016", "1380458"], "baseline_reward": 0.615, "difficulty": "hard"}
+{"episode_id": "clinvar-SUFU", "gene": "SUFU", "split": "test", "n_variants": 1, "variation_ids": ["3337641"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-SYNGAP1", "gene": "SYNGAP1", "split": "test", "n_variants": 1, "variation_ids": ["568310"], "baseline_reward": 0.18, "difficulty": "hard"}
+{"episode_id": "clinvar-TAP1", "gene": "TAP1", "split": "test", "n_variants": 1, "variation_ids": ["534714"], "baseline_reward": 0.994, "difficulty": "easy"}
+{"episode_id": "clinvar-TGM5", "gene": "TGM5", "split": "test", "n_variants": 1, "variation_ids": ["6039"], "baseline_reward": 0.261, "difficulty": "hard"}
+{"episode_id": "clinvar-THRB", "gene": "THRB", "split": "test", "n_variants": 1, "variation_ids": ["492921"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-TNNI3", "gene": "TNNI3", "split": "test", "n_variants": 1, "variation_ids": ["628991"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-TNS2", "gene": "TNS2", "split": "test", "n_variants": 1, "variation_ids": ["740560"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-TPM1", "gene": "TPM1", "split": "test", "n_variants": 1, "variation_ids": ["31891"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-TPP1", "gene": "TPP1", "split": "test", "n_variants": 2, "variation_ids": ["415294", "863536"], "baseline_reward": 0.598, "difficulty": "hard"}
+{"episode_id": "clinvar-TRIP12", "gene": "TRIP12", "split": "test", "n_variants": 1, "variation_ids": ["981398"], "baseline_reward": 0.995, "difficulty": "easy"}
+{"episode_id": "clinvar-TRNT1", "gene": "TRNT1", "split": "test", "n_variants": 2, "variation_ids": ["234932", "691999"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-TSC2", "gene": "TSC2", "split": "test", "n_variants": 8, "variation_ids": ["49334", "49473", "50054", "468083", "480828", "486619", "1471957", "2117469"], "baseline_reward": 0.874, "difficulty": "medium"}
+{"episode_id": "clinvar-TTBK2", "gene": "TTBK2", "split": "test", "n_variants": 2, "variation_ids": ["71891", "315975"], "baseline_reward": 0.997, "difficulty": "easy"}
+{"episode_id": "clinvar-U2AF2", "gene": "U2AF2", "split": "test", "n_variants": 1, "variation_ids": ["3342952"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-UQCRQ", "gene": "UQCRQ", "split": "test", "n_variants": 1, "variation_ids": ["729"], "baseline_reward": 0.033, "difficulty": "hard"}
+{"episode_id": "clinvar-WDR45", "gene": "WDR45", "split": "test", "n_variants": 1, "variation_ids": ["981409"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-WNT1", "gene": "WNT1", "split": "test", "n_variants": 1, "variation_ids": ["684748"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-YWHAG", "gene": "YWHAG", "split": "test", "n_variants": 1, "variation_ids": ["2418754"], "baseline_reward": 0.98, "difficulty": "medium"}
+{"episode_id": "clinvar-ZBTB20", "gene": "ZBTB20", "split": "test", "n_variants": 1, "variation_ids": ["1949389"], "baseline_reward": 0.949, "difficulty": "medium"}
+{"episode_id": "clinvar-ZC4H2", "gene": "ZC4H2", "split": "test", "n_variants": 1, "variation_ids": ["2009301"], "baseline_reward": 0.875, "difficulty": "medium"}
+{"episode_id": "clinvar-ZEB2", "gene": "ZEB2", "split": "test", "n_variants": 1, "variation_ids": ["466288"], "baseline_reward": 0.926, "difficulty": "medium"}
+{"episode_id": "clinvar-ZFHX3", "gene": "ZFHX3", "split": "test", "n_variants": 1, "variation_ids": ["18167"], "baseline_reward": 0.989, "difficulty": "medium"}
+{"episode_id": "clinvar-ZNF469", "gene": "ZNF469", "split": "test", "n_variants": 4, "variation_ids": ["320917", "320952", "392226", "392227"], "baseline_reward": 0.997, "difficulty": "easy"}
