@@ -71,3 +71,9 @@ The agent writes its answer to `/app/output/`.
 - **Curation ground truth:** TOPMed DCC harmonized phenotype documentation. Cite: Stilp AM, Emery LS, et al. *Am J Epidemiol* 2021;190(10):1977–1992.
 
 
+- **OHDSI:** OHDSI Phenotype Library concept sets (Apache-2.0); vocabulary hierarchy and record counts from the public OHDSI WebAPI.
+- **ClinVar:** NCBI ClinVar `variant_summary` archives (public domain).
+- **CDISC:** CDISCPILOT01 SDTM and ADaM pilot data, from the PHUSE scripts repository.
+
+## License
+The code in this repository is released under the [MIT License](LICENSE). The data files remain under their sources' terms (above): cite GTEx, TOPMed and ClinVar when you use them.
