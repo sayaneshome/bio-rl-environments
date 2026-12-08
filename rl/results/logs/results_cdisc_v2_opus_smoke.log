@@ -1,0 +1,29 @@
+cdisc_adam/test: 8 episodes x 1 models x k=1 -> 8 jobs to run (0 already done) -> /Users/sshome/Desktop/bio-rl-environments/rl/results/runs_cdisc_adam_opus_test_20261206-231713.csv
+Traceback (most recent call last):
+  File "/Users/sshome/Desktop/bio-rl-environments/rl/common/run_episodes.py", line 120, in <module>
+    if __name__ == "__main__": main()
+                               ~~~~^^
+  File "/Users/sshome/Desktop/bio-rl-environments/rl/common/run_episodes.py", line 119, in main
+    ap = argparse.ArgumentParser(); add_args(ap); run(ap.parse_args())
+                                                  ~~~^^^^^^^^^^^^^^^^^
+  File "/Users/sshome/Desktop/bio-rl-environments/rl/common/run_episodes.py", line 105, in run
+    r = f.result()
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/concurrent/futures/_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/concurrent/futures/_base.py", line 396, in __get_result
+    raise self._exception
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/Users/sshome/Desktop/bio-rl-environments/rl/common/run_episodes.py", line 49, in run_one
+    shutil.copy(out, dst); saved = str(dst.relative_to(env.dir.parent))
+    ~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/shutil.py", line 489, in copy
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Caskroom/miniforge/base/lib/python3.14/shutil.py", line 313, in copyfile
+    with open(src, 'rb') as fsrc:
+         ~~~~^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/var/folders/lb/wbf7gkwx35912j7n7j8tvgyh0000gn/T/cdisc-ADSL-VISIT1DT_opus_a1_7lcme_ct/output'

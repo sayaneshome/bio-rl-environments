@@ -1,0 +1,49 @@
+=== cdisc_adam start 23:27
+Done in 24.9 min wall clock. Output: results/runs_cdisc_adam_calib4_test_20261207.csv
+  haiku: 105 attempts | mean reward 0.966 | agent minutes 117 | cost $2.44 | not ok: 0
+  sonnet: 105 attempts | mean reward 0.963 | agent minutes 41 | cost $19.91 | not ok: 0
+  opus: 105 attempts | mean reward 0.951 | agent minutes 71 | cost $39.50 | not ok: 0
+  fable: 105 attempts | mean reward 0.982 | agent minutes 59 | cost $78.14 | not ok: 0
+=== cdisc_adam end 23:51
+=== clinvar_reclassification start 23:51
+Done in 16.8 min wall clock. Output: results/runs_clinvar_reclassification_calib4_test_20261207.csv
+  haiku: 120 attempts | mean reward 0.362 | agent minutes 61 | cost $1.49 | not ok: 0
+  sonnet: 120 attempts | mean reward 0.737 | agent minutes 36 | cost $20.34 | not ok: 0
+  opus: 120 attempts | mean reward 0.514 | agent minutes 58 | cost $39.50 | not ok: 0
+  fable: 120 attempts | mean reward 0.688 | agent minutes 42 | cost $75.50 | not ok: 0
+=== clinvar_reclassification end 00:08
+=== dbgap_harmonization start 00:08
+Done in 18.2 min wall clock. Output: results/runs_dbgap_harmonization_calib4_test_20261207.csv
+  haiku: 120 attempts | mean reward 0.602 | agent minutes 77 | cost $2.01 | not ok: 0
+  sonnet: 120 attempts | mean reward 0.785 | agent minutes 39 | cost $21.02 | not ok: 0
+  opus: 120 attempts | mean reward 0.760 | agent minutes 58 | cost $40.58 | not ok: 0
+  fable: 120 attempts | mean reward 0.796 | agent minutes 40 | cost $75.81 | not ok: 0
+=== dbgap_harmonization end 00:26
+=== ohdsi_phenotypes start 00:26
+Done in 24.2 min wall clock. Output: results/runs_ohdsi_phenotypes_calib4_test_20261207.csv
+  haiku: 120 attempts | mean reward 0.757 | agent minutes 85 | cost $1.48 | not ok: 0
+  sonnet: 120 attempts | mean reward 0.772 | agent minutes 66 | cost $21.54 | not ok: 0
+  opus: 120 attempts | mean reward 0.779 | agent minutes 74 | cost $40.15 | not ok: 0
+  fable: 120 attempts | mean reward 0.735 | agent minutes 53 | cost $70.13 | not ok: 12
+=== ohdsi_phenotypes end 00:51
+=== gtex_provenance start 00:51
+Done in 1050.2 min wall clock. Output: results/runs_gtex_provenance_calib4_test_20261207.csv
+  haiku: 120 attempts | mean reward 0.811 | agent minutes 2472 | cost $9.42 | not ok: 0
+  sonnet: 120 attempts | mean reward 0.891 | agent minutes 694 | cost $41.04 | not ok: 0
+  opus: 120 attempts | mean reward 0.867 | agent minutes 8514 | cost $217.21 | not ok: 2
+  fable: 120 attempts | mean reward 0.000 | agent minutes 849 | cost $47.88 | not ok: 120
+=== gtex_provenance end 18:21
+=== gtex_contamination start 18:21
+Done in 264.4 min wall clock. Output: results/runs_gtex_contamination_calib4_test_20261207.csv
+  haiku: 120 attempts | mean reward 0.671 | agent minutes 289 | cost $3.66 | not ok: 0
+  sonnet: 120 attempts | mean reward 0.861 | agent minutes 336 | cost $27.74 | not ok: 0
+  opus: 120 attempts | mean reward 0.853 | agent minutes 2482 | cost $97.20 | not ok: 0
+  fable: 120 attempts | mean reward 0.000 | agent minutes 1 | cost $0.00 | not ok: 120
+=== gtex_contamination end 22:45
+=== gtex_confounded_de start 22:45
+Done in 88.8 min wall clock. Output: results/runs_gtex_confounded_de_calib4_test_20261207.csv
+  haiku: 120 attempts | mean reward 0.365 | agent minutes 195 | cost $2.28 | not ok: 0
+  sonnet: 120 attempts | mean reward 0.905 | agent minutes 181 | cost $24.21 | not ok: 0
+  opus: 120 attempts | mean reward 0.831 | agent minutes 294 | cost $67.85 | not ok: 0
+  fable: 120 attempts | mean reward 0.000 | agent minutes 1 | cost $0.00 | not ok: 120
+=== gtex_confounded_de end 00:14

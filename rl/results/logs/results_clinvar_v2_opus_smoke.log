@@ -1,0 +1,12 @@
+clinvar_reclassification/test: 8 episodes x 1 models x k=1 -> 8 jobs to run (0 already done) -> /Users/sshome/Desktop/bio-rl-environments/rl/results/runs_clinvar_reclassification_opus_test_20261206-230831.csv
+[opus a1] clinvar-FRYL (easy): 0.250 0.3m ok  [1/8]
+[opus a1] clinvar-SDHD (hard): 0.943 0.3m ok  [2/8]
+[opus a1] clinvar-IKBKG (medium): 0.368 0.5m ok  [3/8]
+[opus a1] clinvar-CYP11B1 (easy): 0.250 0.3m ok  [4/8]
+[opus a1] clinvar-PCDH19 (medium): 0.804 0.3m ok  [5/8]
+[opus a1] clinvar-NNT (hard): 0.022 0.3m ok  [6/8]
+[opus a1] clinvar-KCNJ2 (easy): 0.250 0.3m ok  [7/8]
+[opus a1] clinvar-GFAP-1 (medium): 0.763 0.4m ok  [8/8]
+
+Done in 1.1 min wall clock. Output: /Users/sshome/Desktop/bio-rl-environments/rl/results/runs_clinvar_reclassification_opus_test_20261206-230831.csv
+  opus: 8 attempts | mean reward 0.456 | agent minutes 3 | cost $2.13 | not ok: 0

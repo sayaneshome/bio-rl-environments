@@ -1,0 +1,22 @@
+env,split,model,episodes,clusters,attempts,k,mean,se,pass@1,pass@k,pass^k,learnable,mixed,reward_versions,easy,medium,hard
+cdisc_adam,base,haiku,20,20,20,1,0.9928,0.0037,1.0,,,0.0,,?,1.0,0.9972,0.9903
+cdisc_adam,base,opus,20,20,20,1,0.9919,0.0044,1.0,,,0.0,,?,1.0,1.0,0.9885
+cdisc_adam,variants,opus,12,12,12,1,0.9951,0.0049,1.0,,,0.0,,?,1.0,1.0,0.9902
+clinvar_reclassification,base,haiku,12,12,12,1,0.8788,0.0595,0.75,,,0.25,,?,0.9925,0.8586,0.7852
+clinvar_reclassification,base,opus,12,12,12,1,0.9498,0.0326,0.9167,,,0.0833,,?,0.996,0.8665,0.987
+dbgap_harmonization,base,haiku,24,24,24,1,0.6636,0.0583,0.2917,,,0.6667,,?,0.8406,0.5488,0.6013
+dbgap_harmonization,base,opus,24,24,24,1,0.7159,0.0605,0.4167,,,0.5417,,?,0.8375,0.7884,0.5219
+dbgap_harmonization,base (no data),haiku,3,3,3,1,0.0,0.0,0.0,,,0.0,,1,0.0,0.0,0.0
+dbgap_harmonization,variants,haiku,24,24,24,1,0.663,0.064,0.2917,,,0.5833,,?,0.9188,0.5141,0.5562
+dbgap_harmonization,variants,opus,24,24,24,1,0.7901,0.0472,0.4583,,,0.5417,,?,0.9625,0.8448,0.563
+gtex_confounded_de,base,haiku,8,8,8,1,0.4087,0.1022,0.125,,,0.875,,?,0.6,0.2289,0.3915
+gtex_confounded_de,base,opus,8,8,8,1,0.9314,0.0119,0.75,,,0.25,,?,0.9556,0.9278,0.9003
+gtex_contamination,base,haiku,8,8,8,1,0.8029,0.0275,0.125,,,0.875,,?,0.7979,0.8078,0.8044
+gtex_contamination,base,opus,8,8,8,1,0.8768,0.0146,0.375,,,0.625,,?,0.8844,0.8526,0.8853
+gtex_provenance,base,haiku,8,8,8,1,0.7458,0.1257,0.5,,,0.375,,?,0.5,0.9,0.8889
+gtex_provenance,base,opus,8,8,8,1,0.9659,0.0341,0.875,,,0.125,,?,1.0,0.8636,1.0
+ohdsi_phenotypes,base,haiku,24,24,24,1,0.722,0.0663,0.4583,,,0.5,,?,0.9077,0.6998,0.5585
+ohdsi_phenotypes,base,opus,24,24,24,1,0.7374,0.0647,0.5,,,0.4583,,?,0.9284,0.6501,0.6336
+ohdsi_phenotypes,base (no data),haiku,3,3,3,1,0.3336,0.3332,0.3333,,,0.0,,1,1.0,0.0003,0.0006
+ohdsi_phenotypes,variants,haiku,24,24,24,1,0.698,0.0663,0.4167,,,0.5417,,?,0.8936,0.6751,0.5254
+ohdsi_phenotypes,variants,opus,24,24,24,1,0.7155,0.0641,0.4583,,,0.5,,?,0.9335,0.62,0.593

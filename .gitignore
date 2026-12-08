@@ -12,3 +12,5 @@ data_raw/
 rl/*/keys/
 rl/gtex_pool/
 **/salt.txt
+rl/review/
+rl/results/answers/

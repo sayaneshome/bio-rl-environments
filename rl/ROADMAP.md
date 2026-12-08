@@ -1,28 +1,34 @@
 # Roadmap: what is pending before these environments are stable
 
-Status as of 2026-12-06. Citations were checked by web search; items marked [abstract] are conference abstracts, not peer-reviewed papers.
+Status as of 2026-12-08. Citations were checked by web search; items marked [abstract] are conference abstracts, not peer-reviewed papers.
 
-## Where each environment stands
+## Where each environment stands (after the 4-model calibration)
 
-| Environment | Training value now | Main blocker |
+| Environment | Training value | Main remaining blocker |
 |---|---|---|
-| dbgap_harmonization | Good: rewards spread over 0.1–0.9 | Key is one curator's choice; equally valid alternatives score < 1 |
-| ohdsi_phenotypes | Good: rewards spread over 0.1–0.9 | Key noise in the Phenotype Library; small Opus–Haiku gap suggests a key-ambiguity ceiling |
-| gtex_* (3) | Promising: procedural, unlimited, seeds private | Small calibration; needs a difficulty curriculum checked against models |
-| clinvar_reclassification | Weak for frontier models (Opus 0.95) | Too easy; base-rate prior is strong |
-| cdisc_adam | Warm-up only (both models 0.99) | Solved; only one public study with official ADaM |
+| clinvar_reclassification | High (hardened: Sonnet 0.74, Opus 0.51, Haiku 0.36) | Rolling time split as new models' cutoffs move |
+| gtex_confounded_de | High (Haiku 0.37 to Sonnet 0.90) | Curriculum not yet checked against training runs |
+| gtex_contamination | High (pass^3 at most 0.20) | Same |
+| dbgap_harmonization | High (Haiku 0.60 to Fable 0.80) | Keys come from one curator; the expert review workbooks are not filled in |
+| ohdsi_phenotypes | Medium (all models 0.76–0.78) | Likely key-ambiguity ceiling; needs expert adjudication |
+| gtex_provenance | Medium (0.81–0.89) | Harder knobs needed for frontier models |
+| cdisc_adam | Warm-up (0.95–0.98, even with BDS and re-run code) | Needs held-out or synthetic trials |
+
+## Done (2026-12-07)
+- Outcome-based OHDSI reward on a synthetic population of 274k patients. Equivalence-aware dbGaP reward, plus an optional LLM judge.
+- Reward-hacking audits on all seven environments. Loopholes closed in dbGaP (age credit), GTEx contamination ("everything clean" scored 0.37) and confounded DE, ClinVar (all-pathogenic), and CDISC (constant columns).
+- ClinVar hardened: a reward relative to the prior, batched episodes, a gene-family split and a wider label set. CDISC extended: 7 BDS datasets, ambiguity episodes, and a required `derive.py`.
+- Infrastructure: repeated attempts, resume, saved answers, pass@k and pass^k with clustered SEs, pass-rate filtering, curriculum staging, a memorization check, Docker graders, and an OpenAI (Codex CLI) runner.
+- Calibration across 4 Claude models: 40 episodes × 3 attempts per environment.
 
 ## Pending, in priority order
 
-1. **Outcome-based rewards for dbGaP and OHDSI.** Score by what the answer *does*, not by overlap with one key: run an OHDSI concept set on a synthetic OMOP CDM and compare cohort membership (the PheValuator idea); run a harmonization on dbGaP-like tables and compare harmonized values. This removes the alternative-answer ceiling (task validity, Zhu et al. 2025).
-2. **Pass-rate filtering per target policy.** Keep episodes whose pass rate for the model being trained is about 0.1–0.9; groups that are all 0 or all 1 give GRPO no gradient (DAPO, 2025), and RLVR on already-solved items mostly sharpens sampling (Yue et al. 2025). Needs repeated runs (k ≥ 4) per episode.
-3. **Larger calibration.** All test episodes, k repeats, Haiku/Sonnet/Opus/Fable. Report pass@k and pass^k with standard errors clustered by base episode, because variants are correlated copies (τ-bench 2024; Miller 2024).
-4. **Expert adjudication of key disagreements.** Where strong models consistently disagree with the key, send the item to an expert or a rubric judge (HLE-Verified 2026; Rubrics as Rewards 2025). The dbGaP adjudication workbook (54 pairs) and blinded review are still open. An OHDSI audit of Phenotype Library source concepts found errors in the key (Dymshyts, OHDSI 2025 [abstract]).
-5. **Reward-hacking audit** with the agentic-benchmark checklist: degenerate answers (all-pathogenic, huge concept sets, constant columns), hint leakage across variants, metric gaming. Reward hacking in production RL generalised to broader misalignment (MacDiarmid et al., Anthropic 2025), so this is a safety item too.
-6. **GTEx curriculum and multi-step tools.** Expose knobs as a curriculum: contamination fraction, swaps between related donors, confounder–exposure correlation, negative controls present or not.
-7. **ClinVar: make it hard.** Rolling time split past each model's cutoff; split by protein (Grimm et al. 2015); a metric that rewards beating the ~75% "VUS goes benign" prior; hard subsets with conflicting submitters.
-8. **CDISC: replace the public pilot.** Synthetic or held-out trials with ambiguous specs, executed code, and CDISC CORE conformance checks; add BDS datasets (ADVS, ADLB, ADTTE).
-9. **Engineering.** Container image per environment (offline, pinned packages); memorisation check with data withheld; full OMOP vocabulary (Athena) for OHDSI; LLM judge as a second reward for dbGaP in the episodic version.
+1. **Expert adjudication.** Fill in `rl/review/` (the 54 dbGaP pairs and a blinded review of 195 variables), then audit the OHDSI keys where all four models disagree with them.
+2. **Rerun Fable on the GTEx environments** (blocked by an account spend limit), and run the OpenAI models (blocked until API credit is added).
+3. **Make the remaining saturated tasks hard:** CDISC needs synthetic or held-out trials; GTEx provenance needs harder knobs.
+4. **Pass-rate filtering for the model being trained,** and a curriculum validated with actual RL training runs.
+5. **Memorization checks at scale.** A spot check found that Haiku recalls single-concept OHDSI warm-ups (such as Cough) with no data.
+6. **Engineering:** build and test the Docker image; the full OMOP vocabulary (Athena) for OHDSI.
 
 ## Literature
 

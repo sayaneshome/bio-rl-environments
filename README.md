@@ -18,17 +18,21 @@ Every dataset above is also packaged as a **training** environment. Each one has
 - thousands of surface-changed variants;
 - one shared `Env` interface.
 
-Together there are 2,555 base episodes and about 12,700 variants across 7 environments. The GTEx environments are procedural generators, so they can produce unlimited episodes.
+Together there are 2,323 base episodes and about 11,300 variants across 7 environments. The GTEx environments are procedural generators, so they can produce unlimited episodes.
 
-| Environment | Opus 5.5 | Haiku 5.5 | Training value |
-|---|---|---|---|
-| dbGaP harmonization | 0.72 | 0.66 | High |
-| OHDSI concept sets (with vocabulary browser) | 0.74 | 0.72 | High |
-| GTEx contamination | 0.88 | 0.80 | High |
-| GTEx confounded DE | 0.93 | 0.41 | High for smaller models |
-| GTEx provenance | 0.97 | 0.75 | Medium |
-| ClinVar reclassification | 0.95 | 0.88 | Low for frontier models |
-| CDISC ADaM | 0.99 | 0.99 | Warm-up only |
+Blind calibration: 40 test episodes per environment, 3 attempts each. Scores are mean reward ± SE:
+
+| Environment | Haiku 5.5 | Sonnet 5.5 | Opus 5.5 | Fable 5.2 | Training value |
+|---|---|---|---|---|---|
+| ClinVar reclassification (hardened) | 0.36 | 0.74 | 0.51 | 0.69 | High |
+| GTEx confounded DE | 0.37 | 0.90 | 0.83 | – | High |
+| GTEx contamination | 0.67 | 0.86 | 0.85 | – | High |
+| dbGaP harmonization | 0.60 | 0.79 | 0.76 | 0.80 | High |
+| OHDSI concept sets (outcome reward) | 0.76 | 0.77 | 0.78 | 0.78 | Medium |
+| GTEx provenance | 0.81 | 0.89 | 0.87 | – | Medium |
+| CDISC ADaM | 0.97 | 0.96 | 0.95 | 0.98 | Warm-up only |
+
+The Fable GTEx runs are pending: they hit an account spend limit.
 
 See [`rl/README.md`](rl/README.md) for how to use them and [`rl/ROADMAP.md`](rl/ROADMAP.md) for what is pending.
 
