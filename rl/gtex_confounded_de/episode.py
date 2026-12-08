@@ -12,6 +12,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from common import gtex_pool as G
 OUTPUT_FILE = "output/de_results.tsv"
+REWARD_VERSION = 2
 CONF = {"none": (0.0, 0.0), "moderate": (4.0, 1.0), "strong": (10.0, 2.5)}
 EFFECT = {"small": (0.3, 0.6), "medium": (0.4, 0.8), "large": (0.6, 1.2)}
 
@@ -98,4 +99,5 @@ def reward(ep, answer, key):
         if g in truth and np.sign(l) == np.sign(truth[g]): tp += 1; err.append(abs(l - truth[g]))
     prec = tp / max(len(seen), 1); rec = tp / len(truth); f1 = 2 * prec * rec / max(prec + rec, 1e-9)
     acc = float(np.mean(np.array(err) < 0.15)) if err else 0.0
-    return {"reward": 0.8 * f1 + 0.2 * acc, "n_calls": len(seen), "tp": tp, "precision": prec, "recall": rec, "f1": f1, "lfc_ok": acc}
+    # v2: the log2FC-accuracy term is gated by F1, so calling every gene earns no effect-size credit (reward-hacking audit)
+    return {"reward": f1 * (0.8 + 0.2 * acc), "n_calls": len(seen), "tp": tp, "precision": prec, "recall": rec, "f1": f1, "lfc_ok": acc}

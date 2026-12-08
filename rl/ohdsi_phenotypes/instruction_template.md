@@ -18,4 +18,4 @@ Write `output/answer.json`:
 ```
 
 ## Reward (0 to 1)
-Both your expression and the one expert phenotype authors wrote are expanded over the same hierarchy into the full set of codes they select. Reward = 0.5 × overlap of the code sets (shared / union) + 0.5 × the same overlap weighted by how often each code is recorded in real data. Equivalent expressions score the same.
+{REWARD}

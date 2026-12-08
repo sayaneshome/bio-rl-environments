@@ -14,6 +14,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from common import gtex_pool as G
 OUTPUT_FILE = "output/provenance.json"
+REWARD_VERSION = 1
 TISSUES = ["Whole", "Muscle", "Skin", "Adipose", "Thyroid"]
 TYPES = ["swap_opp", "outside_opp", "mixture_opp", "duplicate", "swap_same", "outside_same", "mixture_same"]
 PROFILES = {"opposite_sex": [4, 3, 2, 1, 1, 0, 0], "mixed": [2, 2, 1, 1, 2, 2, 1], "same_sex": [1, 0, 0, 2, 4, 3, 2]}

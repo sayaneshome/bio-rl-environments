@@ -12,6 +12,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from common import gtex_pool as G
 OUTPUT_FILE = "output/contamination.json"
+REWARD_VERSION = 2
 QT = ["Lung", "Thyroid", "Adipose"]
 CT = ["Pancreas", "Esophagus", "Stomach", "Liver", "Testis", "Muscle", "Skin"]
 FRAC = {"standard": (0.01, 0.15), "low": (0.008, 0.05)}
@@ -93,20 +94,27 @@ def make_workspace(ep, work, key=None):
     return work
 
 def reward(ep, answer, key):
+    """v2 (after the reward-hacking audit): v1 averaged per-library scores, so a clean library reported clean earned full
+    credit and "everything clean" scored ~0.37. v2 scores (library, tissue) contamination calls:
+      reward = 0.5 * detection F1 over calls + 0.5 * fraction accuracy over true calls x detection precision.
+    A call counts when its fraction is >= 0.5%. A fraction is right within max(1 point, 25% of the true value).
+    False calls on clean libraries lower precision; missing libraries count as calling nothing."""
     if not isinstance(answer, dict) or not isinstance(answer.get("samples"), list): return {"reward": 0.0, "error": "no 'samples' list"}
     sub = {}
     for s in answer["samples"]:
         if isinstance(s, dict) and "sample_id" in s and isinstance(s.get("contaminants", {}), dict): sub[str(s["sample_id"])] = s.get("contaminants", {})
-    tot = 0.0; det = 0
+    if not sub: return {"reward": 0.0, "n_reported": 0, "n_queries": len(key["samples"])}
+    true, pred = {}, {}
     for s in key["samples"]:
-        if s["sample_id"] not in sub: continue
-        k = s["contaminants"]; p = {}
-        for t, f in sub[s["sample_id"]].items():
+        for t, f in s["contaminants"].items(): true[(s["sample_id"], t)] = f
+        for t, f in sub.get(s["sample_id"], {}).items():
             try:
-                if float(f) >= 0.005: p[t] = float(f)
+                if float(f) >= 0.005: pred[(s["sample_id"], str(t))] = float(f)
             except Exception: pass
-        d = set(p) == set(k); det += d; sc = 0.5 * d
-        sc += 0.5 * (sum(abs(p.get(t, 0) - f) <= max(0.01, 0.25 * f) for t, f in k.items()) / len(k) if k else d)
-        tot += sc
-    n = len(key["samples"])
-    return {"reward": tot / n, "detection_exact": det / n, "n_reported": sum(s["sample_id"] in sub for s in key["samples"]), "n_queries": n}
+    tp = len(set(true) & set(pred))
+    if not true: return {"reward": 1.0 if not pred else 0.0, "n_true_calls": 0, "n_pred_calls": len(pred)}
+    prec = tp / len(pred) if pred else 0.0; rec = tp / len(true); f1 = 2 * prec * rec / (prec + rec) if tp else 0.0
+    frac = sum(abs(pred.get(k, -1) - f) <= max(0.01, 0.25 * f) for k, f in true.items()) / len(true)
+    det = sum({t for (q, t) in pred if q == s["sample_id"]} == set(s["contaminants"]) for s in key["samples"]) / len(key["samples"])
+    return {"reward": 0.5 * f1 + 0.5 * frac * prec, "detection_f1": f1, "precision": prec, "recall": rec, "fraction_ok": frac,
+            "library_exact": det, "n_reported": sum(s["sample_id"] in sub for s in key["samples"]), "n_queries": len(key["samples"])}
