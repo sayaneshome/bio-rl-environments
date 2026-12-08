@@ -1,104 +1,1192 @@
-dataset,variable,label,type,origin,derivation,allowed_values
-ADAE,STUDYID,Study Identifier,text,Derived,ADSL.STUDYID,
-ADAE,SITEID,Study Site Identifier,text,Derived,ADSL.SITEID,
-ADAE,USUBJID,Unique Subject Identifier,text,Derived,ADSL.USUBJID,
-ADAE,TRTA,Actual Treatment,text,Derived,ADSL.TRT01A,Placebo; Xanomeline Low Dose; Xanomeline High Dose
-ADAE,TRTAN,Actual Treatment (N),integer,Derived,ADSL.TRT01AN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose
-ADAE,AGE,Age,integer,Derived,ADSL.AGE,
-ADAE,AGEGR1,Pooled Age Group 1,text,Derived,ADSL.AGEGR1,<65; 65-80; >80
-ADAE,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,ADSL.AGEGR1N,1=<65; 2=65-80; 3=>80
-ADAE,RACE,Race,text,Derived,ADSL.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN
-ADAE,RACEN,Race (N),integer,Derived,ADSL.RACEN,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN
-ADAE,SEX,Sex,text,Derived,ADSL.SEX,F =Female; M =Male; U =Unknown
-ADAE,SAFFL,Safety Population Flag,text,Derived,ADSL.SAFFL,N=No; Y=Yes
-ADAE,TRTSDT,Date of First Exposure to Treatment,integer,Derived,ADSL.TRTSDT,
-ADAE,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,ADSL.TRTEDT,
-ADAE,ASTDT,Analysis Start Date,integer,Derived,"AE.AESTDTC, converted to a numeric SAS date. Some events with partial dates are imputed in a conservative manner. If the day component is missing, a value of '01' is used. If both the month and day are missing no imputation is performed as these dates clearly indicate a start prior to the beginning of treatment. There are no events with completely missing start dates.",
-ADAE,ASTDTF,Analysis Start Date Imputation Flag,text,Derived,ASTDTF='D' if the day value within the character date is imputed. Note that only day values needed to be imputed for this study.,"D=Day imputed; M=Day and Month imputed; Y=Date (Day, Month and Year) imputed"
-ADAE,ASTDY,Analysis Start Relative Day,integer,Derived,IF ASTDT>=TRTSDT>MISSING then ASTDY=ASTDT-TRTSDT+1 Else if TRTSDT>ASTDT>MISSING then ASTDY=ASTDT-TRTSDT,
-ADAE,AENDT,Analysis End Date,integer,Derived,"AE.AEENDTC, converted to a numeric SAS date",
-ADAE,AENDY,Analysis End Relative Day,integer,Derived,IF AENDT>=TRTSDT>MISSING then AENDY=AENDT-TRTSDT+1 Else if TRTSDT>AENDT>MISSING then AENDY=AENDT-TRTSDT,
-ADAE,ADURN,AE Duration (N),integer,Derived,ADURN=AENDT-ASTDT+1,
-ADAE,ADURU,AE Duration Units,text,Derived,If ADURN is not missing then ADURU='DAY',
-ADAE,AETERM,Reported Term for the Adverse Event,text,Derived,AE.AETERM,
-ADAE,AELLT,Lowest Level Term,text,Derived,AE.AELLT,
-ADAE,AELLTCD,Lowest Level Term Code,integer,Derived,AE.AELLTCD,
-ADAE,AEDECOD,Dictionary-Derived Term,text,Derived,AE.AEDECOD,
-ADAE,AEPTCD,Preferred Term Code,integer,Derived,AE.AEPTCD,
-ADAE,AEHLT,High Level Term,text,Derived,AE.AEHLT,
-ADAE,AEHLTCD,High Level Term Code,integer,Derived,AE.AEHLTCD,
-ADAE,AEHLGT,High Level Group Term,text,Derived,AE.AEHLGT,
-ADAE,AEHLGTCD,High Level Group Term Code,integer,Derived,AE.AEHLGTCD,
-ADAE,AEBODSYS,Body System or Organ Class,text,Derived,AE.AEBODSYS,
-ADAE,AESOC,Primary System Organ Class,text,Derived,AE.AESOC,
-ADAE,AESOCCD,Primary System Organ Class Code,integer,Derived,AE.AESOCCD,
-ADAE,AESEV,Severity/Intensity,text,Derived,AE.AESEV,MILD; MODERATE; SEVERE
-ADAE,AESER,Serious Event,text,Derived,AE.AESER,N=No; Y=Yes
-ADAE,AESCAN,Involves Cancer,text,Derived,AE.AESCAN,N=No; Y=Yes
-ADAE,AESCONG,Congenital Anomaly or Birth Defect,text,Derived,AE.AESCONG,N=No; Y=Yes
-ADAE,AESDISAB,Persist or Signif Disability/Incapacity,text,Derived,AE.AESDISAB,N=No; Y=Yes
-ADAE,AESDTH,Results in Death,text,Derived,AE.AESDTH,N=No; Y=Yes
-ADAE,AESHOSP,Requires or Prolongs Hospitalization,text,Derived,AE.AESHOSP,N=No; Y=Yes
-ADAE,AESLIFE,Is Life Threatening,text,Derived,AE.AESLIFE,N=No; Y=Yes
-ADAE,AESOD,Occurred with Overdose,text,Derived,AE.AESOD,N=No; Y=Yes
-ADAE,AEREL,Causality,text,Derived,AE.AEREL,NONE; POSSIBLE; PROBABLE; REMOTE
-ADAE,AEACN,Action Taken with Study Treatment,text,Derived,AE.AEACN,
-ADAE,AEOUT,Outcome of Adverse Event,text,Derived,AE.AEOUT,RECOVERED/RESOLVED; NOT RECOVERED/NOT RESOLVED; FATAL
-ADAE,AESEQ,Sequence Number,integer,Derived,AE.AESEQ,
-ADAE,TRTEMFL,Treatment Emergent Analysis Flag,text,Derived,If ASTDT >= TRTSDT > . then TRTEMFL='Y'. Otherwise TRTEMFL='N',N=No; Y=Yes
-ADAE,AOCCFL,1st Occurrence of Any AE Flag,text,Derived,"Subset to TRTEMFL='Y' and sort by Subject (USUBJID), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCCFL=Y) within each Subject",Y =Yes
-ADAE,AOCCSFL,1st Occurrence of SOC Flag,text,Derived,"Subset to TRTEMFL='Y' and sort by Subject (USUBJID), System Organ Class (AEBODSYS), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCCSFL=Y) within each Subject and SOC",Y =Yes
-ADAE,AOCCPFL,1st Occurrence of Preferred Term Flag,text,Derived,"Subset to TRTEMFL='Y' and sort by Subject (USUBJID), System Organ Class (AEBODSYS), Preferred Term (AEDECOD), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCCPFL=Y) within each Subject, SOC, and PT",Y =Yes
-ADAE,AOCC02FL,1st Occurrence 02 Flag for Serious,text,Derived,"Subset to TRTEMFL='Y' and AESER='Y' and sort by Subject (USUBJID), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCC02FL=Y) within each Subject",Y =Yes
-ADAE,AOCC03FL,1st Occurrence 03 Flag for Serious SOC,text,Derived,"Subset to TRTEMFL='Y' and AESER='Y' and sort by Subject (USUBJID), System Organ Class (AEBODSYS), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCC03FL=Y) within each Subject and SOC",Y =Yes
-ADAE,AOCC04FL,1st Occurrence 04 Flag for Serious PT,text,Derived,"Subset to TRTEMFL='Y' and AESER='Y' and sort by Subject (USUBJID), System Organ Class (AEBODSYS), Preferred Term (AEDECOD), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCC04FL=Y) within each Subject, SOC, and PT",Y =Yes
-ADAE,CQ01NAM,Customized Query 01 Name,text,Derived,"If AEDECOD contains any of the character strings of ('APPLICATION', 'DERMATITIS', 'ERYTHEMA', 'BLISTER') OR if AEBODSYS='SKIN AND SUBC UTANEOUS TISSUE DISORDERS' but AEDECOD is not in ('COLD SWEAT', 'HYPERHIDROSIS', 'ALOPECIA') then CQ01NAM='DERMATOLOGIC EVENTS' Otherwise CQ01NAM=NULL",
-ADAE,AOCC01FL,1st Occurrence 01 Flag for CQ01,text,Derived,"Subset to CQ01NAM='' and TRTEMFL='Y' and sort by Subject (USUBJID), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCC01FL=Y) within each Subject (Flag First Treatment Emergent Dermatological Event for Time to Event Analysis)",Y =Yes
-ADSL,STUDYID,Study Identifier,text,Derived,DM.STUDYID,
-ADSL,USUBJID,Unique Subject Identifier,text,Derived,DM.USUBJID,
-ADSL,SUBJID,Subject Identifier for the Study,text,Derived,DM.SUBJID,
-ADSL,SITEID,Study Site Identifier,text,Derived,DM.SITEID,
-ADSL,SITEGR1,Pooled Site Group 1,text,Derived,"refer to SAP, Section 7.1 - if not pooled then SITEGR1=SITEID. If pooled, SITEGR1 will be 900",
-ADSL,ARM,Description of Planned Arm,text,Derived,DM.ARM,Placebo; Xanomeline Low Dose; Xanomeline High Dose
-ADSL,TRT01P,Planned Treatment for Period 01,text,Derived,DM.ARM,Placebo; Xanomeline Low Dose; Xanomeline High Dose
-ADSL,TRT01PN,Planned Treatment for Period 01 (N),integer,Derived,Numeric code for TRT01P which corresponds to the randomized dose,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose
-ADSL,TRT01A,Actual Treatment for Period 01,text,Derived,"TRT01A=TRT01P, i.e., no difference between actual and randomized treatment in this study.",Placebo; Xanomeline Low Dose; Xanomeline High Dose
-ADSL,TRT01AN,Actual Treatment for Period 01 (N),integer,Derived,Numeric code for TRT01A which corresponds to the randomized dose,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose
-ADSL,TRTSDT,Date of First Exposure to Treatment,integer,Derived,"SV.SVSTDTC when SV.VISITNUM=3, converted to SAS date",
-ADSL,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,"The date of final dose (from the CRF) is EX.EXENDTC on the subject's last EX record. If the date of final dose is missing for the subject and the subject discontinued after visit 3, use the date of discontinuation as the date of last dose. Convert the date to a SAS date.",
-ADSL,TRTDUR,Duration of Treatment (days),integer,Derived,TRTEDT-TRTSDT+1,
-ADSL,AVGDD,Avg Daily Dose (as planned),float,Derived,CUMDOSE/TRTDUR,
-ADSL,CUMDOSE,Cumulative Dose (as planned),float,Derived,"For ARMN=0 or 1: CUMDOSE=TRT01PN*TRTDUR. --- For ARMN=2: CUMDOSE will be based on 54mg per day for the # of days subj was in 1st dosing interval (i.e., visit4date-TRTSTDT+1 if 1st interval completed, TRTEDT-TRTSTDT+1 if subj discontinued <=visit 4 and > visit 3), 81mg per day for the # of days subj was in 2nd dosing interval (i.e., visit12date-visit4date if 2nd interval completed, TRTEDT-visit4date if subj discontinued <= visit 12 and > visit 4), and 54mg per day for the # of days subj was in 3rd dosing interval (i.e., TRTEDT - visit12date if subj continued after visit 12).",
-ADSL,AGE,Age,integer,Derived,DM.AGE,
-ADSL,AGEGR1,Pooled Age Group 1,text,Derived,Character variable derived from ADSL.AGEGR1N,<65; 65-80; >80
-ADSL,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,AGEGR1 = 1 if AGE <65. AGEGR1 = 2 if AGE 65-80. AGEGR1 = 3 if AGE >80.,1=<65; 2=65-80; 3=>80
-ADSL,AGEU,Age Units,text,Derived,DM.AGEU,YEARS
-ADSL,RACE,Race,text,Derived,DM.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN
-ADSL,RACEN,Race (N),integer,Derived,Numeric code for RACE,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN
-ADSL,SEX,Sex,text,Derived,DM.SEX,F =Female; M =Male; U =Unknown
-ADSL,ETHNIC,Ethnicity,text,Derived,DM.ETHNIC,NOT HISPANIC OR LATINO; HISPANIC OR LATINO
-ADSL,SAFFL,Safety Population Flag,text,Derived,Y if ITTFL='Y' and TRTSDT ne missing. N otherwise,N=No; Y=Yes
-ADSL,ITTFL,Intent-To-Treat Population Flag,text,Derived,Y if ARMCD ne ' '. N otherwise,N=No; Y=Yes
-ADSL,EFFFL,Efficacy Population Flag,text,Derived,"Y if SAFFL='Y AND subject has at least one record in QS for ADAS-Cog with VISITNUM>3 AND at least one record in QS for CIBIC+ with VISITNUM>3, N otherwise",N=No; Y=Yes
-ADSL,COMP8FL,Completers of Week 8 Population Flag,text,Derived,"Y if subject has a SV.VISITNUM=8 and ENDDT >= date of visit 8, N otherwise",N=No; Y=Yes
-ADSL,COMP16FL,Completers of Week 16 Population Flag,text,Derived,"Y if subject has a SV.VISITNUM=10 and ENDDT>=date of visit 10, N otherwise",N=No; Y=Yes
-ADSL,COMP24FL,Completers of Week 24 Population Flag,text,Derived,"Y if subject has a SV.VISITNUM=12 and ENDDT>= date of visit 12 , N otherwise",N=No; Y=Yes
-ADSL,DISCONFL,Did the Subject Discontinue the Study?,text,Derived,Y if DCREASCD ^= 'Completed'. Null otherwise,Y =Yes
-ADSL,DSRAEFL,Discontinued due to AE?,text,Derived,Y if DCREASCD='Adverse Event'. Null otherwise,Y =Yes
-ADSL,DTHFL,Subject Died?,text,Derived,DM.DTHFL,Y =Yes
-ADSL,BMIBL,Baseline BMI (kg/m^2),float,Derived,WEIGHTBL / ((HEIGHTBL*100)**2),
-ADSL,BMIBLGR1,Pooled Baseline BMI Group 1,text,Derived,BMIBLGR1=Normal if . < BMIBL <25. BMIBLGR1=Overweight if 25 <=BMIBL <30. BMIBLGR1=Obese if BMIBL >=30,<25=Normal; 25-<30=Overweight; >30=Obese
-ADSL,HEIGHTBL,Baseline Height (cm),float,Derived,VSSTRESN when VS.VSTESTCD='HEIGHT' and VS.VISITNUM=1,
-ADSL,WEIGHTBL,Baseline Weight (kg),float,Derived,VSSTRESN when VS.VSTESTCD='WEIGHT' and VS.VISITNUM=3,
-ADSL,EDUCLVL,Years of Education,integer,Derived,SC.SCSTRESN where SC.SCTESTCD=YEARSEDU,
-ADSL,DISONSDT,Date of Onset of Disease,integer,Derived,MH.MHSTDTC where MHCAT='PRIMARY DIAGNOSIS' converted to SAS date,
-ADSL,DURDIS,Duration of Disease (Months),float,Derived,number of months between VISIT1DT and DISONSET,
-ADSL,DURDSGR1,Pooled Disease Duration Group 1,text,Derived,grouping DURDIS values as <12 and >=12,<12; >=12
-ADSL,VISIT1DT,Date of Visit 1,integer,Derived,"SV.SVSTDTC when SV.VISITNUM=1, converted to SAS date",
-ADSL,RFSTDTC,Subject Reference Start Date/Time,datetime,Derived,DM.RFSTDTC,
-ADSL,RFENDTC,Subject Reference End Date/Time,datetime,Derived,DM.RFENDTC,
-ADSL,VISNUMEN,End of Trt Visit (Vis 12 or Early Term.),integer,Derived,"if DS.VISITNUM=13 where DSTERM='PROTCOL COMPLETED' then VISNUMEN=12, otherwise VISNUMEN=DS.VISITNUM where DSTERM='PROTCOL COMPLETED'",
-ADSL,RFENDT,Date of Discontinuation/Completion,integer,Derived,RFENDTC converted to SAS date,
-ADSL,DCDECOD,Standardized Disposition Term,text,Derived,DS.DSDECOD where DSCAT='DISPOSITION EVENT',COMPLETED; ADVERSE EVENT; DEATH; LACK OF EFFICACY; LOST TO FOLLOW-UP; WITHDRAWAL BY SUBJECT; STUDY TERMINATED BY SPONSOR; PHYSICIAN DECISION; PROTOCOL VIOLATION
-ADSL,DCREASCD,Reason for Discontinuation,text,Derived,Grouping of DCDECOD values to support summarizing study completion status and reason for discontinuation,Completed; Adverse Event; Death; I/E Not Met; Lack of Efficacy; Lost to Follow-up; Physician Decision; Protocol Violation; Sponsor Decision; Withdrew Consent
-ADSL,MMSETOT,MMSE Total,integer,Derived,sum of QS.QSORRES values for the subject,
+dataset,variable,label,type,origin,derivation,allowed_values,parameter
+ADAE,STUDYID,Study Identifier,text,Derived,ADSL.STUDYID,,
+ADAE,SITEID,Study Site Identifier,text,Derived,ADSL.SITEID,,
+ADAE,USUBJID,Unique Subject Identifier,text,Derived,ADSL.USUBJID,,
+ADAE,TRTA,Actual Treatment,text,Derived,ADSL.TRT01A,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADAE,TRTAN,Actual Treatment (N),integer,Derived,ADSL.TRT01AN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADAE,AGE,Age,integer,Derived,ADSL.AGE,,
+ADAE,AGEGR1,Pooled Age Group 1,text,Derived,ADSL.AGEGR1,<65; 65-80; >80,
+ADAE,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,ADSL.AGEGR1N,1=<65; 2=65-80; 3=>80,
+ADAE,RACE,Race,text,Derived,ADSL.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN,
+ADAE,RACEN,Race (N),integer,Derived,ADSL.RACEN,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN,
+ADAE,SEX,Sex,text,Derived,ADSL.SEX,F =Female; M =Male; U =Unknown,
+ADAE,SAFFL,Safety Population Flag,text,Derived,ADSL.SAFFL,N=No; Y=Yes,
+ADAE,TRTSDT,Date of First Exposure to Treatment,integer,Derived,ADSL.TRTSDT,,
+ADAE,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,ADSL.TRTEDT,,
+ADAE,ASTDT,Analysis Start Date,integer,Derived,"AE.AESTDTC, converted to a numeric SAS date. Some events with partial dates are imputed in a conservative manner. If the day component is missing, a value of '01' is used. If both the month and day are missing no imputation is performed as these dates clearly indicate a start prior to the beginning of treatment. There are no events with completely missing start dates.",,
+ADAE,ASTDTF,Analysis Start Date Imputation Flag,text,Derived,ASTDTF='D' if the day value within the character date is imputed. Note that only day values needed to be imputed for this study.,"D=Day imputed; M=Day and Month imputed; Y=Date (Day, Month and Year) imputed",
+ADAE,ASTDY,Analysis Start Relative Day,integer,Derived,IF ASTDT>=TRTSDT>MISSING then ASTDY=ASTDT-TRTSDT+1 Else if TRTSDT>ASTDT>MISSING then ASTDY=ASTDT-TRTSDT,,
+ADAE,AENDT,Analysis End Date,integer,Derived,"AE.AEENDTC, converted to a numeric SAS date",,
+ADAE,AENDY,Analysis End Relative Day,integer,Derived,IF AENDT>=TRTSDT>MISSING then AENDY=AENDT-TRTSDT+1 Else if TRTSDT>AENDT>MISSING then AENDY=AENDT-TRTSDT,,
+ADAE,ADURN,AE Duration (N),integer,Derived,ADURN=AENDT-ASTDT+1,,
+ADAE,ADURU,AE Duration Units,text,Derived,If ADURN is not missing then ADURU='DAY',,
+ADAE,AETERM,Reported Term for the Adverse Event,text,Derived,AE.AETERM,,
+ADAE,AELLT,Lowest Level Term,text,Derived,AE.AELLT,,
+ADAE,AELLTCD,Lowest Level Term Code,integer,Derived,AE.AELLTCD,,
+ADAE,AEDECOD,Dictionary-Derived Term,text,Derived,AE.AEDECOD,,
+ADAE,AEPTCD,Preferred Term Code,integer,Derived,AE.AEPTCD,,
+ADAE,AEHLT,High Level Term,text,Derived,AE.AEHLT,,
+ADAE,AEHLTCD,High Level Term Code,integer,Derived,AE.AEHLTCD,,
+ADAE,AEHLGT,High Level Group Term,text,Derived,AE.AEHLGT,,
+ADAE,AEHLGTCD,High Level Group Term Code,integer,Derived,AE.AEHLGTCD,,
+ADAE,AEBODSYS,Body System or Organ Class,text,Derived,AE.AEBODSYS,,
+ADAE,AESOC,Primary System Organ Class,text,Derived,AE.AESOC,,
+ADAE,AESOCCD,Primary System Organ Class Code,integer,Derived,AE.AESOCCD,,
+ADAE,AESEV,Severity/Intensity,text,Derived,AE.AESEV,MILD; MODERATE; SEVERE,
+ADAE,AESER,Serious Event,text,Derived,AE.AESER,N=No; Y=Yes,
+ADAE,AESCAN,Involves Cancer,text,Derived,AE.AESCAN,N=No; Y=Yes,
+ADAE,AESCONG,Congenital Anomaly or Birth Defect,text,Derived,AE.AESCONG,N=No; Y=Yes,
+ADAE,AESDISAB,Persist or Signif Disability/Incapacity,text,Derived,AE.AESDISAB,N=No; Y=Yes,
+ADAE,AESDTH,Results in Death,text,Derived,AE.AESDTH,N=No; Y=Yes,
+ADAE,AESHOSP,Requires or Prolongs Hospitalization,text,Derived,AE.AESHOSP,N=No; Y=Yes,
+ADAE,AESLIFE,Is Life Threatening,text,Derived,AE.AESLIFE,N=No; Y=Yes,
+ADAE,AESOD,Occurred with Overdose,text,Derived,AE.AESOD,N=No; Y=Yes,
+ADAE,AEREL,Causality,text,Derived,AE.AEREL,NONE; POSSIBLE; PROBABLE; REMOTE,
+ADAE,AEACN,Action Taken with Study Treatment,text,Derived,AE.AEACN,,
+ADAE,AEOUT,Outcome of Adverse Event,text,Derived,AE.AEOUT,RECOVERED/RESOLVED; NOT RECOVERED/NOT RESOLVED; FATAL,
+ADAE,AESEQ,Sequence Number,integer,Derived,AE.AESEQ,,
+ADAE,TRTEMFL,Treatment Emergent Analysis Flag,text,Derived,If ASTDT >= TRTSDT > . then TRTEMFL='Y'. Otherwise TRTEMFL='N',N=No; Y=Yes,
+ADAE,AOCCFL,1st Occurrence of Any AE Flag,text,Derived,"Subset to TRTEMFL='Y' and sort by Subject (USUBJID), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCCFL=Y) within each Subject",Y =Yes,
+ADAE,AOCCSFL,1st Occurrence of SOC Flag,text,Derived,"Subset to TRTEMFL='Y' and sort by Subject (USUBJID), System Organ Class (AEBODSYS), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCCSFL=Y) within each Subject and SOC",Y =Yes,
+ADAE,AOCCPFL,1st Occurrence of Preferred Term Flag,text,Derived,"Subset to TRTEMFL='Y' and sort by Subject (USUBJID), System Organ Class (AEBODSYS), Preferred Term (AEDECOD), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCCPFL=Y) within each Subject, SOC, and PT",Y =Yes,
+ADAE,AOCC02FL,1st Occurrence 02 Flag for Serious,text,Derived,"Subset to TRTEMFL='Y' and AESER='Y' and sort by Subject (USUBJID), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCC02FL=Y) within each Subject",Y =Yes,
+ADAE,AOCC03FL,1st Occurrence 03 Flag for Serious SOC,text,Derived,"Subset to TRTEMFL='Y' and AESER='Y' and sort by Subject (USUBJID), System Organ Class (AEBODSYS), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCC03FL=Y) within each Subject and SOC",Y =Yes,
+ADAE,AOCC04FL,1st Occurrence 04 Flag for Serious PT,text,Derived,"Subset to TRTEMFL='Y' and AESER='Y' and sort by Subject (USUBJID), System Organ Class (AEBODSYS), Preferred Term (AEDECOD), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCC04FL=Y) within each Subject, SOC, and PT",Y =Yes,
+ADAE,CQ01NAM,Customized Query 01 Name,text,Derived,"If AEDECOD contains any of the character strings of ('APPLICATION', 'DERMATITIS', 'ERYTHEMA', 'BLISTER') OR if AEBODSYS='SKIN AND SUBC UTANEOUS TISSUE DISORDERS' but AEDECOD is not in ('COLD SWEAT', 'HYPERHIDROSIS', 'ALOPECIA') then CQ01NAM='DERMATOLOGIC EVENTS' Otherwise CQ01NAM=NULL",,
+ADAE,AOCC01FL,1st Occurrence 01 Flag for CQ01,text,Derived,"Subset to CQ01NAM='' and TRTEMFL='Y' and sort by Subject (USUBJID), Start Date (ASTDT), and Sequence Number (AESEQ) and flag the first record (set AOCC01FL=Y) within each Subject (Flag First Treatment Emergent Dermatological Event for Time to Event Analysis)",Y =Yes,
+ADSL,STUDYID,Study Identifier,text,Derived,DM.STUDYID,,
+ADSL,USUBJID,Unique Subject Identifier,text,Derived,DM.USUBJID,,
+ADSL,SUBJID,Subject Identifier for the Study,text,Derived,DM.SUBJID,,
+ADSL,SITEID,Study Site Identifier,text,Derived,DM.SITEID,,
+ADSL,SITEGR1,Pooled Site Group 1,text,Derived,"refer to SAP, Section 7.1 - if not pooled then SITEGR1=SITEID. If pooled, SITEGR1 will be 900",,
+ADSL,ARM,Description of Planned Arm,text,Derived,DM.ARM,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADSL,TRT01P,Planned Treatment for Period 01,text,Derived,DM.ARM,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADSL,TRT01PN,Planned Treatment for Period 01 (N),integer,Derived,Numeric code for TRT01P which corresponds to the randomized dose,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADSL,TRT01A,Actual Treatment for Period 01,text,Derived,"TRT01A=TRT01P, i.e., no difference between actual and randomized treatment in this study.",Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADSL,TRT01AN,Actual Treatment for Period 01 (N),integer,Derived,Numeric code for TRT01A which corresponds to the randomized dose,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADSL,TRTSDT,Date of First Exposure to Treatment,integer,Derived,"SV.SVSTDTC when SV.VISITNUM=3, converted to SAS date",,
+ADSL,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,"The date of final dose (from the CRF) is EX.EXENDTC on the subject's last EX record. If the date of final dose is missing for the subject and the subject discontinued after visit 3, use the date of discontinuation as the date of last dose. Convert the date to a SAS date.",,
+ADSL,TRTDUR,Duration of Treatment (days),integer,Derived,TRTEDT-TRTSDT+1,,
+ADSL,AVGDD,Avg Daily Dose (as planned),float,Derived,CUMDOSE/TRTDUR,,
+ADSL,CUMDOSE,Cumulative Dose (as planned),float,Derived,"For ARMN=0 or 1: CUMDOSE=TRT01PN*TRTDUR. --- For ARMN=2: CUMDOSE will be based on 54mg per day for the # of days subj was in 1st dosing interval (i.e., visit4date-TRTSTDT+1 if 1st interval completed, TRTEDT-TRTSTDT+1 if subj discontinued <=visit 4 and > visit 3), 81mg per day for the # of days subj was in 2nd dosing interval (i.e., visit12date-visit4date if 2nd interval completed, TRTEDT-visit4date if subj discontinued <= visit 12 and > visit 4), and 54mg per day for the # of days subj was in 3rd dosing interval (i.e., TRTEDT - visit12date if subj continued after visit 12).",,
+ADSL,AGE,Age,integer,Derived,DM.AGE,,
+ADSL,AGEGR1,Pooled Age Group 1,text,Derived,Character variable derived from ADSL.AGEGR1N,<65; 65-80; >80,
+ADSL,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,AGEGR1 = 1 if AGE <65. AGEGR1 = 2 if AGE 65-80. AGEGR1 = 3 if AGE >80.,1=<65; 2=65-80; 3=>80,
+ADSL,AGEU,Age Units,text,Derived,DM.AGEU,YEARS,
+ADSL,RACE,Race,text,Derived,DM.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN,
+ADSL,RACEN,Race (N),integer,Derived,Numeric code for RACE,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN,
+ADSL,SEX,Sex,text,Derived,DM.SEX,F =Female; M =Male; U =Unknown,
+ADSL,ETHNIC,Ethnicity,text,Derived,DM.ETHNIC,NOT HISPANIC OR LATINO; HISPANIC OR LATINO,
+ADSL,SAFFL,Safety Population Flag,text,Derived,Y if ITTFL='Y' and TRTSDT ne missing. N otherwise,N=No; Y=Yes,
+ADSL,ITTFL,Intent-To-Treat Population Flag,text,Derived,Y if ARMCD ne ' '. N otherwise,N=No; Y=Yes,
+ADSL,EFFFL,Efficacy Population Flag,text,Derived,"Y if SAFFL='Y AND subject has at least one record in QS for ADAS-Cog with VISITNUM>3 AND at least one record in QS for CIBIC+ with VISITNUM>3, N otherwise",N=No; Y=Yes,
+ADSL,COMP8FL,Completers of Week 8 Population Flag,text,Derived,"Y if subject has a SV.VISITNUM=8 and ENDDT >= date of visit 8, N otherwise",N=No; Y=Yes,
+ADSL,COMP16FL,Completers of Week 16 Population Flag,text,Derived,"Y if subject has a SV.VISITNUM=10 and ENDDT>=date of visit 10, N otherwise",N=No; Y=Yes,
+ADSL,COMP24FL,Completers of Week 24 Population Flag,text,Derived,"Y if subject has a SV.VISITNUM=12 and ENDDT>= date of visit 12 , N otherwise",N=No; Y=Yes,
+ADSL,DISCONFL,Did the Subject Discontinue the Study?,text,Derived,Y if DCREASCD ^= 'Completed'. Null otherwise,Y =Yes,
+ADSL,DSRAEFL,Discontinued due to AE?,text,Derived,Y if DCREASCD='Adverse Event'. Null otherwise,Y =Yes,
+ADSL,DTHFL,Subject Died?,text,Derived,DM.DTHFL,Y =Yes,
+ADSL,BMIBL,Baseline BMI (kg/m^2),float,Derived,WEIGHTBL / ((HEIGHTBL*100)**2),,
+ADSL,BMIBLGR1,Pooled Baseline BMI Group 1,text,Derived,BMIBLGR1=Normal if . < BMIBL <25. BMIBLGR1=Overweight if 25 <=BMIBL <30. BMIBLGR1=Obese if BMIBL >=30,<25=Normal; 25-<30=Overweight; >30=Obese,
+ADSL,HEIGHTBL,Baseline Height (cm),float,Derived,VSSTRESN when VS.VSTESTCD='HEIGHT' and VS.VISITNUM=1,,
+ADSL,WEIGHTBL,Baseline Weight (kg),float,Derived,VSSTRESN when VS.VSTESTCD='WEIGHT' and VS.VISITNUM=3,,
+ADSL,EDUCLVL,Years of Education,integer,Derived,SC.SCSTRESN where SC.SCTESTCD=YEARSEDU,,
+ADSL,DISONSDT,Date of Onset of Disease,integer,Derived,MH.MHSTDTC where MHCAT='PRIMARY DIAGNOSIS' converted to SAS date,,
+ADSL,DURDIS,Duration of Disease (Months),float,Derived,number of months between VISIT1DT and DISONSET,,
+ADSL,DURDSGR1,Pooled Disease Duration Group 1,text,Derived,grouping DURDIS values as <12 and >=12,<12; >=12,
+ADSL,VISIT1DT,Date of Visit 1,integer,Derived,"SV.SVSTDTC when SV.VISITNUM=1, converted to SAS date",,
+ADSL,RFSTDTC,Subject Reference Start Date/Time,datetime,Derived,DM.RFSTDTC,,
+ADSL,RFENDTC,Subject Reference End Date/Time,datetime,Derived,DM.RFENDTC,,
+ADSL,VISNUMEN,End of Trt Visit (Vis 12 or Early Term.),integer,Derived,"if DS.VISITNUM=13 where DSTERM='PROTCOL COMPLETED' then VISNUMEN=12, otherwise VISNUMEN=DS.VISITNUM where DSTERM='PROTCOL COMPLETED'",,
+ADSL,RFENDT,Date of Discontinuation/Completion,integer,Derived,RFENDTC converted to SAS date,,
+ADSL,DCDECOD,Standardized Disposition Term,text,Derived,DS.DSDECOD where DSCAT='DISPOSITION EVENT',COMPLETED; ADVERSE EVENT; DEATH; LACK OF EFFICACY; LOST TO FOLLOW-UP; WITHDRAWAL BY SUBJECT; STUDY TERMINATED BY SPONSOR; PHYSICIAN DECISION; PROTOCOL VIOLATION,
+ADSL,DCREASCD,Reason for Discontinuation,text,Derived,Grouping of DCDECOD values to support summarizing study completion status and reason for discontinuation,Completed; Adverse Event; Death; I/E Not Met; Lack of Efficacy; Lost to Follow-up; Physician Decision; Protocol Violation; Sponsor Decision; Withdrew Consent,
+ADSL,MMSETOT,MMSE Total,integer,Derived,sum of QS.QSORRES values for the subject,,
+ADVS,STUDYID,Study Identifier,text,Derived,ADSL.STUDYID,,
+ADVS,SITEID,Study Site Identifier,text,Derived,ADSL.SITEID,,
+ADVS,USUBJID,Unique Subject Identifier,text,Derived,ADSL.USUBJID,,
+ADVS,AGE,Age,integer,Derived,ADSL.AGE,,
+ADVS,AGEGR1,Pooled Age Group 1,text,Derived,ADSL.AGEGR1,<65; 65-80; >80,
+ADVS,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,ADSL.AGEGR1N,1=<65; 2=65-80; 3=>80,
+ADVS,RACE,Race,text,Derived,ADSL.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN,
+ADVS,RACEN,Race (N),integer,Derived,ADSL.RACEN,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN,
+ADVS,SEX,Sex,text,Derived,ADSL.SEX,F =Female; M =Male; U =Unknown,
+ADVS,SAFFL,Safety Population Flag,text,Derived,ADSL.SAFFL,N=No; Y=Yes,
+ADVS,TRTSDT,Date of First Exposure to Treatment,integer,Derived,ADSL.TRTSDT,,
+ADVS,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,ADSL.TRTEDT,,
+ADVS,TRTP,Planned Treatment,text,Derived,ADSL.TRT01P,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADVS,TRTPN,Planned Treatment (N),integer,Derived,ADSL.TRT01PN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADVS,TRTA,Actual Treatment,text,Derived,ADSL.TRT01AN,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADVS,TRTAN,Actual Treatment (N),integer,Derived,ADSL.TRT01AN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADVS,PARAMCD,Parameter Code,text,Derived,VS.VSTESTCD,SYSBP=Systolic Blood Pressure (mmHg); DIABP=Diastolic Blood Pressure (mmHg); PULSE=Pulse Rate (BEATS/MIN); WEIGHT=Weight (kg); HEIGHT=Height (cm); TEMP=Temperature (C),
+ADVS,PARAM,Parameter,text,Derived,,Systolic Blood Pressure (mmHg); Diastolic Blood Pressure (mmHg); Pulse Rate (BEATS/MIN); Weight (kg); Height (cm); Temperature (C),
+ADVS,PARAMN,Parameter Number,integer,Derived,Numeric code for Parameter,1=Systolic Blood Pressure (mmHg); 2=Diastolic Blood Pressure (mmHg); 3=Pulse Rate (BEATS/MIN); 4=Weight (kg); 5=Height (cm); 6=Temperature (C),
+ADVS,ADT,Analysis Date,integer,Derived,the date part of VS.VSDTC converted to a SAS date,,
+ADVS,ADY,Analysis Relative Day,integer,Derived,VS.VSDY,,
+ADVS,ATPTN,Analysis Timepoint (N),integer,Derived,Numeric code for ATPT,,
+ADVS,ATPT,Analysis Timepoint,text,Derived,VS.VSTPT,AFTER LYING DOWN FOR 5 MINUTES; AFTER STANDING FOR 1 MINUTE; AFTER STANDING FOR 3 MINUTES,
+ADVS,AVISIT,Analysis Visit,text,Derived,"Derived from VS.VISIT for values to be included in a per visit analysis. AVISIT is missing for values from SDTM screening visits, unscheduled visits, and event related visits, e.g. ""AMBUL ECG REMOVAL"", which are not included in a per visit analysis.",Baseline; Week 2; Week 4; Week 6; Week 8; Week 10; Week 12; Week 14; Week 16; Week 18; Week 20; Week 22; Week 24; Week 26; Weeks 4-24; End of Treatment,
+ADVS,AVISITN,Analysis Visit (N),integer,Derived,Numeric code for AVISIT,0=Baseline; 2=Week 2; 4=Week 4; 6=Week 6; 8=Week 8; 10=Week 10; 12=Week 12; 14=Week 14; 16=Week 16; 18=Week 18; 20=Week 20; 22=Week 22; 24=Week 24; 26=Week 26; 98=Weeks 4-24; 99=End of Treatment,
+ADVS,AVAL,Analysis Value,float,Derived,VS.VSSTRESN,,
+ADVS,DIABP,Diastolic Blood Pressure (mmHg),integer,Derived,VS.VSSTRESN,,DIABP
+ADVS,HEIGHT,Height (cm),integer,Derived,VS.VSSTRESN,,HEIGHT
+ADVS,PULSE,Pulse Rate (BEATS/MIN),integer,Derived,VS.VSSTRESN,,PULSE
+ADVS,SYSBP,Systolic Blood Pressure (mmHg),integer,Derived,VS.VSSTRESN,,SYSBP
+ADVS,TEMP,Temperature (C),float,Derived,VS.VSSTRESN,,TEMP
+ADVS,WEIGHT,Weight (kg),float,Derived,VS.VSSTRESN,,WEIGHT
+ADVS,BASE,Baseline Value,float,Derived,"VS.VSSTRESN where VSBLFL=""Y""",,
+ADVS,DIABP,Diastolic Blood Pressure (mmHg),integer,Derived,"VS.VSSTRESN where VSBLFL=""Y""",,DIABP
+ADVS,HEIGHT,Height (cm),integer,Derived,"VS.VSSTRESN where VSBLFL=""Y""",,HEIGHT
+ADVS,PULSE,Pulse Rate (BEATS/MIN),integer,Derived,"VS.VSSTRESN where VSBLFL=""Y""",,PULSE
+ADVS,SYSBP,Systolic Blood Pressure (mmHg),integer,Derived,"VS.VSSTRESN where VSBLFL=""Y""",,SYSBP
+ADVS,TEMP,Temperature (C),float,Derived,"VS.VSSTRESN where VSBLFL=""Y""",,TEMP
+ADVS,WEIGHT,Weight (kg),float,Derived,"VS.VSSTRESN where VSBLFL=""Y""",,WEIGHT
+ADVS,CHG,Change from Baseline,float,Derived,AVAL-BASE,,
+ADVS,DIABP,Diastolic Blood Pressure (mmHg),integer,Derived,AVAL-BASE,,DIABP
+ADVS,HEIGHT,Height (cm),integer,Derived,AVAL-BASE,,HEIGHT
+ADVS,PULSE,Pulse Rate (BEATS/MIN),integer,Derived,AVAL-BASE,,PULSE
+ADVS,SYSBP,Systolic Blood Pressure (mmHg),integer,Derived,AVAL-BASE,,SYSBP
+ADVS,TEMP,Temperature (C),float,Derived,AVAL-BASE,,TEMP
+ADVS,WEIGHT,Weight (kg),float,Derived,AVAL-BASE,,WEIGHT
+ADVS,PCHG,Percent Change from Baseline,float,Derived,100* (CHG/BASE),,
+ADVS,VISITNUM,Visit Number,float,Derived,VS.VISITNUM,1=SCREENING 1; 1.1=UNSCHEDULED 1.1; 1.2=UNSCHEDULED 1.2; 1.3=UNSCHEDULED 1.3; 2=SCREENING 2; 3=BASELINE; 3.1=UNSCHEDULED 3.1; 3.5=AMBUL ECG PLACEMENT; 4=WEEK 2; 4.1=UNSCHEDULED 4.1; 4.2=UNSCHEDULED 4.2; 5=WEEK 4; 5.1=UNSCHEDULED 5.1; 6=AMBUL ECG REMOVAL; 6.1=UNSCHEDULED 6.1; 7=WEEK 6; 7.1=UNSCHEDULED 7.1; 8=WEEK 8; 8.1=WEEK 10 (T); 8.2=UNSCHEDULED 8.2; 9=WEEK 12; 9.1=WEEK 14 (T); 9.2=UNSCHEDULED 9.2; 9.3=UNSCHEDULED 9.3; 10=WEEK 16; 10.1=WEEK 18 (T); 10.2=UNSCHEDULED 10.2; 11=WEEK 20; 11.1=WEEK 22 (T); 11.2=UNSCHEDULED 11.2; 12=WEEK 24; 12.1=UNSCHEDULED 12.1; 13=WEEK 26; 13.1=UNSCHEDULED 13.1; 101=AE FOLLOW-UP; 201=RETRIEVAL; 501=Rash followup,
+ADVS,VISIT,Visit Name,text,Derived,VS.VISIT,SCREENING 1; UNSCHEDULED 1.1; UNSCHEDULED 1.2; UNSCHEDULED 1.3; SCREENING 2; BASELINE; UNSCHEDULED 3.1; AMBUL ECG PLACEMENT; WEEK 2; UNSCHEDULED 4.1; UNSCHEDULED 4.2; WEEK 4; UNSCHEDULED 5.1; AMBUL ECG REMOVAL; UNSCHEDULED 6.1; WEEK 6; UNSCHEDULED 7.1; WEEK 8; WEEK 10 (T); UNSCHEDULED 8.2; WEEK 12; WEEK 14 (T); UNSCHEDULED 9.2; UNSCHEDULED 9.3; WEEK 16; WEEK 18 (T); UNSCHEDULED 10.2; WEEK 20; WEEK 22 (T); UNSCHEDULED 11.2; WEEK 24; UNSCHEDULED 12.1; WEEK 26; UNSCHEDULED 13.1; AE FOLLOW-UP; RETRIEVAL; Rash followup,
+ADVS,VSSEQ,Sequence Number,integer,Derived,VS.VSSEQ,,
+ADVS,ANL01FL,Analysis Record Flag 01,text,Derived,"ANL01FL=""Y"" if the value is to be included in a per visit analysis. ANL01FL is missing for values from SDTM screening visits, unscheduled visits, and event related visits, e.g. ""AMBUL ECG REMOVAL""",Y =Yes,
+ADVS,ABLFL,Baseline Record Flag,text,Derived,VS.VSBLFL,Y =Yes,
+ADLBC,STUDYID,Study Identifier,text,Derived,ADSL.STUDYID,,
+ADLBC,SUBJID,Subject Identifier for the Study,text,Derived,ADSL.SUBJID,,
+ADLBC,USUBJID,Unique Subject Identifier,text,Derived,ADSL.USUBJID,,
+ADLBC,TRTP,Planned Treatment,text,Derived,ADSL.TRT01P,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADLBC,TRTPN,Planned Treatment (N),integer,Derived,ADSL.TRT01PN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADLBC,TRTA,Actual Treatment,text,Derived,ADSL.TRT01A,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADLBC,TRTAN,Actual Treatment (N),integer,Derived,ADSL.TRT01AN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADLBC,TRTSDT,Date of First Exposure to Treatment,integer,Derived,ADSL.TRTSDT,,
+ADLBC,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,ADSL.TRTEDT,,
+ADLBC,AGE,Age,integer,Derived,ADSL.AGE,,
+ADLBC,AGEGR1,Pooled Age Group 1,text,Derived,ADSL.AGEGR1,<65; 65-80; >80,
+ADLBC,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,ADSL.AGEGR1N,1=<65; 2=65-80; 3=>80,
+ADLBC,RACE,Race,text,Derived,ADSL.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN,
+ADLBC,RACEN,Race (N),integer,Derived,ADSL.RACEN,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN,
+ADLBC,SEX,Sex,text,Derived,ADSL.SEX,F =Female; M =Male; U =Unknown,
+ADLBC,COMP24FL,Completers of Week 24 Population Flag,text,Derived,ADSL.COMP24FL,N=No; Y=Yes,
+ADLBC,DSRAEFL,Discontinued due to AE?,text,Derived,ADSL.DSRAEFL,N=No; Y=Yes,
+ADLBC,SAFFL,Safety Population Flag,text,Derived,ADSL.SAFFL,N=No; Y=Yes,
+ADLBC,AVISIT,Analysis Visit,text,Derived,Analysis Visit,Baseline; Week 2; Week 4; Week 6; Week 8; Week 10; Week 12; Week 14; Week 16; Week 18; Week 20; Week 22; Week 24; Week 26; Weeks 4-24; End of Treatment,
+ADLBC,AVISITN,Analysis Visit (N),integer,Derived,Numeric code for AVISIT,0=Baseline; 2=Week 2; 4=Week 4; 6=Week 6; 8=Week 8; 10=Week 10; 12=Week 12; 14=Week 14; 16=Week 16; 18=Week 18; 20=Week 20; 22=Week 22; 24=Week 24; 26=Week 26; 98=Weeks 4-24; 99=End of Treatment,
+ADLBC,ADY,Analysis Relative Day,integer,Derived,LB.LBDY,,
+ADLBC,ADT,Analysis Date,integer,Derived,LB.LBDTC converted to SAS date,,
+ADLBC,VISIT,Visit Name,text,Derived,LB.VISIT,SCREENING 1; UNSCHEDULED 1.1; UNSCHEDULED 1.2; UNSCHEDULED 1.3; SCREENING 2; BASELINE; UNSCHEDULED 3.1; AMBUL ECG PLACEMENT; WEEK 2; UNSCHEDULED 4.1; UNSCHEDULED 4.2; WEEK 4; UNSCHEDULED 5.1; AMBUL ECG REMOVAL; UNSCHEDULED 6.1; WEEK 6; UNSCHEDULED 7.1; WEEK 8; WEEK 10 (T); UNSCHEDULED 8.2; WEEK 12; WEEK 14 (T); UNSCHEDULED 9.2; UNSCHEDULED 9.3; WEEK 16; WEEK 18 (T); UNSCHEDULED 10.2; WEEK 20; WEEK 22 (T); UNSCHEDULED 11.2; WEEK 24; UNSCHEDULED 12.1; WEEK 26; UNSCHEDULED 13.1; AE FOLLOW-UP; RETRIEVAL; Rash followup,
+ADLBC,VISITNUM,Visit Number,float,Derived,LB.VISITNUM,1=SCREENING 1; 1.1=UNSCHEDULED 1.1; 1.2=UNSCHEDULED 1.2; 1.3=UNSCHEDULED 1.3; 2=SCREENING 2; 3=BASELINE; 3.1=UNSCHEDULED 3.1; 3.5=AMBUL ECG PLACEMENT; 4=WEEK 2; 4.1=UNSCHEDULED 4.1; 4.2=UNSCHEDULED 4.2; 5=WEEK 4; 5.1=UNSCHEDULED 5.1; 6=AMBUL ECG REMOVAL; 6.1=UNSCHEDULED 6.1; 7=WEEK 6; 7.1=UNSCHEDULED 7.1; 8=WEEK 8; 8.1=WEEK 10 (T); 8.2=UNSCHEDULED 8.2; 9=WEEK 12; 9.1=WEEK 14 (T); 9.2=UNSCHEDULED 9.2; 9.3=UNSCHEDULED 9.3; 10=WEEK 16; 10.1=WEEK 18 (T); 10.2=UNSCHEDULED 10.2; 11=WEEK 20; 11.1=WEEK 22 (T); 11.2=UNSCHEDULED 11.2; 12=WEEK 24; 12.1=UNSCHEDULED 12.1; 13=WEEK 26; 13.1=UNSCHEDULED 13.1; 101=AE FOLLOW-UP; 201=RETRIEVAL; 501=Rash followup,
+ADLBC,PARAM,Parameter,text,Derived,"For PARAMN<100: same as LB.LBTEST concatenated with LB.LBSTRESU. For PARAMN>100: LB.LBTEST concatenated with LB.LBSTRESU concatenated with "" change from previous visit, relative to normal range""","Albumin (g/L); Alkaline Phosphatase (U/L); Alanine Aminotransferase (U/L); Aspartate Aminotransferase (U/L); Bilirubin (umol/L); Blood Urea Nitrogen (mmol/L); Calcium (mmol/L); Cholesterol (mmol/L); Creatine Kinase (U/L); Chloride (mmol/L); Creatinine (umol/L); Gamma Glutamyl Transferase (U/L); Glucose (mmol/L); Potassium (mmol/L); Phosphate (mmol/L); Protein (g/L); Sodium (mmol/L); Urate (umol/L); Albumin (g/L) change from previous visit, relative to normal range; Alkaline Phosphatase (U/L) change from previous visit, relative to normal range; Alanine Aminotransferase (U/L) change from previous visit, relative to normal range; Aspartate Aminotransferase (U/L) change from previous visit, relative to normal range; Bilirubin (umol/L) change from previous visit, relative to normal range; Blood Urea Nitrogen (mmol/L) change from previous visit, relative to normal range; Calcium (mmol/L) change from previous visit, relative to normal range; Cholesterol (mmol/L) change from previous visit, relative to normal range; Creatine Kinase (U/L) change from previous visit, relative to normal range; Chloride (mmol/L) change from previous visit, relative to normal range; Creatinine (umol/L) change from previous visit, relative to normal range; Gamma Glutamyl Transferase (U/L) change from previous visit, relative to normal range; Glucose (mmol/L) change from previous visit, relative to normal range; Potassium (mmol/L) change from previous visit, relative to normal range; Phosphate (mmol/L) change from previous visit, relative to normal range; Protein (g/L) change from previous visit, relative to normal range; Sodium (mmol/L) change from previous visit, relative to normal range; Urate (umol/L) change from previous visit, relative to normal range",
+ADLBC,PARAMCD,Parameter Code,text,Derived,"For PARAMN<100: same as LBTESTCD, For PARAMN>100: _ + LBTESTCD","ALB=Albumin (g/L); ALP=Alkaline Phosphatase (U/L); ALT=Alanine Aminotransferase (U/L); AST=Aspartate Aminotransferase (U/L); BILI=Bilirubin (umol/L); BUN=Blood Urea Nitrogen (mmol/L); CA=Calcium (mmol/L); CHOL=Cholesterol (mmol/L); CK=Creatine Kinase (U/L); CL=Chloride (mmol/L); CREAT=Creatinine (umol/L); GGT=Gamma Glutamyl Transferase (U/L); GLUC=Glucose (mmol/L); K=Potassium (mmol/L); PHOS=Phosphate (mmol/L); PROT=Protein (g/L); SODIUM=Sodium (mmol/L); URATE=Urate (umol/L); _ALB=Albumin (g/L) change from previous visit, relative to normal range; _ALP=Alkaline Phosphatase (U/L) change from previous visit, relative to normal range; _ALT=Alanine Aminotransferase (U/L) change from previous visit, relative to normal range; _AST=Aspartate Aminotransferase (U/L) change from previous visit, relative to normal range; _BILI=Bilirubin (umol/L) change from previous visit, relative to normal range; _BUN=Blood Urea Nitrogen (mmol/L) change from previous visit, relative to normal range; _CA=Calcium (mmol/L) change from previous visit, relative to normal range; _CHOL=Cholesterol (mmol/L) change from previous visit, relative to normal range; _CK=Creatine Kinase (U/L) change from previous visit, relative to normal range; _CL=Chloride (mmol/L) change from previous visit, relative to normal range; _CREAT=Creatinine (umol/L) change from previous visit, relative to normal range; _GGT=Gamma Glutamyl Transferase (U/L) change from previous visit, relative to normal range; _GLUC=Glucose (mmol/L) change from previous visit, relative to normal range; _K=Potassium (mmol/L) change from previous visit, relative to normal range; _PHOS=Phosphate (mmol/L) change from previous visit, relative to normal range; _PROT=Protein (g/L) change from previous visit, relative to normal range; _SODIUM=Sodium (mmol/L) change from previous visit, relative to normal range; _URATE=Urate (umol/L) change from previous visit, relative to normal range",
+ADLBC,PARAMN,Parameter (N),integer,Derived,Numeric code for Parameter,"18=Sodium (mmol/L); 19=Potassium (mmol/L); 20=Chloride (mmol/L); 21=Bilirubin (umol/L); 22=Alkaline Phosphatase (U/L); 23=Gamma Glutamyl Transferase (U/L); 24=Alanine Aminotransferase (U/L); 25=Aspartate Aminotransferase (U/L); 26=Blood Urea Nitrogen (mmol/L); 27=Creatinine (umol/L); 28=Urate (umol/L); 29=Phosphate (mmol/L); 30=Calcium (mmol/L); 31=Glucose (mmol/L); 32=Protein (g/L); 33=Albumin (g/L); 34=Cholesterol (mmol/L); 35=Creatine Kinase (U/L); 118=Sodium (mmol/L) change from previous visit, relative to normal range; 119=Potassium (mmol/L) change from previous visit, relative to normal range; 120=Chloride (mmol/L) change from previous visit, relative to normal range; 121=Bilirubin (umol/L) change from previous visit, relative to normal range; 122=Alkaline Phosphatase (U/L) change from previous visit, relative to normal range; 123=Gamma Glutamyl Transferase (U/L) change from previous visit, relative to normal range; 124=Alanine Aminotransferase (U/L) change from previous visit, relative to normal range; 125=Aspartate Aminotransferase (U/L) change from previous visit, relative to normal range; 126=Blood Urea Nitrogen (mmol/L) change from previous visit, relative to normal range; 127=Creatinine (umol/L) change from previous visit, relative to normal range; 128=Urate (umol/L) change from previous visit, relative to normal range; 129=Phosphate (mmol/L) change from previous visit, relative to normal range; 130=Calcium (mmol/L) change from previous visit, relative to normal range; 131=Glucose (mmol/L) change from previous visit, relative to normal range; 132=Protein (g/L) change from previous visit, relative to normal range; 133=Albumin (g/L) change from previous visit, relative to normal range; 134=Cholesterol (mmol/L) change from previous visit, relative to normal range; 135=Creatine Kinase (U/L) change from previous visit, relative to normal range",
+ADLBC,PARCAT1,Parameter Category 1,text,Derived,harcoded to 'CHEM',CHEM=Chemistry; HEM=Hematology; HYLAW=Hy's Law,
+ADLBC,AVAL,Analysis Value,float,Derived,,,
+ADLBC,ALB,Albumin (g/L),integer,Derived,LB.LBSTRESN,,ALB
+ADLBC,ALP,Alkaline Phosphatase (U/L),integer,Derived,LB.LBSTRESN,,ALP
+ADLBC,ALT,Alanine Aminotransferase (U/L),integer,Derived,LB.LBSTRESN,,ALT
+ADLBC,AST,Aspartate Aminotransferase (U/L),integer,Derived,LB.LBSTRESN,,AST
+ADLBC,BILI,Bilirubin (umol/L),float,Derived,LB.LBSTRESN,,BILI
+ADLBC,BUN,Blood Urea Nitrogen (mmol/L),float,Derived,LB.LBSTRESN,,BUN
+ADLBC,CA,Calcium (mmol/L),float,Derived,LB.LBSTRESN,,CA
+ADLBC,CHOL,Cholesterol (mmol/L),float,Derived,LB.LBSTRESN,,CHOL
+ADLBC,CK,Creatine Kinase (U/L),integer,Derived,LB.LBSTRESN,,CK
+ADLBC,CL,Chloride (mmol/L),integer,Derived,LB.LBSTRESN,,CL
+ADLBC,CREAT,Creatinine (umol/L),float,Derived,LB.LBSTRESN,,CREAT
+ADLBC,GGT,Gamma Glutamyl Transferase (U/L),integer,Derived,LB.LBSTRESN,,GGT
+ADLBC,GLUC,Glucose (mmol/L),float,Derived,LB.LBSTRESN,,GLUC
+ADLBC,K,Potassium (mmol/L),float,Derived,LB.LBSTRESN,,K
+ADLBC,PHOS,Phosphate (mmol/L),float,Derived,LB.LBSTRESN,,PHOS
+ADLBC,PROT,Protein (g/L),integer,Derived,LB.LBSTRESN,,PROT
+ADLBC,SODIUM,Sodium (mmol/L),integer,Derived,LB.LBSTRESN,,SODIUM
+ADLBC,URATE,Urate (umol/L),float,Derived,LB.LBSTRESN,,URATE
+ADLBC,_ALB,"Albumin (g/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_ALB
+ADLBC,_ALP,"Alkaline Phosphatase (U/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_ALP
+ADLBC,_ALT,"Alanine Aminotransferase (U/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_ALT
+ADLBC,_AST,"Aspartate Aminotransferase (U/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_AST
+ADLBC,_BILI,"Bilirubin (umol/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_BILI
+ADLBC,_BUN,"Blood Urea Nitrogen (mmol/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_BUN
+ADLBC,_CA,"Calcium (mmol/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_CA
+ADLBC,_CHOL,"Cholesterol (mmol/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_CHOL
+ADLBC,_CK,"Creatine Kinase (U/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_CK
+ADLBC,_CL,"Chloride (mmol/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_CL
+ADLBC,_CREAT,"Creatinine (umol/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_CREAT
+ADLBC,_GGT,"Gamma Glutamyl Transferase (U/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_GGT
+ADLBC,_GLUC,"Glucose (mmol/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_GLUC
+ADLBC,_K,"Potassium (mmol/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_K
+ADLBC,_PHOS,"Phosphate (mmol/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_PHOS
+ADLBC,_PROT,"Protein (g/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_PROT
+ADLBC,_SODIUM,"Sodium (mmol/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_SODIUM
+ADLBC,_URATE,"Urate (umol/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_URATE
+ADLBC,BASE,Baseline Value,float,Derived,,,
+ADLBC,ALB,Albumin (g/L),integer,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,ALB
+ADLBC,ALP,Alkaline Phosphatase (U/L),integer,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,ALP
+ADLBC,ALT,Alanine Aminotransferase (U/L),integer,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,ALT
+ADLBC,AST,Aspartate Aminotransferase (U/L),integer,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,AST
+ADLBC,BILI,Bilirubin (umol/L),float,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,BILI
+ADLBC,BUN,Blood Urea Nitrogen (mmol/L),float,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,BUN
+ADLBC,CA,Calcium (mmol/L),float,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,CA
+ADLBC,CHOL,Cholesterol (mmol/L),float,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,CHOL
+ADLBC,CK,Creatine Kinase (U/L),integer,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,CK
+ADLBC,CL,Chloride (mmol/L),integer,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,CL
+ADLBC,CREAT,Creatinine (umol/L),float,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,CREAT
+ADLBC,GGT,Gamma Glutamyl Transferase (U/L),integer,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,GGT
+ADLBC,GLUC,Glucose (mmol/L),float,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,GLUC
+ADLBC,K,Potassium (mmol/L),float,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,K
+ADLBC,PHOS,Phosphate (mmol/L),float,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,PHOS
+ADLBC,PROT,Protein (g/L),integer,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,PROT
+ADLBC,SODIUM,Sodium (mmol/L),integer,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,SODIUM
+ADLBC,URATE,Urate (umol/L),float,Derived,ADLBC.LBSTRESN when ADLBC.ABLFL=Y,,URATE
+ADLBC,_ALB,"Albumin (g/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ALB
+ADLBC,_ALP,"Alkaline Phosphatase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ALP
+ADLBC,_ALT,"Alanine Aminotransferase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ALT
+ADLBC,_AST,"Aspartate Aminotransferase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_AST
+ADLBC,_BILI,"Bilirubin (umol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_BILI
+ADLBC,_BUN,"Blood Urea Nitrogen (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_BUN
+ADLBC,_CA,"Calcium (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CA
+ADLBC,_CHOL,"Cholesterol (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CHOL
+ADLBC,_CK,"Creatine Kinase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CK
+ADLBC,_CL,"Chloride (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CL
+ADLBC,_CREAT,"Creatinine (umol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CREAT
+ADLBC,_GGT,"Gamma Glutamyl Transferase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_GGT
+ADLBC,_GLUC,"Glucose (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_GLUC
+ADLBC,_K,"Potassium (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_K
+ADLBC,_PHOS,"Phosphate (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_PHOS
+ADLBC,_PROT,"Protein (g/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_PROT
+ADLBC,_SODIUM,"Sodium (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_SODIUM
+ADLBC,_URATE,"Urate (umol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_URATE
+ADLBC,CHG,Change from Baseline,float,Derived,,,
+ADLBC,ALB,Albumin (g/L),integer,Derived,AVAL-BASE,,ALB
+ADLBC,ALP,Alkaline Phosphatase (U/L),integer,Derived,AVAL-BASE,,ALP
+ADLBC,ALT,Alanine Aminotransferase (U/L),integer,Derived,AVAL-BASE,,ALT
+ADLBC,AST,Aspartate Aminotransferase (U/L),integer,Derived,AVAL-BASE,,AST
+ADLBC,BILI,Bilirubin (umol/L),float,Derived,AVAL-BASE,,BILI
+ADLBC,BUN,Blood Urea Nitrogen (mmol/L),float,Derived,AVAL-BASE,,BUN
+ADLBC,CA,Calcium (mmol/L),float,Derived,AVAL-BASE,,CA
+ADLBC,CHOL,Cholesterol (mmol/L),float,Derived,AVAL-BASE,,CHOL
+ADLBC,CK,Creatine Kinase (U/L),integer,Derived,AVAL-BASE,,CK
+ADLBC,CL,Chloride (mmol/L),integer,Derived,AVAL-BASE,,CL
+ADLBC,CREAT,Creatinine (umol/L),float,Derived,AVAL-BASE,,CREAT
+ADLBC,GGT,Gamma Glutamyl Transferase (U/L),integer,Derived,AVAL-BASE,,GGT
+ADLBC,GLUC,Glucose (mmol/L),float,Derived,AVAL-BASE,,GLUC
+ADLBC,K,Potassium (mmol/L),float,Derived,AVAL-BASE,,K
+ADLBC,PHOS,Phosphate (mmol/L),float,Derived,AVAL-BASE,,PHOS
+ADLBC,PROT,Protein (g/L),integer,Derived,AVAL-BASE,,PROT
+ADLBC,SODIUM,Sodium (mmol/L),integer,Derived,AVAL-BASE,,SODIUM
+ADLBC,URATE,Urate (umol/L),float,Derived,AVAL-BASE,,URATE
+ADLBC,_ALB,"Albumin (g/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ALB
+ADLBC,_ALP,"Alkaline Phosphatase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ALP
+ADLBC,_ALT,"Alanine Aminotransferase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ALT
+ADLBC,_AST,"Aspartate Aminotransferase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_AST
+ADLBC,_BILI,"Bilirubin (umol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_BILI
+ADLBC,_BUN,"Blood Urea Nitrogen (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_BUN
+ADLBC,_CA,"Calcium (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CA
+ADLBC,_CHOL,"Cholesterol (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CHOL
+ADLBC,_CK,"Creatine Kinase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CK
+ADLBC,_CL,"Chloride (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CL
+ADLBC,_CREAT,"Creatinine (umol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CREAT
+ADLBC,_GGT,"Gamma Glutamyl Transferase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_GGT
+ADLBC,_GLUC,"Glucose (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_GLUC
+ADLBC,_K,"Potassium (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_K
+ADLBC,_PHOS,"Phosphate (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_PHOS
+ADLBC,_PROT,"Protein (g/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_PROT
+ADLBC,_SODIUM,"Sodium (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_SODIUM
+ADLBC,_URATE,"Urate (umol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_URATE
+ADLBC,A1LO,Analysis Range 1 Lower Limit,float,Derived,LB.LBSTNRLO,,
+ADLBC,ALB,Albumin (g/L),integer,Derived,LB.LBSTNRLO,,ALB
+ADLBC,ALP,Alkaline Phosphatase (U/L),integer,Derived,LB.LBSTNRLO,,ALP
+ADLBC,ALT,Alanine Aminotransferase (U/L),integer,Derived,LB.LBSTNRLO,,ALT
+ADLBC,AST,Aspartate Aminotransferase (U/L),integer,Derived,LB.LBSTNRLO,,AST
+ADLBC,BILI,Bilirubin (umol/L),float,Derived,LB.LBSTNRLO,,BILI
+ADLBC,BUN,Blood Urea Nitrogen (mmol/L),float,Derived,LB.LBSTNRLO,,BUN
+ADLBC,CA,Calcium (mmol/L),float,Derived,LB.LBSTNRLO,,CA
+ADLBC,CHOL,Cholesterol (mmol/L),float,Derived,LB.LBSTNRLO,,CHOL
+ADLBC,CK,Creatine Kinase (U/L),integer,Derived,LB.LBSTNRLO,,CK
+ADLBC,CL,Chloride (mmol/L),integer,Derived,LB.LBSTNRLO,,CL
+ADLBC,CREAT,Creatinine (umol/L),float,Derived,LB.LBSTNRLO,,CREAT
+ADLBC,GGT,Gamma Glutamyl Transferase (U/L),integer,Derived,LB.LBSTNRLO,,GGT
+ADLBC,GLUC,Glucose (mmol/L),float,Derived,LB.LBSTNRLO,,GLUC
+ADLBC,K,Potassium (mmol/L),float,Derived,LB.LBSTNRLO,,K
+ADLBC,PHOS,Phosphate (mmol/L),float,Derived,LB.LBSTNRLO,,PHOS
+ADLBC,PROT,Protein (g/L),integer,Derived,LB.LBSTNRLO,,PROT
+ADLBC,SODIUM,Sodium (mmol/L),integer,Derived,LB.LBSTNRLO,,SODIUM
+ADLBC,URATE,Urate (umol/L),float,Derived,LB.LBSTNRLO,,URATE
+ADLBC,_ALB,"Albumin (g/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ALB
+ADLBC,_ALP,"Alkaline Phosphatase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ALP
+ADLBC,_ALT,"Alanine Aminotransferase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ALT
+ADLBC,_AST,"Aspartate Aminotransferase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_AST
+ADLBC,_BILI,"Bilirubin (umol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_BILI
+ADLBC,_BUN,"Blood Urea Nitrogen (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_BUN
+ADLBC,_CA,"Calcium (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CA
+ADLBC,_CHOL,"Cholesterol (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CHOL
+ADLBC,_CK,"Creatine Kinase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CK
+ADLBC,_CL,"Chloride (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CL
+ADLBC,_CREAT,"Creatinine (umol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CREAT
+ADLBC,_GGT,"Gamma Glutamyl Transferase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_GGT
+ADLBC,_GLUC,"Glucose (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_GLUC
+ADLBC,_K,"Potassium (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_K
+ADLBC,_PHOS,"Phosphate (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_PHOS
+ADLBC,_PROT,"Protein (g/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_PROT
+ADLBC,_SODIUM,"Sodium (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_SODIUM
+ADLBC,_URATE,"Urate (umol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_URATE
+ADLBC,A1HI,Analysis Range 1 Upper Limit,float,Derived,LB.LBSTNRHI,,
+ADLBC,ALB,Albumin (g/L),integer,Derived,LB.LBSTNRHI,,ALB
+ADLBC,ALP,Alkaline Phosphatase (U/L),integer,Derived,LB.LBSTNRHI,,ALP
+ADLBC,ALT,Alanine Aminotransferase (U/L),integer,Derived,LB.LBSTNRHI,,ALT
+ADLBC,AST,Aspartate Aminotransferase (U/L),integer,Derived,LB.LBSTNRHI,,AST
+ADLBC,BILI,Bilirubin (umol/L),float,Derived,LB.LBSTNRHI,,BILI
+ADLBC,BUN,Blood Urea Nitrogen (mmol/L),float,Derived,LB.LBSTNRHI,,BUN
+ADLBC,CA,Calcium (mmol/L),float,Derived,LB.LBSTNRHI,,CA
+ADLBC,CHOL,Cholesterol (mmol/L),float,Derived,LB.LBSTNRHI,,CHOL
+ADLBC,CK,Creatine Kinase (U/L),integer,Derived,LB.LBSTNRHI,,CK
+ADLBC,CL,Chloride (mmol/L),integer,Derived,LB.LBSTNRHI,,CL
+ADLBC,CREAT,Creatinine (umol/L),float,Derived,LB.LBSTNRHI,,CREAT
+ADLBC,GGT,Gamma Glutamyl Transferase (U/L),integer,Derived,LB.LBSTNRHI,,GGT
+ADLBC,GLUC,Glucose (mmol/L),float,Derived,LB.LBSTNRHI,,GLUC
+ADLBC,K,Potassium (mmol/L),float,Derived,LB.LBSTNRHI,,K
+ADLBC,PHOS,Phosphate (mmol/L),float,Derived,LB.LBSTNRHI,,PHOS
+ADLBC,PROT,Protein (g/L),integer,Derived,LB.LBSTNRHI,,PROT
+ADLBC,SODIUM,Sodium (mmol/L),integer,Derived,LB.LBSTNRHI,,SODIUM
+ADLBC,URATE,Urate (umol/L),float,Derived,LB.LBSTNRHI,,URATE
+ADLBC,_ALB,"Albumin (g/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ALB
+ADLBC,_ALP,"Alkaline Phosphatase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ALP
+ADLBC,_ALT,"Alanine Aminotransferase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ALT
+ADLBC,_AST,"Aspartate Aminotransferase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_AST
+ADLBC,_BILI,"Bilirubin (umol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_BILI
+ADLBC,_BUN,"Blood Urea Nitrogen (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_BUN
+ADLBC,_CA,"Calcium (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CA
+ADLBC,_CHOL,"Cholesterol (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CHOL
+ADLBC,_CK,"Creatine Kinase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CK
+ADLBC,_CL,"Chloride (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CL
+ADLBC,_CREAT,"Creatinine (umol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_CREAT
+ADLBC,_GGT,"Gamma Glutamyl Transferase (U/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_GGT
+ADLBC,_GLUC,"Glucose (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_GLUC
+ADLBC,_K,"Potassium (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_K
+ADLBC,_PHOS,"Phosphate (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_PHOS
+ADLBC,_PROT,"Protein (g/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_PROT
+ADLBC,_SODIUM,"Sodium (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_SODIUM
+ADLBC,_URATE,"Urate (umol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_URATE
+ADLBC,R2A1LO,Ratio to Analysis Range 1 Lower Limit,float,Derived,AVAL / A1HI,,
+ADLBC,R2A1HI,Ratio to Analysis Range 1 Upper Limit,float,Derived,AVAL / A1LO,,
+ADLBC,BR2A1LO,Base Ratio to Analysis Range 1 Lower Lim,float,Derived,AVAL / A1HI at baseline,,
+ADLBC,BR2A1HI,Base Ratio to Analysis Range 1 Upper Lim,float,Derived,AVAL / A1LO at baseline,,
+ADLBC,ANL01FL,Analysis Record Flag 1,text,Derived,,Y =Yes,
+ADLBC,ALB,Albumin (g/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,ALB
+ADLBC,ALP,Alkaline Phosphatase (U/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,ALP
+ADLBC,ALT,Alanine Aminotransferase (U/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,ALT
+ADLBC,AST,Aspartate Aminotransferase (U/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,AST
+ADLBC,BILI,Bilirubin (umol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,BILI
+ADLBC,BUN,Blood Urea Nitrogen (mmol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,BUN
+ADLBC,CA,Calcium (mmol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,CA
+ADLBC,CHOL,Cholesterol (mmol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,CHOL
+ADLBC,CK,Creatine Kinase (U/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,CK
+ADLBC,CL,Chloride (mmol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,CL
+ADLBC,CREAT,Creatinine (umol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,CREAT
+ADLBC,GGT,Gamma Glutamyl Transferase (U/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,GGT
+ADLBC,GLUC,Glucose (mmol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,GLUC
+ADLBC,K,Potassium (mmol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,K
+ADLBC,PHOS,Phosphate (mmol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,PHOS
+ADLBC,PROT,Protein (g/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,PROT
+ADLBC,SODIUM,Sodium (mmol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,SODIUM
+ADLBC,URATE,Urate (umol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged).",Y =Yes,URATE
+ADLBC,_ALB,"Albumin (g/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_ALB
+ADLBC,_ALP,"Alkaline Phosphatase (U/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_ALP
+ADLBC,_ALT,"Alanine Aminotransferase (U/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_ALT
+ADLBC,_AST,"Aspartate Aminotransferase (U/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_AST
+ADLBC,_BILI,"Bilirubin (umol/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_BILI
+ADLBC,_BUN,"Blood Urea Nitrogen (mmol/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_BUN
+ADLBC,_CA,"Calcium (mmol/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_CA
+ADLBC,_CHOL,"Cholesterol (mmol/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_CHOL
+ADLBC,_CK,"Creatine Kinase (U/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_CK
+ADLBC,_CL,"Chloride (mmol/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_CL
+ADLBC,_CREAT,"Creatinine (umol/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_CREAT
+ADLBC,_GGT,"Gamma Glutamyl Transferase (U/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_GGT
+ADLBC,_GLUC,"Glucose (mmol/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_GLUC
+ADLBC,_K,"Potassium (mmol/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_K
+ADLBC,_PHOS,"Phosphate (mmol/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_PHOS
+ADLBC,_PROT,"Protein (g/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_PROT
+ADLBC,_SODIUM,"Sodium (mmol/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_SODIUM
+ADLBC,_URATE,"Urate (umol/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged.",Y =Yes,_URATE
+ADLBC,ALBTRVAL,Amount Threshold Range,float,Derived,Maximum of [LBSTRESN-(1.5*ULN)] and [(.5*LLN) - LBSTRESN],,
+ADLBC,ANRIND,Analysis Reference Range Indicator,text,Derived,,L=Low; N=Normal; H=High,
+ADLBC,ALB,Albumin (g/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,ALB
+ADLBC,ALP,Alkaline Phosphatase (U/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,ALP
+ADLBC,ALT,Alanine Aminotransferase (U/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,ALT
+ADLBC,AST,Aspartate Aminotransferase (U/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,AST
+ADLBC,BILI,Bilirubin (umol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,BILI
+ADLBC,BUN,Blood Urea Nitrogen (mmol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,BUN
+ADLBC,CA,Calcium (mmol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,CA
+ADLBC,CHOL,Cholesterol (mmol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,CHOL
+ADLBC,CK,Creatine Kinase (U/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,CK
+ADLBC,CL,Chloride (mmol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,CL
+ADLBC,CREAT,Creatinine (umol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,CREAT
+ADLBC,GGT,Gamma Glutamyl Transferase (U/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,GGT
+ADLBC,GLUC,Glucose (mmol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,GLUC
+ADLBC,K,Potassium (mmol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,K
+ADLBC,PHOS,Phosphate (mmol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,PHOS
+ADLBC,PROT,Protein (g/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,PROT
+ADLBC,SODIUM,Sodium (mmol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,SODIUM
+ADLBC,URATE,Urate (umol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,URATE
+ADLBC,_ALB,"Albumin (g/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_ALB
+ADLBC,_ALP,"Alkaline Phosphatase (U/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_ALP
+ADLBC,_ALT,"Alanine Aminotransferase (U/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_ALT
+ADLBC,_AST,"Aspartate Aminotransferase (U/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_AST
+ADLBC,_BILI,"Bilirubin (umol/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_BILI
+ADLBC,_BUN,"Blood Urea Nitrogen (mmol/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_BUN
+ADLBC,_CA,"Calcium (mmol/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_CA
+ADLBC,_CHOL,"Cholesterol (mmol/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_CHOL
+ADLBC,_CK,"Creatine Kinase (U/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_CK
+ADLBC,_CL,"Chloride (mmol/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_CL
+ADLBC,_CREAT,"Creatinine (umol/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_CREAT
+ADLBC,_GGT,"Gamma Glutamyl Transferase (U/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_GGT
+ADLBC,_GLUC,"Glucose (mmol/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_GLUC
+ADLBC,_K,"Potassium (mmol/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_K
+ADLBC,_PHOS,"Phosphate (mmol/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_PHOS
+ADLBC,_PROT,"Protein (g/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_PROT
+ADLBC,_SODIUM,"Sodium (mmol/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_SODIUM
+ADLBC,_URATE,"Urate (umol/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,L=Low; N=Normal; H=High,_URATE
+ADLBC,BNRIND,Baseline Reference Range Indicator,text,Derived,,L=Low; N=Normal; H=High,
+ADLBC,ALB,Albumin (g/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,ALB
+ADLBC,ALP,Alkaline Phosphatase (U/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,ALP
+ADLBC,ALT,Alanine Aminotransferase (U/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,ALT
+ADLBC,AST,Aspartate Aminotransferase (U/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,AST
+ADLBC,BILI,Bilirubin (umol/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,BILI
+ADLBC,BUN,Blood Urea Nitrogen (mmol/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,BUN
+ADLBC,CA,Calcium (mmol/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,CA
+ADLBC,CHOL,Cholesterol (mmol/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,CHOL
+ADLBC,CK,Creatine Kinase (U/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,CK
+ADLBC,CL,Chloride (mmol/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,CL
+ADLBC,CREAT,Creatinine (umol/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,CREAT
+ADLBC,GGT,Gamma Glutamyl Transferase (U/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,GGT
+ADLBC,GLUC,Glucose (mmol/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,GLUC
+ADLBC,K,Potassium (mmol/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,K
+ADLBC,PHOS,Phosphate (mmol/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,PHOS
+ADLBC,PROT,Protein (g/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,PROT
+ADLBC,SODIUM,Sodium (mmol/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,SODIUM
+ADLBC,URATE,Urate (umol/L),text,Derived,ADLBC.ANRIND when ADLBC.ABLFL=Y,L=Low; N=Normal; H=High,URATE
+ADLBC,_ALB,"Albumin (g/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_ALB
+ADLBC,_ALP,"Alkaline Phosphatase (U/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_ALP
+ADLBC,_ALT,"Alanine Aminotransferase (U/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_ALT
+ADLBC,_AST,"Aspartate Aminotransferase (U/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_AST
+ADLBC,_BILI,"Bilirubin (umol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_BILI
+ADLBC,_BUN,"Blood Urea Nitrogen (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_BUN
+ADLBC,_CA,"Calcium (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_CA
+ADLBC,_CHOL,"Cholesterol (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_CHOL
+ADLBC,_CK,"Creatine Kinase (U/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_CK
+ADLBC,_CL,"Chloride (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_CL
+ADLBC,_CREAT,"Creatinine (umol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_CREAT
+ADLBC,_GGT,"Gamma Glutamyl Transferase (U/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_GGT
+ADLBC,_GLUC,"Glucose (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_GLUC
+ADLBC,_K,"Potassium (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_K
+ADLBC,_PHOS,"Phosphate (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_PHOS
+ADLBC,_PROT,"Protein (g/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_PROT
+ADLBC,_SODIUM,"Sodium (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_SODIUM
+ADLBC,_URATE,"Urate (umol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_URATE
+ADLBC,ABLFL,Baseline Record Flag,text,Derived,,Y =Yes,
+ADLBC,ALB,Albumin (g/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,ALB
+ADLBC,ALP,Alkaline Phosphatase (U/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,ALP
+ADLBC,ALT,Alanine Aminotransferase (U/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,ALT
+ADLBC,AST,Aspartate Aminotransferase (U/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,AST
+ADLBC,BILI,Bilirubin (umol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,BILI
+ADLBC,BUN,Blood Urea Nitrogen (mmol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,BUN
+ADLBC,CA,Calcium (mmol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,CA
+ADLBC,CHOL,Cholesterol (mmol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,CHOL
+ADLBC,CK,Creatine Kinase (U/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,CK
+ADLBC,CL,Chloride (mmol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,CL
+ADLBC,CREAT,Creatinine (umol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,CREAT
+ADLBC,GGT,Gamma Glutamyl Transferase (U/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,GGT
+ADLBC,GLUC,Glucose (mmol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,GLUC
+ADLBC,K,Potassium (mmol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,K
+ADLBC,PHOS,Phosphate (mmol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,PHOS
+ADLBC,PROT,Protein (g/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,PROT
+ADLBC,SODIUM,Sodium (mmol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,SODIUM
+ADLBC,URATE,Urate (umol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,URATE
+ADLBC,_ALB,"Albumin (g/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_ALB
+ADLBC,_ALP,"Alkaline Phosphatase (U/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_ALP
+ADLBC,_ALT,"Alanine Aminotransferase (U/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_ALT
+ADLBC,_AST,"Aspartate Aminotransferase (U/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_AST
+ADLBC,_BILI,"Bilirubin (umol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_BILI
+ADLBC,_BUN,"Blood Urea Nitrogen (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_BUN
+ADLBC,_CA,"Calcium (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_CA
+ADLBC,_CHOL,"Cholesterol (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_CHOL
+ADLBC,_CK,"Creatine Kinase (U/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_CK
+ADLBC,_CL,"Chloride (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_CL
+ADLBC,_CREAT,"Creatinine (umol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_CREAT
+ADLBC,_GGT,"Gamma Glutamyl Transferase (U/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_GGT
+ADLBC,_GLUC,"Glucose (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_GLUC
+ADLBC,_K,"Potassium (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_K
+ADLBC,_PHOS,"Phosphate (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_PHOS
+ADLBC,_PROT,"Protein (g/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_PROT
+ADLBC,_SODIUM,"Sodium (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_SODIUM
+ADLBC,_URATE,"Urate (umol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_URATE
+ADLBC,AENTMTFL,Last value in treatment visit,text,Derived,"Last observed value for this lab parameter during treatment phase: 'Y' if VISITNUM=12, if subject discontinues prior to VISIT 12, then this variable is set to 'Y' if this is the last assessment of this analyte for the subject",Y =Yes,
+ADLBC,LBSEQ,Sequence Number,integer,Derived,LB.LBSEQ,,
+ADLBC,LBNRIND,Reference Range Indicator,text,Derived,LB.LBNRIND,LOW; NORMAL; HIGH,
+ADLBC,LBSTRESN,Numeric Result/Finding in Standard Units,float,Derived,LB.LBSTRESN,,
+ADLBH,STUDYID,Study Identifier,text,Derived,ADSL.STUDYID,,
+ADLBH,SUBJID,Subject Identifier for the Study,text,Derived,ADSL.SUBJID,,
+ADLBH,USUBJID,Unique Subject Identifier,text,Derived,ADSL.USUBJID,,
+ADLBH,TRTP,Planned Treatment,text,Derived,ADSL.TRT01P,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADLBH,TRTPN,Planned Treatment (N),integer,Derived,ADSL.TRT01PN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADLBH,TRTA,Actual Treatment,text,Derived,ADSL.TRT01A,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADLBH,TRTAN,Actual Treatment (N),integer,Derived,ADSL.TRT01AN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADLBH,TRTSDT,Date of First Exposure to Treatment,integer,Derived,ADSL.TRTSDT,,
+ADLBH,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,ADSL.TRTEDT,,
+ADLBH,AGE,Age,integer,Derived,ADSL.AGE,,
+ADLBH,AGEGR1,Pooled Age Group 1,text,Derived,ADSL.AGEGR1,<65; 65-80; >80,
+ADLBH,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,ADSL.AGEGR1N,1=<65; 2=65-80; 3=>80,
+ADLBH,RACE,Race,text,Derived,ADSL.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN,
+ADLBH,RACEN,Race (N),integer,Derived,ADSL.RACEN,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN,
+ADLBH,SEX,Sex,text,Derived,ADSL.SEX,F =Female; M =Male; U =Unknown,
+ADLBH,COMP24FL,Completers of Week 24 Population Flag,text,Derived,ADSL.COMP24FL,N=No; Y=Yes,
+ADLBH,DSRAEFL,Discontinued due to AE?,text,Derived,ADSL.DSRAEFL,N=No; Y=Yes,
+ADLBH,SAFFL,Safety Population Flag,text,Derived,ADSL.SAFFL,N=No; Y=Yes,
+ADLBH,AVISIT,Analysis Visit,text,Derived,Analysis Visit,Baseline; Week 2; Week 4; Week 6; Week 8; Week 10; Week 12; Week 14; Week 16; Week 18; Week 20; Week 22; Week 24; Week 26; Weeks 4-24; End of Treatment,
+ADLBH,AVISITN,Analysis Visit (N),integer,Derived,Numeric code for AVISIT,0=Baseline; 2=Week 2; 4=Week 4; 6=Week 6; 8=Week 8; 10=Week 10; 12=Week 12; 14=Week 14; 16=Week 16; 18=Week 18; 20=Week 20; 22=Week 22; 24=Week 24; 26=Week 26; 98=Weeks 4-24; 99=End of Treatment,
+ADLBH,ADY,Analysis Relative Day,integer,Derived,LB.LBDY,,
+ADLBH,ADT,Analysis Date,integer,Derived,LB.LBDTC converted to SAS date,,
+ADLBH,VISIT,Visit Name,text,Derived,LB.VISIT,SCREENING 1; UNSCHEDULED 1.1; UNSCHEDULED 1.2; UNSCHEDULED 1.3; SCREENING 2; BASELINE; UNSCHEDULED 3.1; AMBUL ECG PLACEMENT; WEEK 2; UNSCHEDULED 4.1; UNSCHEDULED 4.2; WEEK 4; UNSCHEDULED 5.1; AMBUL ECG REMOVAL; UNSCHEDULED 6.1; WEEK 6; UNSCHEDULED 7.1; WEEK 8; WEEK 10 (T); UNSCHEDULED 8.2; WEEK 12; WEEK 14 (T); UNSCHEDULED 9.2; UNSCHEDULED 9.3; WEEK 16; WEEK 18 (T); UNSCHEDULED 10.2; WEEK 20; WEEK 22 (T); UNSCHEDULED 11.2; WEEK 24; UNSCHEDULED 12.1; WEEK 26; UNSCHEDULED 13.1; AE FOLLOW-UP; RETRIEVAL; Rash followup,
+ADLBH,VISITNUM,Visit Number,float,Derived,LB.VISITNUM,1=SCREENING 1; 1.1=UNSCHEDULED 1.1; 1.2=UNSCHEDULED 1.2; 1.3=UNSCHEDULED 1.3; 2=SCREENING 2; 3=BASELINE; 3.1=UNSCHEDULED 3.1; 3.5=AMBUL ECG PLACEMENT; 4=WEEK 2; 4.1=UNSCHEDULED 4.1; 4.2=UNSCHEDULED 4.2; 5=WEEK 4; 5.1=UNSCHEDULED 5.1; 6=AMBUL ECG REMOVAL; 6.1=UNSCHEDULED 6.1; 7=WEEK 6; 7.1=UNSCHEDULED 7.1; 8=WEEK 8; 8.1=WEEK 10 (T); 8.2=UNSCHEDULED 8.2; 9=WEEK 12; 9.1=WEEK 14 (T); 9.2=UNSCHEDULED 9.2; 9.3=UNSCHEDULED 9.3; 10=WEEK 16; 10.1=WEEK 18 (T); 10.2=UNSCHEDULED 10.2; 11=WEEK 20; 11.1=WEEK 22 (T); 11.2=UNSCHEDULED 11.2; 12=WEEK 24; 12.1=UNSCHEDULED 12.1; 13=WEEK 26; 13.1=UNSCHEDULED 13.1; 101=AE FOLLOW-UP; 201=RETRIEVAL; 501=Rash followup,
+ADLBH,PARAM,Parameter,text,Derived,"For PARAMN<100: same as LBTEST concatenated with LBSTRESU For PARAMN>100: LBTEST concatenated with LB.LBSTRESU concatenated with ""change from previous visit, relative to normal range""","Anisocytes; Basophils (GI/L); Eosinophils (GI/L); Hematocrit; Hemoglobin (mmol/L); Lymphocytes (GI/L); Macrocytes; Ery. Mean Corpuscular Hemoglobin (fmol(Fe)); Ery. Mean Corpuscular HGB Concentration (mmol/L); Ery. Mean Corpuscular Volume (fL); Microcytes; Monocytes (GI/L); Platelet (GI/L); Poikilocytes; Polychromasia; Erythrocytes (TI/L); Leukocytes (GI/L); Anisocytes change from previous visit, relative to normal range; Basophils (GI/L) change from previous visit, relative to normal range; Eosinophils (GI/L) change from previous visit, relative to normal range; Hematocrit change from previous visit, relative to normal range; Hemoglobin (mmol/L) change from previous visit, relative to normal range; Lymphocytes (GI/L) change from previous visit, relative to normal range; Macrocytes change from previous visit, relative to normal range; Ery. Mean Corpuscular Hemoglobin (fmol(Fe)) change from previous visit, relative to normal range; Ery. Mean Corpuscular HGB Concentration (mmol/L) change from previous visit, relative to normal rang; Ery. Mean Corpuscular Volume (fL) change from previous visit, relative to normal range; Microcytes change from previous visit, relative to normal range; Monocytes (GI/L) change from previous visit, relative to normal range; Platelet (GI/L) change from previous visit, relative to normal range; Poikilocytes change from previous visit, relative to normal range; Polychromasia change from previous visit, relative to normal range; Erythrocytes (TI/L) change from previous visit, relative to normal range; Leukocytes (GI/L) change from previous visit, relative to normal range",
+ADLBH,PARAMCD,Parameter Code,text,Derived,For PARAMN<100: same as LBTESTCD For PARAMN>100: _ + LBTESTCD,"ANISO=Anisocytes; BASO=Basophils (GI/L); EOS=Eosinophils (GI/L); HCT=Hematocrit; HGB=Hemoglobin (mmol/L); LYM=Lymphocytes (GI/L); MACROCY=Macrocytes; MCH=Ery. Mean Corpuscular Hemoglobin (fmol(Fe)); MCHC=Ery. Mean Corpuscular HGB Concentration (mmol/L); MCV=Ery. Mean Corpuscular Volume (fL); MICROCY=Microcytes; MONO=Monocytes (GI/L); PLAT=Platelet (GI/L); POIKILO=Poikilocytes; POLYCHR=Polychromasia; RBC=Erythrocytes (TI/L); WBC=Leukocytes (GI/L); _ANISO=Anisocytes change from previous visit, relative to normal range; _BASO=Basophils (GI/L) change from previous visit, relative to normal range; _EOS=Eosinophils (GI/L) change from previous visit, relative to normal range; _HCT=Hematocrit change from previous visit, relative to normal range; _HGB=Hemoglobin (mmol/L) change from previous visit, relative to normal range; _LYM=Lymphocytes (GI/L) change from previous visit, relative to normal range; _MACROCY=Macrocytes change from previous visit, relative to normal range; _MCH=Ery. Mean Corpuscular Hemoglobin (fmol(Fe)) change from previous visit, relative to normal range; _MCHC=Ery. Mean Corpuscular HGB Concentration (mmol/L) change from previous visit, relative to normal rang; _MCV=Ery. Mean Corpuscular Volume (fL) change from previous visit, relative to normal range; _MICROCY=Microcytes change from previous visit, relative to normal range; _MONO=Monocytes (GI/L) change from previous visit, relative to normal range; _PLAT=Platelet (GI/L) change from previous visit, relative to normal range; _POIKILO=Poikilocytes change from previous visit, relative to normal range; _POLYCHR=Polychromasia change from previous visit, relative to normal range; _RBC=Erythrocytes (TI/L) change from previous visit, relative to normal range; _WBC=Leukocytes (GI/L) change from previous visit, relative to normal range",
+ADLBH,PARAMN,Parameter (N),integer,Derived,Numeric code for Parameter,"1=Hemoglobin (mmol/L); 2=Hematocrit; 3=Ery. Mean Corpuscular Volume (fL); 4=Ery. Mean Corpuscular Hemoglobin (fmol(Fe)); 5=Ery. Mean Corpuscular HGB Concentration (mmol/L); 6=Leukocytes (GI/L); 7=Lymphocytes (GI/L); 8=Monocytes (GI/L); 9=Eosinophils (GI/L); 10=Basophils (GI/L); 11=Platelet (GI/L); 12=Erythrocytes (TI/L); 13=Anisocytes; 14=Macrocytes; 15=Microcytes; 16=Poikilocytes; 17=Polychromasia; 101=Hemoglobin (mmol/L) change from previous visit, relative to normal range; 102=Hematocrit change from previous visit, relative to normal range; 103=Ery. Mean Corpuscular Volume (fL) change from previous visit, relative to normal range; 104=Ery. Mean Corpuscular Hemoglobin (fmol(Fe)) change from previous visit, relative to normal range; 105=Ery. Mean Corpuscular HGB Concentration (mmol/L) change from previous visit, relative to normal rang; 106=Leukocytes (GI/L) change from previous visit, relative to normal range; 107=Lymphocytes (GI/L) change from previous visit, relative to normal range; 108=Monocytes (GI/L) change from previous visit, relative to normal range; 109=Eosinophils (GI/L) change from previous visit, relative to normal range; 110=Basophils (GI/L) change from previous visit, relative to normal range; 111=Platelet (GI/L) change from previous visit, relative to normal range; 112=Erythrocytes (TI/L) change from previous visit, relative to normal range; 113=Anisocytes change from previous visit, relative to normal range; 114=Macrocytes change from previous visit, relative to normal range; 115=Microcytes change from previous visit, relative to normal range; 116=Poikilocytes change from previous visit, relative to normal range; 117=Polychromasia change from previous visit, relative to normal range",
+ADLBH,PARCAT1,Parameter Category 1,text,Derived,harcoded to 'HEM',CHEM=Chemistry; HEM=Hematology; HYLAW=Hy's Law,
+ADLBH,AVAL,Analysis Value,float,Derived,,,
+ADLBH,ANISO,Anisocytes,integer,Derived,LB.LBSTRESN,,ANISO
+ADLBH,BASO,Basophils (GI/L),float,Derived,LB.LBSTRESN,,BASO
+ADLBH,EOS,Eosinophils (GI/L),float,Derived,LB.LBSTRESN,,EOS
+ADLBH,MCHC,Ery. Mean Corpuscular HGB Concentration (mmol/L),float,Derived,LB.LBSTRESN,,MCHC
+ADLBH,MCH,Ery. Mean Corpuscular Hemoglobin (fmol(Fe)),float,Derived,LB.LBSTRESN,,MCH
+ADLBH,MCV,Ery. Mean Corpuscular Volume (fL),integer,Derived,LB.LBSTRESN,,MCV
+ADLBH,RBC,Erythrocytes (TI/L),float,Derived,LB.LBSTRESN,,RBC
+ADLBH,HCT,Hematocrit,float,Derived,LB.LBSTRESN,,HCT
+ADLBH,HGB,Hemoglobin (mmol/L),float,Derived,LB.LBSTRESN,,HGB
+ADLBH,WBC,Leukocytes (GI/L),float,Derived,LB.LBSTRESN,,WBC
+ADLBH,LYM,Lymphocytes (GI/L),float,Derived,LB.LBSTRESN,,LYM
+ADLBH,MACROCY,Macrocytes,integer,Derived,LB.LBSTRESN,,MACROCY
+ADLBH,MICROCY,Microcytes,integer,Derived,LB.LBSTRESN,,MICROCY
+ADLBH,MONO,Monocytes (GI/L),float,Derived,LB.LBSTRESN,,MONO
+ADLBH,PLAT,Platelet (GI/L),integer,Derived,LB.LBSTRESN,,PLAT
+ADLBH,POIKILO,Poikilocytes,integer,Derived,LB.LBSTRESN,,POIKILO
+ADLBH,POLYCHR,Polychromasia,integer,Derived,LB.LBSTRESN,,POLYCHR
+ADLBH,_ANISO,"Anisocytes change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_ANISO
+ADLBH,_BASO,"Basophils (GI/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_BASO
+ADLBH,_EOS,"Eosinophils (GI/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_EOS
+ADLBH,_MCHC,"Ery. Mean Corpuscular HGB Concentration (mmol/L) change from previous visit, relative to normal rang",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_MCHC
+ADLBH,_MCH,"Ery. Mean Corpuscular Hemoglobin (fmol(Fe)) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_MCH
+ADLBH,_MCV,"Ery. Mean Corpuscular Volume (fL) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_MCV
+ADLBH,_RBC,"Erythrocytes (TI/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_RBC
+ADLBH,_HCT,"Hematocrit change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_HCT
+ADLBH,_HGB,"Hemoglobin (mmol/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_HGB
+ADLBH,_WBC,"Leukocytes (GI/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_WBC
+ADLBH,_LYM,"Lymphocytes (GI/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_LYM
+ADLBH,_MACROCY,"Macrocytes change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_MACROCY
+ADLBH,_MICROCY,"Microcytes change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_MICROCY
+ADLBH,_MONO,"Monocytes (GI/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_MONO
+ADLBH,_PLAT,"Platelet (GI/L) change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_PLAT
+ADLBH,_POIKILO,"Poikilocytes change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_POIKILO
+ADLBH,_POLYCHR,"Polychromasia change from previous visit, relative to normal range",float,Derived,(LBSTRESN - previous LBSTRESN)/(.5*(LBSTNRHI-LBSTNRLO)); null if LBBLFL=Y,,_POLYCHR
+ADLBH,BASE,Baseline Value,float,Derived,,,
+ADLBH,ANISO,Anisocytes,integer,Derived,LBSTRESN when ADLBC.ABLFL=Y,,ANISO
+ADLBH,BASO,Basophils (GI/L),float,Derived,LBSTRESN when ADLBC.ABLFL=Y,,BASO
+ADLBH,EOS,Eosinophils (GI/L),float,Derived,LBSTRESN when ADLBC.ABLFL=Y,,EOS
+ADLBH,MCHC,Ery. Mean Corpuscular HGB Concentration (mmol/L),float,Derived,LBSTRESN when ADLBC.ABLFL=Y,,MCHC
+ADLBH,MCH,Ery. Mean Corpuscular Hemoglobin (fmol(Fe)),float,Derived,LBSTRESN when ADLBC.ABLFL=Y,,MCH
+ADLBH,MCV,Ery. Mean Corpuscular Volume (fL),integer,Derived,LBSTRESN when ADLBC.ABLFL=Y,,MCV
+ADLBH,RBC,Erythrocytes (TI/L),float,Derived,LBSTRESN when ADLBC.ABLFL=Y,,RBC
+ADLBH,HCT,Hematocrit,float,Derived,LBSTRESN when ADLBC.ABLFL=Y,,HCT
+ADLBH,HGB,Hemoglobin (mmol/L),float,Derived,LBSTRESN when ADLBC.ABLFL=Y,,HGB
+ADLBH,WBC,Leukocytes (GI/L),float,Derived,LBSTRESN when ADLBC.ABLFL=Y,,WBC
+ADLBH,LYM,Lymphocytes (GI/L),float,Derived,LBSTRESN when ADLBC.ABLFL=Y,,LYM
+ADLBH,MACROCY,Macrocytes,integer,Derived,LBSTRESN when ADLBC.ABLFL=Y,,MACROCY
+ADLBH,MICROCY,Microcytes,integer,Derived,LBSTRESN when ADLBC.ABLFL=Y,,MICROCY
+ADLBH,MONO,Monocytes (GI/L),float,Derived,LBSTRESN when ADLBC.ABLFL=Y,,MONO
+ADLBH,PLAT,Platelet (GI/L),integer,Derived,LBSTRESN when ADLBC.ABLFL=Y,,PLAT
+ADLBH,POIKILO,Poikilocytes,integer,Derived,LBSTRESN when ADLBC.ABLFL=Y,,POIKILO
+ADLBH,POLYCHR,Polychromasia,integer,Derived,LBSTRESN when ADLBC.ABLFL=Y,,POLYCHR
+ADLBH,_ANISO,"Anisocytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ANISO
+ADLBH,_BASO,"Basophils (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_BASO
+ADLBH,_EOS,"Eosinophils (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_EOS
+ADLBH,_MCHC,"Ery. Mean Corpuscular HGB Concentration (mmol/L) change from previous visit, relative to normal rang",integer,Derived,Set to missing,,_MCHC
+ADLBH,_MCH,"Ery. Mean Corpuscular Hemoglobin (fmol(Fe)) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MCH
+ADLBH,_MCV,"Ery. Mean Corpuscular Volume (fL) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MCV
+ADLBH,_RBC,"Erythrocytes (TI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_RBC
+ADLBH,_HCT,"Hematocrit change from previous visit, relative to normal range",integer,Derived,Set to missing,,_HCT
+ADLBH,_HGB,"Hemoglobin (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_HGB
+ADLBH,_WBC,"Leukocytes (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_WBC
+ADLBH,_LYM,"Lymphocytes (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_LYM
+ADLBH,_MACROCY,"Macrocytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MACROCY
+ADLBH,_MICROCY,"Microcytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MICROCY
+ADLBH,_MONO,"Monocytes (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MONO
+ADLBH,_PLAT,"Platelet (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_PLAT
+ADLBH,_POIKILO,"Poikilocytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_POIKILO
+ADLBH,_POLYCHR,"Polychromasia change from previous visit, relative to normal range",integer,Derived,Set to missing,,_POLYCHR
+ADLBH,CHG,Change from Baseline,float,Derived,,,
+ADLBH,ANISO,Anisocytes,integer,Derived,AVAL - BASE,,ANISO
+ADLBH,BASO,Basophils (GI/L),float,Derived,AVAL - BASE,,BASO
+ADLBH,EOS,Eosinophils (GI/L),float,Derived,AVAL - BASE,,EOS
+ADLBH,MCHC,Ery. Mean Corpuscular HGB Concentration (mmol/L),float,Derived,AVAL - BASE,,MCHC
+ADLBH,MCH,Ery. Mean Corpuscular Hemoglobin (fmol(Fe)),float,Derived,AVAL - BASE,,MCH
+ADLBH,MCV,Ery. Mean Corpuscular Volume (fL),integer,Derived,AVAL - BASE,,MCV
+ADLBH,RBC,Erythrocytes (TI/L),float,Derived,AVAL - BASE,,RBC
+ADLBH,HCT,Hematocrit,float,Derived,AVAL - BASE,,HCT
+ADLBH,HGB,Hemoglobin (mmol/L),float,Derived,AVAL - BASE,,HGB
+ADLBH,WBC,Leukocytes (GI/L),float,Derived,AVAL - BASE,,WBC
+ADLBH,LYM,Lymphocytes (GI/L),float,Derived,AVAL - BASE,,LYM
+ADLBH,MACROCY,Macrocytes,integer,Derived,AVAL - BASE,,MACROCY
+ADLBH,MICROCY,Microcytes,integer,Derived,AVAL - BASE,,MICROCY
+ADLBH,MONO,Monocytes (GI/L),float,Derived,AVAL - BASE,,MONO
+ADLBH,PLAT,Platelet (GI/L),integer,Derived,AVAL - BASE,,PLAT
+ADLBH,POIKILO,Poikilocytes,integer,Derived,AVAL - BASE,,POIKILO
+ADLBH,POLYCHR,Polychromasia,integer,Derived,AVAL - BASE,,POLYCHR
+ADLBH,_ANISO,"Anisocytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ANISO
+ADLBH,_BASO,"Basophils (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_BASO
+ADLBH,_EOS,"Eosinophils (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_EOS
+ADLBH,_MCHC,"Ery. Mean Corpuscular HGB Concentration (mmol/L) change from previous visit, relative to normal rang",integer,Derived,Set to missing,,_MCHC
+ADLBH,_MCH,"Ery. Mean Corpuscular Hemoglobin (fmol(Fe)) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MCH
+ADLBH,_MCV,"Ery. Mean Corpuscular Volume (fL) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MCV
+ADLBH,_RBC,"Erythrocytes (TI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_RBC
+ADLBH,_HCT,"Hematocrit change from previous visit, relative to normal range",integer,Derived,Set to missing,,_HCT
+ADLBH,_HGB,"Hemoglobin (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_HGB
+ADLBH,_WBC,"Leukocytes (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_WBC
+ADLBH,_LYM,"Lymphocytes (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_LYM
+ADLBH,_MACROCY,"Macrocytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MACROCY
+ADLBH,_MICROCY,"Microcytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MICROCY
+ADLBH,_MONO,"Monocytes (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MONO
+ADLBH,_PLAT,"Platelet (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_PLAT
+ADLBH,_POIKILO,"Poikilocytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_POIKILO
+ADLBH,_POLYCHR,"Polychromasia change from previous visit, relative to normal range",integer,Derived,Set to missing,,_POLYCHR
+ADLBH,A1LO,Analysis Range 1 Lower Limit,float,Derived,,,
+ADLBH,ANISO,Anisocytes,integer,Derived,LB.LBSTNRLO,,ANISO
+ADLBH,BASO,Basophils (GI/L),float,Derived,LB.LBSTNRLO,,BASO
+ADLBH,EOS,Eosinophils (GI/L),float,Derived,LB.LBSTNRLO,,EOS
+ADLBH,MCHC,Ery. Mean Corpuscular HGB Concentration (mmol/L),float,Derived,LB.LBSTNRLO,,MCHC
+ADLBH,MCH,Ery. Mean Corpuscular Hemoglobin (fmol(Fe)),float,Derived,LB.LBSTNRLO,,MCH
+ADLBH,MCV,Ery. Mean Corpuscular Volume (fL),integer,Derived,LB.LBSTNRLO,,MCV
+ADLBH,RBC,Erythrocytes (TI/L),float,Derived,LB.LBSTNRLO,,RBC
+ADLBH,HCT,Hematocrit,float,Derived,LB.LBSTNRLO,,HCT
+ADLBH,HGB,Hemoglobin (mmol/L),float,Derived,LB.LBSTNRLO,,HGB
+ADLBH,WBC,Leukocytes (GI/L),float,Derived,LB.LBSTNRLO,,WBC
+ADLBH,LYM,Lymphocytes (GI/L),float,Derived,LB.LBSTNRLO,,LYM
+ADLBH,MACROCY,Macrocytes,integer,Derived,LB.LBSTNRLO,,MACROCY
+ADLBH,MICROCY,Microcytes,integer,Derived,LB.LBSTNRLO,,MICROCY
+ADLBH,MONO,Monocytes (GI/L),float,Derived,LB.LBSTNRLO,,MONO
+ADLBH,PLAT,Platelet (GI/L),integer,Derived,LB.LBSTNRLO,,PLAT
+ADLBH,POIKILO,Poikilocytes,integer,Derived,LB.LBSTNRLO,,POIKILO
+ADLBH,POLYCHR,Polychromasia,integer,Derived,LB.LBSTNRLO,,POLYCHR
+ADLBH,_ANISO,"Anisocytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ANISO
+ADLBH,_BASO,"Basophils (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_BASO
+ADLBH,_EOS,"Eosinophils (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_EOS
+ADLBH,_MCHC,"Ery. Mean Corpuscular HGB Concentration (mmol/L) change from previous visit, relative to normal rang",integer,Derived,Set to missing,,_MCHC
+ADLBH,_MCH,"Ery. Mean Corpuscular Hemoglobin (fmol(Fe)) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MCH
+ADLBH,_MCV,"Ery. Mean Corpuscular Volume (fL) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MCV
+ADLBH,_RBC,"Erythrocytes (TI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_RBC
+ADLBH,_HCT,"Hematocrit change from previous visit, relative to normal range",integer,Derived,Set to missing,,_HCT
+ADLBH,_HGB,"Hemoglobin (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_HGB
+ADLBH,_WBC,"Leukocytes (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_WBC
+ADLBH,_LYM,"Lymphocytes (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_LYM
+ADLBH,_MACROCY,"Macrocytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MACROCY
+ADLBH,_MICROCY,"Microcytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MICROCY
+ADLBH,_MONO,"Monocytes (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MONO
+ADLBH,_PLAT,"Platelet (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_PLAT
+ADLBH,_POIKILO,"Poikilocytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_POIKILO
+ADLBH,_POLYCHR,"Polychromasia change from previous visit, relative to normal range",integer,Derived,Set to missing,,_POLYCHR
+ADLBH,A1HI,Analysis Range 1 Upper Limit,float,Derived,LB.LBSTNRHI,,
+ADLBH,ANISO,Anisocytes,integer,Derived,LB.LBSTNRHI,,ANISO
+ADLBH,BASO,Basophils (GI/L),float,Derived,LB.LBSTNRHI,,BASO
+ADLBH,EOS,Eosinophils (GI/L),float,Derived,LB.LBSTNRHI,,EOS
+ADLBH,MCHC,Ery. Mean Corpuscular HGB Concentration (mmol/L),float,Derived,LB.LBSTNRHI,,MCHC
+ADLBH,MCH,Ery. Mean Corpuscular Hemoglobin (fmol(Fe)),float,Derived,LB.LBSTNRHI,,MCH
+ADLBH,MCV,Ery. Mean Corpuscular Volume (fL),integer,Derived,LB.LBSTNRHI,,MCV
+ADLBH,RBC,Erythrocytes (TI/L),float,Derived,LB.LBSTNRHI,,RBC
+ADLBH,HCT,Hematocrit,float,Derived,LB.LBSTNRHI,,HCT
+ADLBH,HGB,Hemoglobin (mmol/L),float,Derived,LB.LBSTNRHI,,HGB
+ADLBH,WBC,Leukocytes (GI/L),float,Derived,LB.LBSTNRHI,,WBC
+ADLBH,LYM,Lymphocytes (GI/L),float,Derived,LB.LBSTNRHI,,LYM
+ADLBH,MACROCY,Macrocytes,integer,Derived,LB.LBSTNRHI,,MACROCY
+ADLBH,MICROCY,Microcytes,integer,Derived,LB.LBSTNRHI,,MICROCY
+ADLBH,MONO,Monocytes (GI/L),float,Derived,LB.LBSTNRHI,,MONO
+ADLBH,PLAT,Platelet (GI/L),integer,Derived,LB.LBSTNRHI,,PLAT
+ADLBH,POIKILO,Poikilocytes,integer,Derived,LB.LBSTNRHI,,POIKILO
+ADLBH,POLYCHR,Polychromasia,integer,Derived,LB.LBSTNRHI,,POLYCHR
+ADLBH,_ANISO,"Anisocytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_ANISO
+ADLBH,_BASO,"Basophils (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_BASO
+ADLBH,_EOS,"Eosinophils (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_EOS
+ADLBH,_MCHC,"Ery. Mean Corpuscular HGB Concentration (mmol/L) change from previous visit, relative to normal rang",integer,Derived,Set to missing,,_MCHC
+ADLBH,_MCH,"Ery. Mean Corpuscular Hemoglobin (fmol(Fe)) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MCH
+ADLBH,_MCV,"Ery. Mean Corpuscular Volume (fL) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MCV
+ADLBH,_RBC,"Erythrocytes (TI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_RBC
+ADLBH,_HCT,"Hematocrit change from previous visit, relative to normal range",integer,Derived,Set to missing,,_HCT
+ADLBH,_HGB,"Hemoglobin (mmol/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_HGB
+ADLBH,_WBC,"Leukocytes (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_WBC
+ADLBH,_LYM,"Lymphocytes (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_LYM
+ADLBH,_MACROCY,"Macrocytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MACROCY
+ADLBH,_MICROCY,"Microcytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MICROCY
+ADLBH,_MONO,"Monocytes (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_MONO
+ADLBH,_PLAT,"Platelet (GI/L) change from previous visit, relative to normal range",integer,Derived,Set to missing,,_PLAT
+ADLBH,_POIKILO,"Poikilocytes change from previous visit, relative to normal range",integer,Derived,Set to missing,,_POIKILO
+ADLBH,_POLYCHR,"Polychromasia change from previous visit, relative to normal range",integer,Derived,Set to missing,,_POLYCHR
+ADLBH,R2A1LO,Ratio to Analysis Range 1 Lower Limit,float,Derived,AVAL / A1HI,,
+ADLBH,R2A1HI,Ratio to Analysis Range 1 Upper Limit,float,Derived,AVAL / A1LO,,
+ADLBH,BR2A1LO,Base Ratio to Analysis Range 1 Lower Lim,float,Derived,AVAL / A1HI at baseline,,
+ADLBH,BR2A1HI,Base Ratio to Analysis Range 1 Upper Lim,float,Derived,AVAL / A1LO at baseline,,
+ADLBH,ANL01FL,Analysis Record Flag 1,text,Derived,,Y =Yes,
+ADLBH,ANISO,Anisocytes,text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,ANISO
+ADLBH,BASO,Basophils (GI/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,BASO
+ADLBH,EOS,Eosinophils (GI/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,EOS
+ADLBH,MCHC,Ery. Mean Corpuscular HGB Concentration (mmol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,MCHC
+ADLBH,MCH,Ery. Mean Corpuscular Hemoglobin (fmol(Fe)),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,MCH
+ADLBH,MCV,Ery. Mean Corpuscular Volume (fL),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,MCV
+ADLBH,RBC,Erythrocytes (TI/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,RBC
+ADLBH,HCT,Hematocrit,text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,HCT
+ADLBH,HGB,Hemoglobin (mmol/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,HGB
+ADLBH,WBC,Leukocytes (GI/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,WBC
+ADLBH,LYM,Lymphocytes (GI/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,LYM
+ADLBH,MACROCY,Macrocytes,text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,MACROCY
+ADLBH,MICROCY,Microcytes,text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,MICROCY
+ADLBH,MONO,Monocytes (GI/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,MONO
+ADLBH,PLAT,Platelet (GI/L),text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,PLAT
+ADLBH,POIKILO,Poikilocytes,text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,POIKILO
+ADLBH,POLYCHR,Polychromasia,text,Derived,"Y if this ALBTRVAL is the largest for the subject in Visits 4-12 inclusive, null otherwise (if this value of ALBTRVAL occurs more than once, the first one is flagged)",Y =Yes,POLYCHR
+ADLBH,_ANISO,"Anisocytes change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_ANISO
+ADLBH,_BASO,"Basophils (GI/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_BASO
+ADLBH,_EOS,"Eosinophils (GI/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_EOS
+ADLBH,_MCHC,"Ery. Mean Corpuscular HGB Concentration (mmol/L) change from previous visit, relative to normal rang",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_MCHC
+ADLBH,_MCH,"Ery. Mean Corpuscular Hemoglobin (fmol(Fe)) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_MCH
+ADLBH,_MCV,"Ery. Mean Corpuscular Volume (fL) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_MCV
+ADLBH,_RBC,"Erythrocytes (TI/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_RBC
+ADLBH,_HCT,"Hematocrit change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_HCT
+ADLBH,_HGB,"Hemoglobin (mmol/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_HGB
+ADLBH,_WBC,"Leukocytes (GI/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_WBC
+ADLBH,_LYM,"Lymphocytes (GI/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_LYM
+ADLBH,_MACROCY,"Macrocytes change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_MACROCY
+ADLBH,_MICROCY,"Microcytes change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_MICROCY
+ADLBH,_MONO,"Monocytes (GI/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_MONO
+ADLBH,_PLAT,"Platelet (GI/L) change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_PLAT
+ADLBH,_POIKILO,"Poikilocytes change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_POIKILO
+ADLBH,_POLYCHR,"Polychromasia change from previous visit, relative to normal range",text,Derived,"Y if the absolute value of this AVAL is the largest for the subject for VISITS 4-12 inclusive, null otherwise; only the first on-treatment AVAL that has absolute val equal to the max is flagged",Y =Yes,_POLYCHR
+ADLBH,ALBTRVAL,Amount Threshold Range,float,Derived,Maximum of [LBSTRESN-(1.5*ULN)] and [(.5*LLN) - LBSTRESN],,
+ADLBH,ANRIND,Analysis Reference Range Indicator,text,Derived,,L=Low; N=Normal; H=High,
+ADLBH,ANISO,Anisocytes,text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,ANISO
+ADLBH,BASO,Basophils (GI/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,BASO
+ADLBH,EOS,Eosinophils (GI/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,EOS
+ADLBH,MCHC,Ery. Mean Corpuscular HGB Concentration (mmol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,MCHC
+ADLBH,MCH,Ery. Mean Corpuscular Hemoglobin (fmol(Fe)),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,MCH
+ADLBH,MCV,Ery. Mean Corpuscular Volume (fL),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,MCV
+ADLBH,RBC,Erythrocytes (TI/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,RBC
+ADLBH,HCT,Hematocrit,text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,HCT
+ADLBH,HGB,Hemoglobin (mmol/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,HGB
+ADLBH,WBC,Leukocytes (GI/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,WBC
+ADLBH,LYM,Lymphocytes (GI/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,LYM
+ADLBH,MACROCY,Macrocytes,text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,MACROCY
+ADLBH,MICROCY,Microcytes,text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,MICROCY
+ADLBH,MONO,Monocytes (GI/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,MONO
+ADLBH,PLAT,Platelet (GI/L),text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,PLAT
+ADLBH,POIKILO,Poikilocytes,text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,POIKILO
+ADLBH,POLYCHR,Polychromasia,text,Derived,if AVAL < (0.5*LBSTNRLO) then ANRIND='L'; if LAVAL > 1.5* LBSTNRHI then ANRIND='H'; ANRIND='N' otherwise. Used for shift tables,L=Low; N=Normal; H=High,POLYCHR
+ADLBH,_ANISO,"Anisocytes change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_ANISO
+ADLBH,_BASO,"Basophils (GI/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_BASO
+ADLBH,_EOS,"Eosinophils (GI/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_EOS
+ADLBH,_MCHC,"Ery. Mean Corpuscular HGB Concentration (mmol/L) change from previous visit, relative to normal rang",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_MCHC
+ADLBH,_MCH,"Ery. Mean Corpuscular Hemoglobin (fmol(Fe)) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_MCH
+ADLBH,_MCV,"Ery. Mean Corpuscular Volume (fL) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_MCV
+ADLBH,_RBC,"Erythrocytes (TI/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_RBC
+ADLBH,_HCT,"Hematocrit change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_HCT
+ADLBH,_HGB,"Hemoglobin (mmol/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_HGB
+ADLBH,_WBC,"Leukocytes (GI/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_WBC
+ADLBH,_LYM,"Lymphocytes (GI/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_LYM
+ADLBH,_MACROCY,"Macrocytes change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_MACROCY
+ADLBH,_MICROCY,"Microcytes change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_MICROCY
+ADLBH,_MONO,"Monocytes (GI/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_MONO
+ADLBH,_PLAT,"Platelet (GI/L) change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_PLAT
+ADLBH,_POIKILO,"Poikilocytes change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_POIKILO
+ADLBH,_POLYCHR,"Polychromasia change from previous visit, relative to normal range",text,Derived,if AVAL < -1 then ANRIND='L'; if AVAL > 1 then ANRIND='H'; ANRIND='N' otherwise; null if LBBLFL=Y or AVAL=null,,_POLYCHR
+ADLBH,BNRIND,Baseline Reference Range Indicator,text,Derived,,L=Low; N=Normal; H=High,
+ADLBH,ANISO,Anisocytes,text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,ANISO
+ADLBH,BASO,Basophils (GI/L),text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,BASO
+ADLBH,EOS,Eosinophils (GI/L),text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,EOS
+ADLBH,MCHC,Ery. Mean Corpuscular HGB Concentration (mmol/L),text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,MCHC
+ADLBH,MCH,Ery. Mean Corpuscular Hemoglobin (fmol(Fe)),text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,MCH
+ADLBH,MCV,Ery. Mean Corpuscular Volume (fL),text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,MCV
+ADLBH,RBC,Erythrocytes (TI/L),text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,RBC
+ADLBH,HCT,Hematocrit,text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,HCT
+ADLBH,HGB,Hemoglobin (mmol/L),text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,HGB
+ADLBH,WBC,Leukocytes (GI/L),text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,WBC
+ADLBH,LYM,Lymphocytes (GI/L),text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,LYM
+ADLBH,MACROCY,Macrocytes,text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,MACROCY
+ADLBH,MICROCY,Microcytes,text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,MICROCY
+ADLBH,MONO,Monocytes (GI/L),text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,MONO
+ADLBH,PLAT,Platelet (GI/L),text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,PLAT
+ADLBH,POIKILO,Poikilocytes,text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,POIKILO
+ADLBH,POLYCHR,Polychromasia,text,Derived,ADLBH.ANRIND when ADLBH.ABLFL=Y,L=Low; N=Normal; H=High,POLYCHR
+ADLBH,_ANISO,"Anisocytes change from previous visit, relative to normal range",text,Derived,Set to missing,,_ANISO
+ADLBH,_BASO,"Basophils (GI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_BASO
+ADLBH,_EOS,"Eosinophils (GI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_EOS
+ADLBH,_MCHC,"Ery. Mean Corpuscular HGB Concentration (mmol/L) change from previous visit, relative to normal rang",text,Derived,Set to missing,,_MCHC
+ADLBH,_MCH,"Ery. Mean Corpuscular Hemoglobin (fmol(Fe)) change from previous visit, relative to normal range",text,Derived,Set to missing,,_MCH
+ADLBH,_MCV,"Ery. Mean Corpuscular Volume (fL) change from previous visit, relative to normal range",text,Derived,Set to missing,,_MCV
+ADLBH,_RBC,"Erythrocytes (TI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_RBC
+ADLBH,_HCT,"Hematocrit change from previous visit, relative to normal range",text,Derived,Set to missing,,_HCT
+ADLBH,_HGB,"Hemoglobin (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_HGB
+ADLBH,_WBC,"Leukocytes (GI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_WBC
+ADLBH,_LYM,"Lymphocytes (GI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_LYM
+ADLBH,_MACROCY,"Macrocytes change from previous visit, relative to normal range",text,Derived,Set to missing,,_MACROCY
+ADLBH,_MICROCY,"Microcytes change from previous visit, relative to normal range",text,Derived,Set to missing,,_MICROCY
+ADLBH,_MONO,"Monocytes (GI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_MONO
+ADLBH,_PLAT,"Platelet (GI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_PLAT
+ADLBH,_POIKILO,"Poikilocytes change from previous visit, relative to normal range",text,Derived,Set to missing,,_POIKILO
+ADLBH,_POLYCHR,"Polychromasia change from previous visit, relative to normal range",text,Derived,Set to missing,,_POLYCHR
+ADLBH,ABLFL,Baseline Record Flag,text,Derived,,Y =Yes,
+ADLBH,ANISO,Anisocytes,text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,ANISO
+ADLBH,BASO,Basophils (GI/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,BASO
+ADLBH,EOS,Eosinophils (GI/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,EOS
+ADLBH,MCHC,Ery. Mean Corpuscular HGB Concentration (mmol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,MCHC
+ADLBH,MCH,Ery. Mean Corpuscular Hemoglobin (fmol(Fe)),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,MCH
+ADLBH,MCV,Ery. Mean Corpuscular Volume (fL),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,MCV
+ADLBH,RBC,Erythrocytes (TI/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,RBC
+ADLBH,HCT,Hematocrit,text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,HCT
+ADLBH,HGB,Hemoglobin (mmol/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,HGB
+ADLBH,WBC,Leukocytes (GI/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,WBC
+ADLBH,LYM,Lymphocytes (GI/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,LYM
+ADLBH,MACROCY,Macrocytes,text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,MACROCY
+ADLBH,MICROCY,Microcytes,text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,MICROCY
+ADLBH,MONO,Monocytes (GI/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,MONO
+ADLBH,PLAT,Platelet (GI/L),text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,PLAT
+ADLBH,POIKILO,Poikilocytes,text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,POIKILO
+ADLBH,POLYCHR,Polychromasia,text,Derived,"Y if VISITNUM=1, null otherwise",Y =Yes,POLYCHR
+ADLBH,_ANISO,"Anisocytes change from previous visit, relative to normal range",text,Derived,Set to missing,,_ANISO
+ADLBH,_BASO,"Basophils (GI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_BASO
+ADLBH,_EOS,"Eosinophils (GI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_EOS
+ADLBH,_MCHC,"Ery. Mean Corpuscular HGB Concentration (mmol/L) change from previous visit, relative to normal rang",text,Derived,Set to missing,,_MCHC
+ADLBH,_MCH,"Ery. Mean Corpuscular Hemoglobin (fmol(Fe)) change from previous visit, relative to normal range",text,Derived,Set to missing,,_MCH
+ADLBH,_MCV,"Ery. Mean Corpuscular Volume (fL) change from previous visit, relative to normal range",text,Derived,Set to missing,,_MCV
+ADLBH,_RBC,"Erythrocytes (TI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_RBC
+ADLBH,_HCT,"Hematocrit change from previous visit, relative to normal range",text,Derived,Set to missing,,_HCT
+ADLBH,_HGB,"Hemoglobin (mmol/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_HGB
+ADLBH,_WBC,"Leukocytes (GI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_WBC
+ADLBH,_LYM,"Lymphocytes (GI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_LYM
+ADLBH,_MACROCY,"Macrocytes change from previous visit, relative to normal range",text,Derived,Set to missing,,_MACROCY
+ADLBH,_MICROCY,"Microcytes change from previous visit, relative to normal range",text,Derived,Set to missing,,_MICROCY
+ADLBH,_MONO,"Monocytes (GI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_MONO
+ADLBH,_PLAT,"Platelet (GI/L) change from previous visit, relative to normal range",text,Derived,Set to missing,,_PLAT
+ADLBH,_POIKILO,"Poikilocytes change from previous visit, relative to normal range",text,Derived,Set to missing,,_POIKILO
+ADLBH,_POLYCHR,"Polychromasia change from previous visit, relative to normal range",text,Derived,Set to missing,,_POLYCHR
+ADLBH,AENTMTFL,Last value in treatment visit,text,Derived,"Last observed value for this lab test during treatment phase: 'Y' if VISITNUM=12, if subject discontinues prior to VISIT 12, then this variable is set to 'Y' if this is the last assessment of this analyte for the subject",Y =Yes,
+ADLBH,LBSEQ,Sequence Number,integer,Derived,LB.LBSEQ,,
+ADLBH,LBNRIND,Reference Range Indicator,text,Derived,LB.LBNRIND,LOW; NORMAL; HIGH,
+ADLBH,LBSTRESN,Numeric Result/Finding in Standard Units,float,Derived,LB.LBSTRESN,,
+ADQSADAS,STUDYID,Study Identifier,text,Derived,ADSL.STUDYID,,
+ADQSADAS,SITEID,Study Site Identifier,text,Derived,ADSL.SITEID,,
+ADQSADAS,SITEGR1,Pooled Site Group 1,text,Derived,ADSL.SITEGR1,,
+ADQSADAS,USUBJID,Unique Subject Identifier,text,Derived,ADSL.USUBJID,,
+ADQSADAS,TRTSDT,Date of First Exposure to Treatment,integer,Derived,ADSL.TRTSDT,,
+ADQSADAS,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,ADSL.TRTEDT,,
+ADQSADAS,TRTP,Planned Treatment,text,Derived,ADSL.TRT01P,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADQSADAS,TRTPN,Planned Treatment (N),integer,Derived,ADSL.TRT01PN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADQSADAS,AGE,Age,integer,Derived,ADSL.AGE,,
+ADQSADAS,AGEGR1,Pooled Age Group 1,text,Derived,ADSL.AGEGR1,<65; 65-80; >80,
+ADQSADAS,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,ADSL.AGEGR1N,1=<65; 2=65-80; 3=>80,
+ADQSADAS,RACE,Race,text,Derived,ADSL.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN,
+ADQSADAS,RACEN,Race (N),integer,Derived,ADSL.RACEN,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN,
+ADQSADAS,SEX,Sex,text,Derived,ADSL.SEX,F =Female; M =Male; U =Unknown,
+ADQSADAS,ITTFL,Intent-to-Treat Population Flag,text,Derived,ADSL.ITTFL,N=No; Y=Yes,
+ADQSADAS,EFFFL,Efficacy Population Flag,text,Derived,ADSL.FASFL,N=No; Y=Yes,
+ADQSADAS,COMP24FL,Completers of Week 24 Population Flag,text,Derived,ADSL.COMP24FL,N=No; Y=Yes,
+ADQSADAS,AVISIT,Analysis Visit,text,Derived,"Derived based on windowing algorithm described in SAP, Section 8.2",Baseline; Week 2; Week 4; Week 6; Week 8; Week 10; Week 12; Week 14; Week 16; Week 18; Week 20; Week 22; Week 24; Week 26; Weeks 4-24; End of Treatment,
+ADQSADAS,AVISITN,Analysis Visit (N),integer,Derived,Numeric code for AVISIT,0=Baseline; 2=Week 2; 4=Week 4; 6=Week 6; 8=Week 8; 10=Week 10; 12=Week 12; 14=Week 14; 16=Week 16; 18=Week 18; 20=Week 20; 22=Week 22; 24=Week 24; 26=Week 26; 98=Weeks 4-24; 99=End of Treatment,
+ADQSADAS,VISIT,Visit Name,text,Derived,QS.VISIT,SCREENING 1; UNSCHEDULED 1.1; UNSCHEDULED 1.2; UNSCHEDULED 1.3; SCREENING 2; BASELINE; UNSCHEDULED 3.1; AMBUL ECG PLACEMENT; WEEK 2; UNSCHEDULED 4.1; UNSCHEDULED 4.2; WEEK 4; UNSCHEDULED 5.1; AMBUL ECG REMOVAL; UNSCHEDULED 6.1; WEEK 6; UNSCHEDULED 7.1; WEEK 8; WEEK 10 (T); UNSCHEDULED 8.2; WEEK 12; WEEK 14 (T); UNSCHEDULED 9.2; UNSCHEDULED 9.3; WEEK 16; WEEK 18 (T); UNSCHEDULED 10.2; WEEK 20; WEEK 22 (T); UNSCHEDULED 11.2; WEEK 24; UNSCHEDULED 12.1; WEEK 26; UNSCHEDULED 13.1; AE FOLLOW-UP; RETRIEVAL; Rash followup,
+ADQSADAS,VISITNUM,Visit Number,float,Derived,QS.VISITNUM,1=SCREENING 1; 1.1=UNSCHEDULED 1.1; 1.2=UNSCHEDULED 1.2; 1.3=UNSCHEDULED 1.3; 2=SCREENING 2; 3=BASELINE; 3.1=UNSCHEDULED 3.1; 3.5=AMBUL ECG PLACEMENT; 4=WEEK 2; 4.1=UNSCHEDULED 4.1; 4.2=UNSCHEDULED 4.2; 5=WEEK 4; 5.1=UNSCHEDULED 5.1; 6=AMBUL ECG REMOVAL; 6.1=UNSCHEDULED 6.1; 7=WEEK 6; 7.1=UNSCHEDULED 7.1; 8=WEEK 8; 8.1=WEEK 10 (T); 8.2=UNSCHEDULED 8.2; 9=WEEK 12; 9.1=WEEK 14 (T); 9.2=UNSCHEDULED 9.2; 9.3=UNSCHEDULED 9.3; 10=WEEK 16; 10.1=WEEK 18 (T); 10.2=UNSCHEDULED 10.2; 11=WEEK 20; 11.1=WEEK 22 (T); 11.2=UNSCHEDULED 11.2; 12=WEEK 24; 12.1=UNSCHEDULED 12.1; 13=WEEK 26; 13.1=UNSCHEDULED 13.1; 101=AE FOLLOW-UP; 201=RETRIEVAL; 501=Rash followup,
+ADQSADAS,ADY,Analysis Relative Day,integer,Derived,"ADY = ADT - TRTSDT + 1, if ADT>=TRTSDT. ADY = ADT - TRTSDT, if ADT<TRTSDT.",,
+ADQSADAS,ADT,Analysis Date,integer,Derived,SAS date from QS.QSDTC,,
+ADQSADAS,PARAM,Parameter,text,Derived,,Word Recall Task; Naming Objects And Fingers (Refer To 5 C; Delayed Word Recall; Commands; Constructional Praxis; Ideational Praxis; Orientation; Word Recognition; Attention/Visual Search Task; Maze Solution; Spoken Language Ability; Comprehension Of Spoken Language; Word Finding Difficulty In Spontaneous S; Recall Of Test Instructions; Adas-Cog(11) Subscore,
+ADQSADAS,PARAMCD,Parameter Code,text,Derived,,ACITM01=Word Recall Task; ACITM02=Naming Objects And Fingers (Refer To 5 C; ACITM03=Delayed Word Recall; ACITM04=Commands; ACITM05=Constructional Praxis; ACITM06=Ideational Praxis; ACITM07=Orientation; ACITM08=Word Recognition; ACITM09=Attention/Visual Search Task; ACITM10=Maze Solution; ACITM11=Spoken Language Ability; ACITM12=Comprehension Of Spoken Language; ACITM13=Word Finding Difficulty In Spontaneous S; ACITM14=Recall Of Test Instructions; ACTOT=Adas-Cog(11) Subscore,
+ADQSADAS,PARAMN,Parameter (N),integer,Derived,Assign a numeric code for each value of PARAMCD (see codelistPARAMN_ADQSADAS),1=Word Recall Task; 2=Naming Objects And Fingers (Refer To 5 C; 3=Delayed Word Recall; 4=Commands; 5=Constructional Praxis; 6=Ideational Praxis; 7=Orientation; 8=Word Recognition; 9=Attention/Visual Search Task; 10=Maze Solution; 11=Spoken Language Ability; 12=Comprehension Of Spoken Language; 13=Word Finding Difficulty In Spontaneous S; 14=Recall Of Test Instructions; 15=Adas-Cog(11) Subscore,
+ADQSADAS,AVAL,Analysis Value,integer,Derived,,,
+ADQSADAS,ACITM01,Word Recall Task,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM01
+ADQSADAS,ACITM02,Naming Objects And Fingers (Refer To 5 C,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM02
+ADQSADAS,ACITM03,Delayed Word Recall,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM03
+ADQSADAS,ACITM04,Commands,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM04
+ADQSADAS,ACITM05,Constructional Praxis,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM05
+ADQSADAS,ACITM06,Ideational Praxis,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM06
+ADQSADAS,ACITM07,Orientation,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM07
+ADQSADAS,ACITM08,Word Recognition,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM08
+ADQSADAS,ACITM09,Attention/Visual Search Task,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM09
+ADQSADAS,ACITM10,Maze Solution,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM10
+ADQSADAS,ACITM11,Spoken Language Ability,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM11
+ADQSADAS,ACITM12,Comprehension Of Spoken Language,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM12
+ADQSADAS,ACITM13,Word Finding Difficulty In Spontaneous S,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM13
+ADQSADAS,ACITM14,Recall Of Test Instructions,integer,Derived,QS.QSSTRESN where QSTESTCD=PARAMCD,,ACITM14
+ADQSADAS,ACTOT,Adas-Cog(11) Subscore,integer,Derived,"Sum of ADAS scores for items 1, 2, 4, 5, 6, 7, 8, 11, 12, 13, and 14, see SAP section 14.2 for details on adjusting for missing values.",,ACTOT
+ADQSADAS,BASE,Baseline Value,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y (QS.VISITNUM=3),,
+ADQSADAS,CHG,Baseline Value,integer,Derived,AVAL - BASE,,
+ADQSADAS,PCHG,Percent Change from Baseline,integer,Derived,100* (CHG/BASE),,
+ADQSADAS,ABLFL,ABLFL,text,Derived,QS.QSBLFL,Y =Yes,
+ADQSADAS,ANL01FL,Analysis Record Flag 01,text,Derived,"If multiple visits fall into the same visit window, then the one closest to the target date is chosen for analysis. These are flagged with ANL01FL=""Y"".",Y =Yes,
+ADQSADAS,DTYPE,Derivation Type,text,Derived,,LOCF=Last Observation Carried Forward; AVERAGE=Average,
+ADQSADAS,ACITM01,Word Recall Task,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM01
+ADQSADAS,ACITM02,Naming Objects And Fingers (Refer To 5 C,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM02
+ADQSADAS,ACITM03,Delayed Word Recall,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM03
+ADQSADAS,ACITM04,Commands,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM04
+ADQSADAS,ACITM05,Constructional Praxis,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM05
+ADQSADAS,ACITM06,Ideational Praxis,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM06
+ADQSADAS,ACITM07,Orientation,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM07
+ADQSADAS,ACITM08,Word Recognition,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM08
+ADQSADAS,ACITM09,Attention/Visual Search Task,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM09
+ADQSADAS,ACITM10,Maze Solution,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM10
+ADQSADAS,ACITM11,Spoken Language Ability,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM11
+ADQSADAS,ACITM12,Comprehension Of Spoken Language,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM12
+ADQSADAS,ACITM13,Word Finding Difficulty In Spontaneous S,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM13
+ADQSADAS,ACITM14,Recall Of Test Instructions,text,Derived,Value: null,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACITM14
+ADQSADAS,ACTOT,Adas-Cog(11) Subscore,text,Derived,Value: LOCF denotes that the LOCF imputation method was used to impute the value for the given parameter and analysis visit.,LOCF=Last Observation Carried Forward; AVERAGE=Average,ACTOT
+ADQSADAS,AWRANGE,Analysis Window Valid Relative Range,text,Derived,"Window range, specified in the SAP.",,
+ADQSADAS,AWTARGET,Analysis Window Target,integer,Derived,"Target day within the window, specified in the SAP.",,
+ADQSADAS,AWTDIFF,Analysis Window Diff from Target,integer,Derived,Absolute difference between AWTARGET and ADY,,
+ADQSADAS,AWLO,Analysis Window Beginning Timepoint,integer,Derived,"Start day of the window, specified in the SAP.",,
+ADQSADAS,AWHI,Analysis Window Ending Timepoint,integer,Derived,"End day of the window, specified in the SAP.",,
+ADQSADAS,AWU,Analysis Window Unit,text,Derived,"Assigned as ""DAYS"".",DAYS,
+ADQSADAS,QSSEQ,Sequence Number,integer,Derived,,,
+ADQSADAS,ACITM01,Word Recall Task,integer,Derived,QS.QSSEQ,,ACITM01
+ADQSADAS,ACITM02,Naming Objects And Fingers (Refer To 5 C,integer,Derived,QS.QSSEQ,,ACITM02
+ADQSADAS,ACITM03,Delayed Word Recall,integer,Derived,QS.QSSEQ,,ACITM03
+ADQSADAS,ACITM04,Commands,integer,Derived,QS.QSSEQ,,ACITM04
+ADQSADAS,ACITM05,Constructional Praxis,integer,Derived,QS.QSSEQ,,ACITM05
+ADQSADAS,ACITM06,Ideational Praxis,integer,Derived,QS.QSSEQ,,ACITM06
+ADQSADAS,ACITM07,Orientation,integer,Derived,QS.QSSEQ,,ACITM07
+ADQSADAS,ACITM08,Word Recognition,integer,Derived,QS.QSSEQ,,ACITM08
+ADQSADAS,ACITM09,Attention/Visual Search Task,integer,Derived,QS.QSSEQ,,ACITM09
+ADQSADAS,ACITM10,Maze Solution,integer,Derived,QS.QSSEQ,,ACITM10
+ADQSADAS,ACITM11,Spoken Language Ability,integer,Derived,QS.QSSEQ,,ACITM11
+ADQSADAS,ACITM12,Comprehension Of Spoken Language,integer,Derived,QS.QSSEQ,,ACITM12
+ADQSADAS,ACITM13,Word Finding Difficulty In Spontaneous S,integer,Derived,QS.QSSEQ,,ACITM13
+ADQSADAS,ACITM14,Recall Of Test Instructions,integer,Derived,QS.QSSEQ,,ACITM14
+ADQSADAS,ACTOT,Adas-Cog(11) Subscore,integer,Derived,Set QSSEQ to missing for post baseline records. Set to QS.QSSEQ where QS.VISIT=BASELINE and QS.QSTESTCD=ACTOT.,,ACTOT
+ADQSCIBC,STUDYID,Study Identifier,text,Derived,ADSL.STUDYID,,
+ADQSCIBC,SITEID,Study Site Identifier,text,Derived,ADSL.SITEID,,
+ADQSCIBC,SITEGR1,Pooled Site Group 1,text,Derived,ADSL.SITEGR1,,
+ADQSCIBC,USUBJID,Unique Subject Identifier,text,Derived,ADSL.USUBJID,,
+ADQSCIBC,TRTSDT,Date of First Exposure to Treatment,integer,Derived,ADSL.TRTSDT,,
+ADQSCIBC,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,ADSL.TRTEDT,,
+ADQSCIBC,TRTP,Planned Treatment,text,Derived,ADSL.TRT01P,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADQSCIBC,TRTPN,Planned Treatment (N),integer,Derived,ADSL.TRT01PN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADQSCIBC,AGE,Age,integer,Derived,ADSL.AGE,,
+ADQSCIBC,AGEGR1,Pooled Age Group 1,text,Derived,ADSL.AGEGR1,<65; 65-80; >80,
+ADQSCIBC,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,ADSL.AGEGR1N,1=<65; 2=65-80; 3=>80,
+ADQSCIBC,RACE,Race,text,Derived,ADSL.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN,
+ADQSCIBC,RACEN,Race (N),integer,Derived,ADSL.RACEN,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN,
+ADQSCIBC,SEX,Sex,text,Derived,ADSL.SEX,F =Female; M =Male; U =Unknown,
+ADQSCIBC,ITTFL,Intent-to-Treat Population Flag,text,Derived,ADSL.ITTFL,N=No; Y=Yes,
+ADQSCIBC,EFFFL,Efficacy Population Flag,text,Derived,ADSL.FASFL,N=No; Y=Yes,
+ADQSCIBC,COMP24FL,Completers of Week 24 Population Flag,text,Derived,ADSL.COMP24FL,N=No; Y=Yes,
+ADQSCIBC,AVISIT,Analysis Visit,text,Derived,Character version of the visit.,Baseline; Week 2; Week 4; Week 6; Week 8; Week 10; Week 12; Week 14; Week 16; Week 18; Week 20; Week 22; Week 24; Week 26; Weeks 4-24; End of Treatment,
+ADQSCIBC,AVISITN,Analysis Visit (N),integer,Derived,Using window method in SAP Page 10 to determine AVISITN value based on ADY.,0=Baseline; 2=Week 2; 4=Week 4; 6=Week 6; 8=Week 8; 10=Week 10; 12=Week 12; 14=Week 14; 16=Week 16; 18=Week 18; 20=Week 20; 22=Week 22; 24=Week 24; 26=Week 26; 98=Weeks 4-24; 99=End of Treatment,
+ADQSCIBC,VISIT,Visit Name,text,Derived,QS.VISIT,SCREENING 1; UNSCHEDULED 1.1; UNSCHEDULED 1.2; UNSCHEDULED 1.3; SCREENING 2; BASELINE; UNSCHEDULED 3.1; AMBUL ECG PLACEMENT; WEEK 2; UNSCHEDULED 4.1; UNSCHEDULED 4.2; WEEK 4; UNSCHEDULED 5.1; AMBUL ECG REMOVAL; UNSCHEDULED 6.1; WEEK 6; UNSCHEDULED 7.1; WEEK 8; WEEK 10 (T); UNSCHEDULED 8.2; WEEK 12; WEEK 14 (T); UNSCHEDULED 9.2; UNSCHEDULED 9.3; WEEK 16; WEEK 18 (T); UNSCHEDULED 10.2; WEEK 20; WEEK 22 (T); UNSCHEDULED 11.2; WEEK 24; UNSCHEDULED 12.1; WEEK 26; UNSCHEDULED 13.1; AE FOLLOW-UP; RETRIEVAL; Rash followup,
+ADQSCIBC,VISITNUM,Visit Number,float,Derived,QS.VISITNUM,1=SCREENING 1; 1.1=UNSCHEDULED 1.1; 1.2=UNSCHEDULED 1.2; 1.3=UNSCHEDULED 1.3; 2=SCREENING 2; 3=BASELINE; 3.1=UNSCHEDULED 3.1; 3.5=AMBUL ECG PLACEMENT; 4=WEEK 2; 4.1=UNSCHEDULED 4.1; 4.2=UNSCHEDULED 4.2; 5=WEEK 4; 5.1=UNSCHEDULED 5.1; 6=AMBUL ECG REMOVAL; 6.1=UNSCHEDULED 6.1; 7=WEEK 6; 7.1=UNSCHEDULED 7.1; 8=WEEK 8; 8.1=WEEK 10 (T); 8.2=UNSCHEDULED 8.2; 9=WEEK 12; 9.1=WEEK 14 (T); 9.2=UNSCHEDULED 9.2; 9.3=UNSCHEDULED 9.3; 10=WEEK 16; 10.1=WEEK 18 (T); 10.2=UNSCHEDULED 10.2; 11=WEEK 20; 11.1=WEEK 22 (T); 11.2=UNSCHEDULED 11.2; 12=WEEK 24; 12.1=UNSCHEDULED 12.1; 13=WEEK 26; 13.1=UNSCHEDULED 13.1; 101=AE FOLLOW-UP; 201=RETRIEVAL; 501=Rash followup,
+ADQSCIBC,ADY,Analysis Relative Day,integer,Derived,"ADY = ADT - TRTSDT + 1, if ADT>=TRTSDT. ADY = ADT - TRTSDT, if ADT<TRTSDT.",,
+ADQSCIBC,ADT,Analysis Date,integer,Derived,SAS date from QS.QSDTC,,
+ADQSCIBC,PARAMCD,Parameter Code,text,Derived,Value: CIBICVAL,CIBICVAL=CIBIC Score,
+ADQSCIBC,PARAM,Parameter,text,Derived,Value: CIBIC Score,CIBIC Score,
+ADQSCIBC,PARAMN,Parameter (N),integer,Derived,Numeric code for Parameter,1=CIBIC Score,
+ADQSCIBC,AVAL,Analysis Value,integer,Derived,"QS.QSSTRESN, where QS.QSTESTCD = CIBIC",,
+ADQSCIBC,ANL01FL,Analysis Record Flag 01,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,
+ADQSCIBC,DTYPE,Derivation Type,text,Derived,Value: LOCF denotes that the LOCF imputation method was used to impute the value for the given parameter and analysis visit.,LOCF=Last Observation Carried Forward; AVERAGE=Average,
+ADQSCIBC,AWRANGE,Analysis Window Valid Relative Range,text,Derived,"Window range, specified in the SAP.",,
+ADQSCIBC,AWTARGET,Analysis Window Target,integer,Derived,"Target day within the window, specified in the SAP.",,
+ADQSCIBC,AWTDIFF,Analysis Window Diff from Target,integer,Derived,Absolute difference between AWTARGET and ADY,,
+ADQSCIBC,AWLO,Analysis Window Beginning Timepoint,integer,Derived,"Start day of the window, specified in the SAP.",,
+ADQSCIBC,AWHI,Analysis Window Ending Timepoint,integer,Derived,"End day of the window, specified in the SAP.",,
+ADQSCIBC,AWU,Analysis Window Unit,text,Derived,"Assigned as ""DAYS"".",DAYS,
+ADQSCIBC,QSSEQ,Sequence Number,integer,Derived,QS.QSSEQ,,
+ADQSNPIX,STUDYID,Study Identifier,text,Derived,ADSL.STUDYID,,
+ADQSNPIX,SITEID,Study Site Identifier,text,Derived,ADSL.SITEID,,
+ADQSNPIX,SITEGR1,Pooled Site Group 1,text,Derived,ADSL.SITEGR1,,
+ADQSNPIX,USUBJID,Unique Subject Identifier,text,Derived,ADSL.USUBJID,,
+ADQSNPIX,TRTSDT,Date of First Exposure to Treatment,integer,Derived,ADSL.TRTSDT,,
+ADQSNPIX,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,ADSL.TRTEDT,,
+ADQSNPIX,TRTP,Planned Treatment,text,Derived,ADSL.TRT01P,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADQSNPIX,TRTPN,Planned Treatment (N),integer,Derived,ADSL.TRT01PN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADQSNPIX,AGE,Age,integer,Derived,ADSL.AGE,,
+ADQSNPIX,AGEGR1,Pooled Age Group 1,text,Derived,ADSL.AGEGR1,<65; 65-80; >80,
+ADQSNPIX,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,ADSL.AGEGR1N,1=<65; 2=65-80; 3=>80,
+ADQSNPIX,RACE,Race,text,Derived,ADSL.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN,
+ADQSNPIX,RACEN,Race (N),integer,Derived,ADSL.RACEN,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN,
+ADQSNPIX,SEX,Sex,text,Derived,ADSL.SEX,F =Female; M =Male; U =Unknown,
+ADQSNPIX,ITTFL,Intent-to-Treat Population Flag,text,Derived,ADSL.ITTFL,N=No; Y=Yes,
+ADQSNPIX,EFFFL,Efficacy Population Flag,text,Derived,ADSL.FASFL,N=No; Y=Yes,
+ADQSNPIX,COMP24FL,Completers of Week 24 Population Flag,text,Derived,ADSL.COMP24FL,N=No; Y=Yes,
+ADQSNPIX,AVISIT,Analysis Visit,text,Derived,Character version of the visit.,Baseline; Week 2; Week 4; Week 6; Week 8; Week 10; Week 12; Week 14; Week 16; Week 18; Week 20; Week 22; Week 24; Week 26; Weeks 4-24; End of Treatment,
+ADQSNPIX,AVISITN,Analysis Visit (N),integer,Derived,Using window method in SAP Page 10 to determine AVISITN value based on ADY.,0=Baseline; 2=Week 2; 4=Week 4; 6=Week 6; 8=Week 8; 10=Week 10; 12=Week 12; 14=Week 14; 16=Week 16; 18=Week 18; 20=Week 20; 22=Week 22; 24=Week 24; 26=Week 26; 98=Weeks 4-24; 99=End of Treatment,
+ADQSNPIX,ADY,Analysis Relative Day,integer,Derived,"ADY = ADT - TRTSDT + 1, if ADT>=TRTSDT. ADY = ADT - TRTSDT, if ADT<TRTSDT.",,
+ADQSNPIX,ADT,Analysis Date,integer,Derived,SAS date from QS.QSDTC,,
+ADQSNPIX,VISITNUM,Visit Number,float,Derived,QS.VISITNUM,1=SCREENING 1; 1.1=UNSCHEDULED 1.1; 1.2=UNSCHEDULED 1.2; 1.3=UNSCHEDULED 1.3; 2=SCREENING 2; 3=BASELINE; 3.1=UNSCHEDULED 3.1; 3.5=AMBUL ECG PLACEMENT; 4=WEEK 2; 4.1=UNSCHEDULED 4.1; 4.2=UNSCHEDULED 4.2; 5=WEEK 4; 5.1=UNSCHEDULED 5.1; 6=AMBUL ECG REMOVAL; 6.1=UNSCHEDULED 6.1; 7=WEEK 6; 7.1=UNSCHEDULED 7.1; 8=WEEK 8; 8.1=WEEK 10 (T); 8.2=UNSCHEDULED 8.2; 9=WEEK 12; 9.1=WEEK 14 (T); 9.2=UNSCHEDULED 9.2; 9.3=UNSCHEDULED 9.3; 10=WEEK 16; 10.1=WEEK 18 (T); 10.2=UNSCHEDULED 10.2; 11=WEEK 20; 11.1=WEEK 22 (T); 11.2=UNSCHEDULED 11.2; 12=WEEK 24; 12.1=UNSCHEDULED 12.1; 13=WEEK 26; 13.1=UNSCHEDULED 13.1; 101=AE FOLLOW-UP; 201=RETRIEVAL; 501=Rash followup,
+ADQSNPIX,VISIT,Visit Name,text,Derived,QS.VISIT,SCREENING 1; UNSCHEDULED 1.1; UNSCHEDULED 1.2; UNSCHEDULED 1.3; SCREENING 2; BASELINE; UNSCHEDULED 3.1; AMBUL ECG PLACEMENT; WEEK 2; UNSCHEDULED 4.1; UNSCHEDULED 4.2; WEEK 4; UNSCHEDULED 5.1; AMBUL ECG REMOVAL; UNSCHEDULED 6.1; WEEK 6; UNSCHEDULED 7.1; WEEK 8; WEEK 10 (T); UNSCHEDULED 8.2; WEEK 12; WEEK 14 (T); UNSCHEDULED 9.2; UNSCHEDULED 9.3; WEEK 16; WEEK 18 (T); UNSCHEDULED 10.2; WEEK 20; WEEK 22 (T); UNSCHEDULED 11.2; WEEK 24; UNSCHEDULED 12.1; WEEK 26; UNSCHEDULED 13.1; AE FOLLOW-UP; RETRIEVAL; Rash followup,
+ADQSNPIX,PARAM,Parameter,text,Derived,,NPI-X Item A (Delusion) Score; NPI-X Item B (Hallucination) Score; NPI-X Item C (Agitation/Agression) Score; NPI-X Item D (Depression/Dysphoria) Score; NPI-X Item E (Anxiety) Score; NPI-X Item F (Eupohoria/Elation) Score; NPI-X Item G (Apathy/Indifference) Score; NPI-X Item H (Disinhibition) Score; NPI-X Item I (Irritability/Lability) Score; NPI-X Item J (Aberrant Motor Behavior) Score; NPI-X Item K (Night-time Behavior) Score; NPI-X Item L (Appetite/Eating Change) Score; NPI-X (9) Total Score; Mean NPI-X (9) Total (Week 4 to 24),
+ADQSNPIX,PARAMCD,Parameter Code,text,Derived,,NPITM01S=NPI-X Item A (Delusion) Score; NPITM02S=NPI-X Item B (Hallucination) Score; NPITM03S=NPI-X Item C (Agitation/Agression) Score; NPITM04S=NPI-X Item D (Depression/Dysphoria) Score; NPITM05S=NPI-X Item E (Anxiety) Score; NPITM06S=NPI-X Item F (Eupohoria/Elation) Score; NPITM07S=NPI-X Item G (Apathy/Indifference) Score; NPITM08S=NPI-X Item H (Disinhibition) Score; NPITM09S=NPI-X Item I (Irritability/Lability) Score; NPITM10S=NPI-X Item J (Aberrant Motor Behavior) Score; NPITM11S=NPI-X Item K (Night-time Behavior) Score; NPITM12S=NPI-X Item L (Appetite/Eating Change) Score; NPTOT=NPI-X (9) Total Score; NPTOTMN=Mean NPI-X (9) Total (Week 4 to 24),
+ADQSNPIX,PARAMN,Parameter (N),integer,Derived,Assign a numeric code for each value of PARAMCD (see codelist PRMNNPIX),1=NPI-X Item A (Delusion) Score; 2=NPI-X Item B (Hallucination) Score; 3=NPI-X Item C (Agitation/Agression) Score; 4=NPI-X Item D (Depression/Dysphoria) Score; 5=NPI-X Item E (Anxiety) Score; 6=NPI-X Item F (Eupohoria/Elation) Score; 7=NPI-X Item G (Apathy/Indifference) Score; 8=NPI-X Item H (Disinhibition) Score; 9=NPI-X Item I (Irritability/Lability) Score; 10=NPI-X Item J (Aberrant Motor Behavior) Score; 11=NPI-X Item K (Night-time Behavior) Score; 12=NPI-X Item L (Appetite/Eating Change) Score; 13=NPI-X (9) Total Score; 14=Mean NPI-X (9) Total (Week 4 to 24),
+ADQSNPIX,PARAMTYP,Parameter Type,text,Derived,,DERIVED,
+ADQSNPIX,NPITM01S,NPI-X Item A (Delusion) Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPITM01S
+ADQSNPIX,NPITM02S,NPI-X Item B (Hallucination) Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPITM02S
+ADQSNPIX,NPITM03S,NPI-X Item C (Agitation/Agression) Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPITM03S
+ADQSNPIX,NPITM04S,NPI-X Item D (Depression/Dysphoria) Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPITM04S
+ADQSNPIX,NPITM05S,NPI-X Item E (Anxiety) Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPITM05S
+ADQSNPIX,NPITM06S,NPI-X Item F (Eupohoria/Elation) Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPITM06S
+ADQSNPIX,NPITM07S,NPI-X Item G (Apathy/Indifference) Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPITM07S
+ADQSNPIX,NPITM08S,NPI-X Item H (Disinhibition) Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPITM08S
+ADQSNPIX,NPITM09S,NPI-X Item I (Irritability/Lability) Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPITM09S
+ADQSNPIX,NPITM10S,NPI-X Item J (Aberrant Motor Behavior) Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPITM10S
+ADQSNPIX,NPITM11S,NPI-X Item K (Night-time Behavior) Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPITM11S
+ADQSNPIX,NPITM12S,NPI-X Item L (Appetite/Eating Change) Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPITM12S
+ADQSNPIX,NPTOT,NPI-X (9) Total Score,text,Derived,Set PARAMTYP to missing.,DERIVED,NPTOT
+ADQSNPIX,NPTOTMN,Mean NPI-X (9) Total (Week 4 to 24),text,Derived,Set PARAMTYP to DERIVED.,DERIVED,NPTOTMN
+ADQSNPIX,AVAL,Analysis Value,integer,Derived,,,
+ADQSNPIX,NPITM01S,NPI-X Item A (Delusion) Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPITM01S
+ADQSNPIX,NPITM02S,NPI-X Item B (Hallucination) Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPITM02S
+ADQSNPIX,NPITM03S,NPI-X Item C (Agitation/Agression) Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPITM03S
+ADQSNPIX,NPITM04S,NPI-X Item D (Depression/Dysphoria) Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPITM04S
+ADQSNPIX,NPITM05S,NPI-X Item E (Anxiety) Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPITM05S
+ADQSNPIX,NPITM06S,NPI-X Item F (Eupohoria/Elation) Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPITM06S
+ADQSNPIX,NPITM07S,NPI-X Item G (Apathy/Indifference) Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPITM07S
+ADQSNPIX,NPITM08S,NPI-X Item H (Disinhibition) Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPITM08S
+ADQSNPIX,NPITM09S,NPI-X Item I (Irritability/Lability) Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPITM09S
+ADQSNPIX,NPITM10S,NPI-X Item J (Aberrant Motor Behavior) Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPITM10S
+ADQSNPIX,NPITM11S,NPI-X Item K (Night-time Behavior) Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPITM11S
+ADQSNPIX,NPITM12S,NPI-X Item L (Appetite/Eating Change) Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPITM12S
+ADQSNPIX,NPTOT,NPI-X (9) Total Score,integer,Derived,QS.QSSTRESN where QSTESTCD = given PARAMCD,,NPTOT
+ADQSNPIX,NPTOTMN,Mean NPI-X (9) Total (Week 4 to 24),integer,Derived,take the mean of AVAL when PARAMCD=NPTOT from week 4 to 24.,,NPTOTMN
+ADQSNPIX,BASE,Baseline Value,integer,Derived,,,
+ADQSNPIX,NPITM01S,NPI-X Item A (Delusion) Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPITM01S
+ADQSNPIX,NPITM02S,NPI-X Item B (Hallucination) Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPITM02S
+ADQSNPIX,NPITM03S,NPI-X Item C (Agitation/Agression) Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPITM03S
+ADQSNPIX,NPITM04S,NPI-X Item D (Depression/Dysphoria) Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPITM04S
+ADQSNPIX,NPITM05S,NPI-X Item E (Anxiety) Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPITM05S
+ADQSNPIX,NPITM06S,NPI-X Item F (Eupohoria/Elation) Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPITM06S
+ADQSNPIX,NPITM07S,NPI-X Item G (Apathy/Indifference) Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPITM07S
+ADQSNPIX,NPITM08S,NPI-X Item H (Disinhibition) Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPITM08S
+ADQSNPIX,NPITM09S,NPI-X Item I (Irritability/Lability) Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPITM09S
+ADQSNPIX,NPITM10S,NPI-X Item J (Aberrant Motor Behavior) Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPITM10S
+ADQSNPIX,NPITM11S,NPI-X Item K (Night-time Behavior) Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPITM11S
+ADQSNPIX,NPITM12S,NPI-X Item L (Appetite/Eating Change) Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPITM12S
+ADQSNPIX,NPTOT,NPI-X (9) Total Score,integer,Derived,QS.QSSTRESN when QS.QSBLFL=Y.,,NPTOT
+ADQSNPIX,NPTOTMN,Mean NPI-X (9) Total (Week 4 to 24),integer,Derived,Set BASE to QS.QSSTRESN when QS.QSTESTCD=NPTOT and QS.QSBLFL=Y.,,NPTOTMN
+ADQSNPIX,CHG,Change from Baseline,integer,Derived,,,
+ADQSNPIX,NPITM01S,NPI-X Item A (Delusion) Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPITM01S
+ADQSNPIX,NPITM02S,NPI-X Item B (Hallucination) Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPITM02S
+ADQSNPIX,NPITM03S,NPI-X Item C (Agitation/Agression) Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPITM03S
+ADQSNPIX,NPITM04S,NPI-X Item D (Depression/Dysphoria) Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPITM04S
+ADQSNPIX,NPITM05S,NPI-X Item E (Anxiety) Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPITM05S
+ADQSNPIX,NPITM06S,NPI-X Item F (Eupohoria/Elation) Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPITM06S
+ADQSNPIX,NPITM07S,NPI-X Item G (Apathy/Indifference) Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPITM07S
+ADQSNPIX,NPITM08S,NPI-X Item H (Disinhibition) Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPITM08S
+ADQSNPIX,NPITM09S,NPI-X Item I (Irritability/Lability) Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPITM09S
+ADQSNPIX,NPITM10S,NPI-X Item J (Aberrant Motor Behavior) Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPITM10S
+ADQSNPIX,NPITM11S,NPI-X Item K (Night-time Behavior) Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPITM11S
+ADQSNPIX,NPITM12S,NPI-X Item L (Appetite/Eating Change) Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPITM12S
+ADQSNPIX,NPTOT,NPI-X (9) Total Score,integer,Derived,"AVAL - BASE, for post baseline records.",,NPTOT
+ADQSNPIX,NPTOTMN,Mean NPI-X (9) Total (Week 4 to 24),integer,Derived,Set CHG to missing.,,NPTOTMN
+ADQSNPIX,PCHG,Percent Change from Baseline,integer,Derived,,,
+ADQSNPIX,NPITM01S,NPI-X Item A (Delusion) Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPITM01S
+ADQSNPIX,NPITM02S,NPI-X Item B (Hallucination) Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPITM02S
+ADQSNPIX,NPITM03S,NPI-X Item C (Agitation/Agression) Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPITM03S
+ADQSNPIX,NPITM04S,NPI-X Item D (Depression/Dysphoria) Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPITM04S
+ADQSNPIX,NPITM05S,NPI-X Item E (Anxiety) Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPITM05S
+ADQSNPIX,NPITM06S,NPI-X Item F (Eupohoria/Elation) Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPITM06S
+ADQSNPIX,NPITM07S,NPI-X Item G (Apathy/Indifference) Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPITM07S
+ADQSNPIX,NPITM08S,NPI-X Item H (Disinhibition) Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPITM08S
+ADQSNPIX,NPITM09S,NPI-X Item I (Irritability/Lability) Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPITM09S
+ADQSNPIX,NPITM10S,NPI-X Item J (Aberrant Motor Behavior) Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPITM10S
+ADQSNPIX,NPITM11S,NPI-X Item K (Night-time Behavior) Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPITM11S
+ADQSNPIX,NPITM12S,NPI-X Item L (Appetite/Eating Change) Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPITM12S
+ADQSNPIX,NPTOT,NPI-X (9) Total Score,integer,Derived,"100* (CHG/BASE), for post baseline records.",,NPTOT
+ADQSNPIX,NPTOTMN,Mean NPI-X (9) Total (Week 4 to 24),integer,Derived,Set PCHG to missing.,,NPTOTMN
+ADQSNPIX,ABLFL,Analysis Baseline Flag,text,Derived,,Y =Yes,
+ADQSNPIX,NPITM01S,NPI-X Item A (Delusion) Score,text,Derived,QS.QSBLFL,Y =Yes,NPITM01S
+ADQSNPIX,NPITM02S,NPI-X Item B (Hallucination) Score,text,Derived,QS.QSBLFL,Y =Yes,NPITM02S
+ADQSNPIX,NPITM03S,NPI-X Item C (Agitation/Agression) Score,text,Derived,QS.QSBLFL,Y =Yes,NPITM03S
+ADQSNPIX,NPITM04S,NPI-X Item D (Depression/Dysphoria) Score,text,Derived,QS.QSBLFL,Y =Yes,NPITM04S
+ADQSNPIX,NPITM05S,NPI-X Item E (Anxiety) Score,text,Derived,QS.QSBLFL,Y =Yes,NPITM05S
+ADQSNPIX,NPITM06S,NPI-X Item F (Eupohoria/Elation) Score,text,Derived,QS.QSBLFL,Y =Yes,NPITM06S
+ADQSNPIX,NPITM07S,NPI-X Item G (Apathy/Indifference) Score,text,Derived,QS.QSBLFL,Y =Yes,NPITM07S
+ADQSNPIX,NPITM08S,NPI-X Item H (Disinhibition) Score,text,Derived,QS.QSBLFL,Y =Yes,NPITM08S
+ADQSNPIX,NPITM09S,NPI-X Item I (Irritability/Lability) Score,text,Derived,QS.QSBLFL,Y =Yes,NPITM09S
+ADQSNPIX,NPITM10S,NPI-X Item J (Aberrant Motor Behavior) Score,text,Derived,QS.QSBLFL,Y =Yes,NPITM10S
+ADQSNPIX,NPITM11S,NPI-X Item K (Night-time Behavior) Score,text,Derived,QS.QSBLFL,Y =Yes,NPITM11S
+ADQSNPIX,NPITM12S,NPI-X Item L (Appetite/Eating Change) Score,text,Derived,QS.QSBLFL,Y =Yes,NPITM12S
+ADQSNPIX,NPTOT,NPI-X (9) Total Score,text,Derived,QS.QSBLFL,Y =Yes,NPTOT
+ADQSNPIX,NPTOTMN,Mean NPI-X (9) Total (Week 4 to 24),text,Derived,Set ABLFL to missing.,Y =Yes,NPTOTMN
+ADQSNPIX,ANL01FL,Analysis Record Flag 01,text,Derived,,Y =Yes,
+ADQSNPIX,NPITM01S,NPI-X Item A (Delusion) Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPITM01S
+ADQSNPIX,NPITM02S,NPI-X Item B (Hallucination) Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPITM02S
+ADQSNPIX,NPITM03S,NPI-X Item C (Agitation/Agression) Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPITM03S
+ADQSNPIX,NPITM04S,NPI-X Item D (Depression/Dysphoria) Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPITM04S
+ADQSNPIX,NPITM05S,NPI-X Item E (Anxiety) Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPITM05S
+ADQSNPIX,NPITM06S,NPI-X Item F (Eupohoria/Elation) Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPITM06S
+ADQSNPIX,NPITM07S,NPI-X Item G (Apathy/Indifference) Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPITM07S
+ADQSNPIX,NPITM08S,NPI-X Item H (Disinhibition) Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPITM08S
+ADQSNPIX,NPITM09S,NPI-X Item I (Irritability/Lability) Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPITM09S
+ADQSNPIX,NPITM10S,NPI-X Item J (Aberrant Motor Behavior) Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPITM10S
+ADQSNPIX,NPITM11S,NPI-X Item K (Night-time Behavior) Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPITM11S
+ADQSNPIX,NPITM12S,NPI-X Item L (Appetite/Eating Change) Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPITM12S
+ADQSNPIX,NPTOT,NPI-X (9) Total Score,text,Derived,Set ANL01FL=Y based on SAP Page 10 analysis windows.,Y =Yes,NPTOT
+ADQSNPIX,NPTOTMN,Mean NPI-X (9) Total (Week 4 to 24),text,Derived,Set ANL01FL to Y,Y =Yes,NPTOTMN
+ADQSNPIX,DTYPE,Derivation Type,text,Derived,,LOCF=Last Observation Carried Forward; AVERAGE=Average,
+ADQSNPIX,NPITM01S,NPI-X Item A (Delusion) Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPITM01S
+ADQSNPIX,NPITM02S,NPI-X Item B (Hallucination) Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPITM02S
+ADQSNPIX,NPITM03S,NPI-X Item C (Agitation/Agression) Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPITM03S
+ADQSNPIX,NPITM04S,NPI-X Item D (Depression/Dysphoria) Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPITM04S
+ADQSNPIX,NPITM05S,NPI-X Item E (Anxiety) Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPITM05S
+ADQSNPIX,NPITM06S,NPI-X Item F (Eupohoria/Elation) Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPITM06S
+ADQSNPIX,NPITM07S,NPI-X Item G (Apathy/Indifference) Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPITM07S
+ADQSNPIX,NPITM08S,NPI-X Item H (Disinhibition) Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPITM08S
+ADQSNPIX,NPITM09S,NPI-X Item I (Irritability/Lability) Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPITM09S
+ADQSNPIX,NPITM10S,NPI-X Item J (Aberrant Motor Behavior) Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPITM10S
+ADQSNPIX,NPITM11S,NPI-X Item K (Night-time Behavior) Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPITM11S
+ADQSNPIX,NPITM12S,NPI-X Item L (Appetite/Eating Change) Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPITM12S
+ADQSNPIX,NPTOT,NPI-X (9) Total Score,text,Derived,Set to missing,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPTOT
+ADQSNPIX,NPTOTMN,Mean NPI-X (9) Total (Week 4 to 24),text,Derived,Value: AVERAGE,LOCF=Last Observation Carried Forward; AVERAGE=Average,NPTOTMN
+ADQSNPIX,AWRANGE,Analysis Window Valid Relative Range,text,Derived,"Window range, specified in the SAP Page 10.",,
+ADQSNPIX,AWTARGET,Analysis Window Target,integer,Derived,"Target day within the window, specified in the SAP Page 10.",,
+ADQSNPIX,AWTDIFF,Analysis Window Diff from Target,integer,Derived,Absolute difference between AWTARGET and ADY,,
+ADQSNPIX,AWLO,Analysis Window Beginning Timepoint,integer,Derived,"Start day of the window, specified in the SAP Page 10.",,
+ADQSNPIX,AWHI,Analysis Window Ending Timepoint,integer,Derived,"End day of the window, specified in the SAP Page 10.",,
+ADQSNPIX,AWU,Analysis Window Unit,text,Derived,"Assigned as ""DAYS"".",DAYS,
+ADQSNPIX,QSSEQ,Sequence Number,integer,Derived,,,
+ADQSNPIX,NPITM01S,NPI-X Item A (Delusion) Score,integer,Derived,QS.QSSEQ,,NPITM01S
+ADQSNPIX,NPITM02S,NPI-X Item B (Hallucination) Score,integer,Derived,QS.QSSEQ,,NPITM02S
+ADQSNPIX,NPITM03S,NPI-X Item C (Agitation/Agression) Score,integer,Derived,QS.QSSEQ,,NPITM03S
+ADQSNPIX,NPITM04S,NPI-X Item D (Depression/Dysphoria) Score,integer,Derived,QS.QSSEQ,,NPITM04S
+ADQSNPIX,NPITM05S,NPI-X Item E (Anxiety) Score,integer,Derived,QS.QSSEQ,,NPITM05S
+ADQSNPIX,NPITM06S,NPI-X Item F (Eupohoria/Elation) Score,integer,Derived,QS.QSSEQ,,NPITM06S
+ADQSNPIX,NPITM07S,NPI-X Item G (Apathy/Indifference) Score,integer,Derived,QS.QSSEQ,,NPITM07S
+ADQSNPIX,NPITM08S,NPI-X Item H (Disinhibition) Score,integer,Derived,QS.QSSEQ,,NPITM08S
+ADQSNPIX,NPITM09S,NPI-X Item I (Irritability/Lability) Score,integer,Derived,QS.QSSEQ,,NPITM09S
+ADQSNPIX,NPITM10S,NPI-X Item J (Aberrant Motor Behavior) Score,integer,Derived,QS.QSSEQ,,NPITM10S
+ADQSNPIX,NPITM11S,NPI-X Item K (Night-time Behavior) Score,integer,Derived,QS.QSSEQ,,NPITM11S
+ADQSNPIX,NPITM12S,NPI-X Item L (Appetite/Eating Change) Score,integer,Derived,QS.QSSEQ,,NPITM12S
+ADQSNPIX,NPTOT,NPI-X (9) Total Score,integer,Derived,QS.QSSEQ,,NPTOT
+ADQSNPIX,NPTOTMN,Mean NPI-X (9) Total (Week 4 to 24),integer,Derived,Set QSSEQ to missing for post baseline records. Set to QS.QSSEQ where QS.VISIT=BASELINE and QS.QSTESTCD=NPTOT.,,NPTOTMN
+ADTTE,STUDYID,Study Identifier,text,Derived,ADSL.STUDYID,,
+ADTTE,SITEID,Study Site Identifier,text,Derived,ADSL.SITEID,,
+ADTTE,USUBJID,Unique Subject Identifier,text,Derived,ADSL.USUBJID,,
+ADTTE,AGE,Age,integer,Derived,ADSL.AGE,,
+ADTTE,AGEGR1,Pooled Age Group 1,text,Derived,ADSL.AGEGR1,<65; 65-80; >80,
+ADTTE,AGEGR1N,Pooled Age Group 1 (N),integer,Derived,ADSL.AGEGR1N,1=<65; 2=65-80; 3=>80,
+ADTTE,RACE,Race,text,Derived,ADSL.RACE,WHITE; BLACK OR AFRICAN AMERICAN; AMERICAN INDIAN OR ALASKA NATIVE; ASIAN,
+ADTTE,RACEN,Race (N),integer,Derived,ADSL.RACEN,1=WHITE; 2=BLACK OR AFRICAN AMERICAN; 6=AMERICAN INDIAN OR ALASKA NATIVE; 7=ASIAN,
+ADTTE,SEX,Sex,text,Derived,ADSL.SEX,F =Female; M =Male; U =Unknown,
+ADTTE,TRTSDT,Date of First Exposure to Treatment,integer,Derived,ADSL.TRTSDT,,
+ADTTE,TRTEDT,Date of Last Exposure to Treatment,integer,Derived,ADSL.TRTEDT,,
+ADTTE,TRTDUR,Duration of treatment (days),integer,Derived,ADSL.TRTDUR,,
+ADTTE,TRTP,Planned Treatment,text,Derived,ADSL.TRT01P,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADTTE,TRTA,Actual Treatment,text,Derived,ADSL.TRT01A,Placebo; Xanomeline Low Dose; Xanomeline High Dose,
+ADTTE,TRTAN,Actual Treatment (N),integer,Derived,ADSL.TRT01AN,0=Placebo; 54=Xanomeline Low Dose; 81=Xanomeline High Dose,
+ADTTE,PARAM,Parameter Description,text,Derived,"PARAM=""Time to First Dermatologic Event""",Time to First Dermatologic Event=Time to Derm. Event or End of Study,
+ADTTE,PARAMCD,Parameter Code,text,Derived,"PARAMCD=""TTDE""",TTDE=Time to Derm. Event or End of Study,
+ADTTE,AVAL,Analysis Value,integer,Derived,ADT-STARTDT+1,,
+ADTTE,STARTDT,Time to Event Origin Date for Subject,integer,Derived,ADSL.RFSTDTC,,
+ADTTE,ADT,Analysis Date,integer,Derived,if ADAE.ASTDT is not missing and occurred after TRTSDT then ADAE.ASTDT else convert ADSL.RFENDTC to a SAS numeric date,,
+ADTTE,CNSR,Censor,integer,Derived,"if ADAE.TRTEMFL =""Y"" then CNSR=0, else CNSR=1",0=Event; 1=Censored,
+ADTTE,EVNTDESC,Event or Censoring Description,text,Derived,"if ADTTE.CNSR = 0 then ""Dematologic Event Occured"", else if ADTTE.CNSR =1 then ""Study Completion Date""",,
+ADTTE,SRCDOM,Source Domain,text,Derived,The Source domain referred to in order to populate ADT (either ADAE or ADSL),,
+ADTTE,SRCVAR,Source Variable,text,Derived,The Source variable referred to in order to populate ADT (either ASTDT or RFENDT),,
+ADTTE,SRCSEQ,Source Sequence Number,integer,Derived,"The value of ADAE.AESEQ if SRCDOM=ADAE, otherwise null.",,
+ADTTE,SAFFL,Safety Population Flag,text,Derived,ADSL.SAFFL,N=No; Y=Yes,

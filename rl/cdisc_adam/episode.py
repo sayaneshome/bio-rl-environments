@@ -1,25 +1,40 @@
-"""CDISC ADaM derivation episodes (CDISCPILOT01). One episode = derive one ADSL/ADAE variable, a family of related
-variables, or a whole dataset, from SDTM plus the sponsor's ADaM specification. Reward = class-balanced cell
-accuracy against the official pilot ADaM datasets.
+"""CDISC ADaM derivation episodes (CDISCPILOT01). One episode = derive one ADaM variable, a family of related
+variables, or a whole dataset, from SDTM plus the sponsor's ADaM specification and SAP excerpts. Datasets: ADSL,
+ADAE and the BDS datasets ADVS, ADLBC, ADLBH, ADQSADAS, ADQSCIBC, ADQSNPIX and ADTTE (visit windowing, baseline,
+change from baseline, LOCF imputation, time to event). Reward = chance-corrected, class-balanced cell accuracy (a constant column scores 0) against the official
+pilot ADaM datasets, with rows matched on each dataset's record key (data/datasets.json). For BDS datasets the key
+includes the analysis visit (AVISITN), so windowing errors show up as missing and extra rows.
+
+Ambiguity episodes: where the specification is blank or contradicts the delivered datasets (e.g. R2A1LO specified as
+AVAL/A1HI; the time-to-event censoring rule), the workspace also holds the delivered values for ~10% of subjects
+(data/examples_<dataset>.csv). Those subjects are not scored.
+
+Executable code: the agent must also write output/derive.py, which regenerates its CSV files from data/. When an
+answer is read from a workspace (Env.score(ep, work)), derive.py is run in a fresh copy of the workspace and the
+reward is multiplied by 1.0 if it reproduces the submitted files (>= 99% of cells), 0.5 if it runs but differs, and
+0 if it is missing or fails. Set BIO_RL_CDISC_RUN_CODE=0 to skip this step. The run is not network-sandboxed: use a
+container for isolation. Answers passed as dicts (self-checks) are not run.
 
 Variants keep the official derivations but change the surface so recalled pilot values stop working: a random
 60-90% subset of subjects, remapped subject IDs, every date shifted by a multiple of 4 years (leap-year structure,
 and so every duration and relative day, is unchanged), and shuffled rows. The key is transformed identically."""
-import functools, json, pathlib, random, re
+import functools, json, os, pathlib, random, re, shutil, subprocess, sys, tempfile
 import numpy as np, pandas as pd
 HERE = pathlib.Path(__file__).parent
-OUTPUT_FILE = "output"          # a folder: adsl.csv and/or adae.csv
-DATES = {"TRTSDT", "TRTEDT", "DISONSDT", "VISIT1DT", "RFENDT", "ASTDT", "AENDT"}
+OUTPUT_FILE = "output"          # a folder: <dataset>.csv files plus derive.py
+META = json.load(open(HERE / "data/datasets.json"))
+KEYS = {ds: m["keys"] for ds, m in META.items()}
+DATES = {"TRTSDT", "TRTEDT", "DISONSDT", "VISIT1DT", "RFENDT", "ASTDT", "AENDT", "ADT", "STARTDT"}
 EQUIV = {"BMIBLGR1": {">30": ">=30"}}
-KEYS = {"ADSL": ["USUBJID"], "ADAE": ["USUBJID", "AESEQ"]}
 SAS0 = pd.Timestamp("1960-01-01")
+EXAMPLE_FRACTION = 0.10
 # ---------------- data ----------------
 @functools.lru_cache(maxsize=1)
 def _sdtm():
     return {p.name[:-7]: pd.read_csv(p, dtype=str, keep_default_na=False) for p in sorted((HERE / "data/sdtm").glob("*.csv.gz"))}
-@functools.lru_cache(maxsize=1)
-def _official():
-    return {d: pd.read_csv(HERE / f"keys/{d.lower()}.csv", dtype=str, keep_default_na=False) for d in KEYS}
+@functools.lru_cache(maxsize=None)
+def _official(ds):
+    return pd.read_csv(HERE / f"keys/{ds.lower()}.csv.gz", dtype=str, keep_default_na=False)
 # ---------------- variants ----------------
 def sample_variant(base_id, seed):
     r = random.Random(f"{base_id}|{seed}")
@@ -59,48 +74,84 @@ def _transform_sdtm(ep):
             if v.get("shuffle_rows"): d = d.sample(frac=1, random_state=v["seed"])
         out[name] = d
     return out
-def key_for(ep):
-    return _key_cached(ep["episode_id"], json.dumps(ep.get("variant"), sort_keys=True), tuple(ep["variables"]), ep["dataset"])
+def _key_and_examples(ep):
+    return _kx_cached(ep["episode_id"], json.dumps(ep.get("variant"), sort_keys=True), tuple(ep["variables"]), ep["dataset"], bool(ep.get("ambiguity")))
 @functools.lru_cache(maxsize=512)
-def _key_cached(episode_id, vjson, variables, dataset):
+def _kx_cached(episode_id, vjson, variables, ds, ambiguity):
     ep = {"episode_id": episode_id, "variant": json.loads(vjson)}
-    v, plan = _variant_args(ep); key = {}
-    for ds in (["ADSL", "ADAE"] if dataset == "BOTH" else [dataset]):
-        vars_ = [x for x in variables if x.split(".")[0] == ds]
-        cols = [x.split(".")[1] for x in vars_]
-        k = _official()[ds][KEYS[ds] + cols].copy()
-        if plan:
-            keep, umap, _ = plan; k = k[k.USUBJID.isin(keep)].copy(); k["USUBJID"] = k.USUBJID.map(umap)
-            for c in cols:
-                if c in DATES: k[c] = k[c].map(lambda x: str(int(float(x)) + 1461 * v["year_shift"] // 4) if x else x)
-        key[ds] = k.reset_index(drop=True)
-    return key
+    v, plan = _variant_args(ep)
+    cols = [x.split(".")[1] for x in variables if x.split(".")[0] == ds]
+    k = _official(ds)[KEYS[ds] + [c for c in cols if c not in KEYS[ds]]].copy()
+    if plan:
+        keep, umap, _ = plan; k = k[k.USUBJID.isin(keep)].copy(); k["USUBJID"] = k.USUBJID.map(umap)
+        for c in k.columns:
+            if c in DATES: k[c] = k[c].map(lambda x: str(int(float(x)) + 1461 * v["year_shift"] // 4) if x else x)
+    k = k.reset_index(drop=True); ex = k.iloc[0:0]
+    if ambiguity:
+        subs = sorted(set(k.USUBJID)); r = random.Random(f"examples|{episode_id}")
+        pick = set(r.sample(subs, max(3, round(len(subs) * EXAMPLE_FRACTION))))
+        ex = k[k.USUBJID.isin(pick)].reset_index(drop=True); k = k[~k.USUBJID.isin(pick)].reset_index(drop=True)
+    return {ds: k}, ex
+def key_for(ep):
+    return _key_and_examples(ep)[0]
 def key_in_episode_ids(ep, key):
     return {ds: k.to_dict("records") for ds, k in key.items()}
 # ---------------- workspace ----------------
+def _file(ds): return f"output/{META[ds]['file']}"
 def make_workspace(ep, work, key=None):
     work = pathlib.Path(work); (work / "data/sdtm").mkdir(parents=True, exist_ok=True); (work / "output").mkdir(exist_ok=True)
     for name, d in _transform_sdtm(ep).items(): d.to_csv(work / f"data/sdtm/{name}.csv", index=False)
-    spec = pd.read_csv(HERE / "data/adam_specification.csv", dtype=str, keep_default_na=False)
-    spec.to_csv(work / "data/adam_specification.csv", index=False)
-    (work / "data/sap_site_pooling.md").write_text((HERE / "data/sap_site_pooling.md").read_text())
-    ds = ep["dataset"]; targets = ep["variables"]
-    files = {"ADSL": "`output/adsl.csv`: one row per subject that belongs in ADSL, with `USUBJID`",
-             "ADAE": "`output/adae.csv`: one row per adverse event of the ADSL subjects, with `USUBJID`, `AESEQ`"}
-    need = ["ADSL", "ADAE"] if ds == "BOTH" else [ds]
-    out = "\n".join(f"- {files[d]} and: " + ", ".join(f"`{t.split('.')[1]}`" for t in targets if t.startswith(d)) for d in need)
-    t = (HERE / "instruction_template.md").read_text().replace("{OUTPUTS}", out).replace("{N_TARGETS}", str(len(targets)))
+    for f in ("adam_specification.csv", "sap_site_pooling.md", "sap_analysis_windows.md", "datasets.json"):
+        shutil.copy(HERE / "data" / f, work / "data" / f)
+    ds = ep["dataset"]; targets = [t.split(".")[1] for t in ep["variables"]]
+    keys = ", ".join(f"`{k}`" for k in KEYS[ds])
+    out = f"- `{_file(ds)}`: {META[ds]['rows']}, with the record key {keys} and: " + ", ".join(f"`{t}`" for t in targets if t not in KEYS[ds])
+    notes = ""
+    if ep.get("ambiguity"):
+        ex = _key_and_examples(ep)[1]; f = f"data/examples_{ds.lower()}.csv"
+        ex.to_csv(work / f, index=False)
+        notes = (f"\n## Specification gaps\nThe specification for this dataset is incomplete or contradicts the delivered datasets for some of the target variables. "
+                 f"`{f}` holds the delivered values of the target variables for {ex.USUBJID.nunique()} subjects: your derivation must reproduce them. "
+                 "Those subjects are not scored; include or omit them as you like.\n")
+    t = (HERE / "instruction_template.md").read_text().replace("{OUTPUTS}", out).replace("{N_TARGETS}", str(len(targets))).replace("{NOTES}", notes)
     (work / "instruction.md").write_text(t)
     return work
-# ---------------- scoring ----------------
-def load_answer(path):
-    path = pathlib.Path(path); ans = {}
-    for ds in KEYS:
-        f = path / f"{ds.lower()}.csv"
+# ---------------- answers ----------------
+def _read_outputs(folder):
+    ans = {}
+    for ds, m in META.items():
+        f = pathlib.Path(folder) / m["file"]
         if f.exists():
-            d = pd.read_csv(f, dtype=str, keep_default_na=False); d.columns = [c.strip().upper() for c in d.columns]
-            ans[ds] = d.to_dict("records")
+            try:
+                d = pd.read_csv(f, dtype=str, keep_default_na=False); d.columns = [c.strip().upper() for c in d.columns]
+                ans[ds] = d.to_dict("records")
+            except Exception: pass
     return ans
+def _same_frames(a, b):
+    """Share of cells (over a's columns and rows) that b reproduces, after sorting both by all of a's columns."""
+    a, b = pd.DataFrame(a, dtype=str), pd.DataFrame(b, dtype=str)
+    if a.empty: return 1.0 if b.empty else 0.0
+    if not set(a.columns) <= set(b.columns) or len(a) != len(b): return 0.0
+    cols = list(a.columns); a = a.sort_values(cols).reset_index(drop=True); b = b[cols].sort_values(cols).reset_index(drop=True)
+    return float((a.fillna("").values == b.fillna("").values).mean())
+def _run_code(work, submitted):
+    script = work / "output/derive.py"
+    if not script.exists(): return {"present": False, "ran": False, "reproduces": 0.0}
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="cdisc_rerun_"))
+    try:
+        shutil.copytree(work / "data", tmp / "data"); (tmp / "output").mkdir(); shutil.copy(script, tmp / "output/derive.py")
+        p = subprocess.run([sys.executable, "output/derive.py"], cwd=tmp, capture_output=True, text=True, timeout=600)
+        if p.returncode != 0: return {"present": True, "ran": False, "reproduces": 0.0, "stderr": p.stderr[-300:]}
+        regen = _read_outputs(tmp / "output")
+        rep = min([_same_frames(rows, regen.get(ds, [])) for ds, rows in submitted.items()] or [0.0])
+        return {"present": True, "ran": True, "reproduces": rep}
+    except subprocess.TimeoutExpired: return {"present": True, "ran": False, "reproduces": 0.0, "stderr": "timeout"}
+    finally: shutil.rmtree(tmp, ignore_errors=True)
+def load_answer(path):
+    path = pathlib.Path(path); ans = _read_outputs(path)
+    if os.environ.get("BIO_RL_CDISC_RUN_CODE", "1") != "0": ans["_code"] = _run_code(path.parent, {k: v for k, v in ans.items()})
+    return ans
+# ---------------- scoring ----------------
 def _norm(v, var):
     if v is None or (isinstance(v, float) and np.isnan(v)): return ""
     s = str(v).strip()
@@ -116,11 +167,13 @@ def _same(a, b, var):
     try: fa, fb = float(a), float(b); return abs(fa - fb) <= max(0.051, 0.005 * abs(fb))
     except ValueError: return False
 def _keynorm(c, x):
-    x = str(x).strip()
-    if c == "AESEQ":
-        try: return str(int(float(x)))
-        except ValueError: return x
-    return x
+    x = "" if x is None else str(x).strip()
+    if x.lower() in ("", "nan", "none", "."): return ""
+    if c == "USUBJID": return x
+    try:
+        f = float(x); f = 0.0 if abs(f) < 1e-10 else f
+        return str(int(f)) if f.is_integer() else repr(round(f, 6))
+    except ValueError: return x.upper()
 def reward(ep, answer, key):
     per = {}
     for ds, k in key.items():
@@ -129,10 +182,12 @@ def reward(ep, answer, key):
         o.columns = [str(c).strip().upper() for c in o.columns]
         cols = [c for c in k.columns if c not in kc]
         if not set(kc) <= set(o.columns) or o.empty:
-            per.update({f"{ds}.{c}": 0.0 for c in cols}); continue
+            per.update({f"{ds}.{c}": 0.0 for c in cols} or {f"{ds}.rows": 0.0}); continue
         o = o.copy(); kk = k.copy()
         for c in kc: o[c] = o[c].map(lambda x: _keynorm(c, x)); kk[c] = kk[c].map(lambda x: _keynorm(c, x))
         o = o.drop_duplicates(kc)
+        if ep.get("ambiguity"):
+            ex_subj = set(_key_and_examples(ep)[1].USUBJID); o = o[~o.USUBJID.isin(ex_subj)]
         idx = o.set_index(kc).index; kidx = kk.set_index(kc).index
         extra = int((~idx.isin(kidx)).sum()); m = kk.merge(o, on=kc, how="left", suffixes=("", "_o"), indicator=True)
         penalty = len(kk) / (len(kk) + extra) if len(kk) else 0.0
@@ -145,5 +200,14 @@ def reward(ep, answer, key):
             classes = [np.array([w == x for w in want]) for x in vals] if len(vals) <= 12 else \
                       [np.array([w == "" for w in want]), np.array([w != "" for w in want])]
             classes = [cl for cl in classes if cl.any()]
-            per[f"{ds}.{c}"] = float(np.mean([ok[cl].mean() for cl in classes])) * penalty
-    return {"reward": float(np.mean(list(per.values()))) if per else 0.0, **per}
+            bal = float(np.mean([ok[cl].mean() for cl in classes])); kcls = len(classes)
+            if kcls > 1: bal = max(0.0, (bal - 1 / kcls) / (1 - 1 / kcls))   # chance-corrected: a constant column scores 0
+            per[f"{ds}.{c}"] = bal * penalty
+        if not cols:   # key-only target (e.g. AVISITN in a BDS key): score row recovery
+            per[f"{ds}.rows"] = float(m["_merge"].eq("both").mean() if len(m) else 0.0) * penalty
+    r = float(np.mean([v for v in per.values()])) if per else 0.0
+    code = (answer or {}).get("_code")
+    if code is not None:
+        f = 1.0 if code.get("ran") and code.get("reproduces", 0) >= 0.99 else (0.5 if code.get("ran") else 0.0)
+        r *= f; per["code_factor"] = f; per.update({f"code_{k}": v for k, v in code.items() if k != "stderr"})
+    return {"reward": r, **per}

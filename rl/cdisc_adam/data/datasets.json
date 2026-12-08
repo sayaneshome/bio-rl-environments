@@ -1,0 +1,82 @@
+{
+ "ADSL": {
+  "keys": [
+   "USUBJID"
+  ],
+  "file": "adsl.csv",
+  "rows": "one row per subject that belongs in ADSL"
+ },
+ "ADAE": {
+  "keys": [
+   "USUBJID",
+   "AESEQ"
+  ],
+  "file": "adae.csv",
+  "rows": "one row per adverse event of the ADSL subjects"
+ },
+ "ADVS": {
+  "keys": [
+   "USUBJID",
+   "PARAMCD",
+   "AVISITN",
+   "VSSEQ"
+  ],
+  "file": "advs.csv",
+  "rows": "one row per vital-signs analysis record (AVISITN empty where the record is not in a per-visit analysis)"
+ },
+ "ADLBC": {
+  "keys": [
+   "USUBJID",
+   "PARAMCD",
+   "VISITNUM",
+   "AVISITN"
+  ],
+  "file": "adlbc.csv",
+  "rows": "one row per chemistry analysis record"
+ },
+ "ADLBH": {
+  "keys": [
+   "USUBJID",
+   "PARAMCD",
+   "VISITNUM",
+   "AVISITN"
+  ],
+  "file": "adlbh.csv",
+  "rows": "one row per hematology analysis record"
+ },
+ "ADQSADAS": {
+  "keys": [
+   "USUBJID",
+   "PARAMCD",
+   "VISITNUM",
+   "AVISITN"
+  ],
+  "file": "adqsadas.csv",
+  "rows": "one row per ADAS-Cog analysis record, including imputed records (VISITNUM of the source record)"
+ },
+ "ADQSCIBC": {
+  "keys": [
+   "USUBJID",
+   "VISITNUM",
+   "AVISITN"
+  ],
+  "file": "adqscibc.csv",
+  "rows": "one row per CIBIC+ analysis record, including imputed records (VISITNUM of the source record)"
+ },
+ "ADQSNPIX": {
+  "keys": [
+   "USUBJID",
+   "PARAMCD",
+   "VISITNUM"
+  ],
+  "file": "adqsnpix.csv",
+  "rows": "one row per NPI-X analysis record, including derived summary records (VISITNUM empty where there is no single source visit)"
+ },
+ "ADTTE": {
+  "keys": [
+   "USUBJID"
+  ],
+  "file": "adtte.csv",
+  "rows": "one row per subject in the time-to-event analysis"
+ }
+}
